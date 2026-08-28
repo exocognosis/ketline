@@ -1,0 +1,139 @@
+# Compiler architecture
+
+## Proposed data flow
+
+```text
+Ketline source
+    -> lexer and parser
+    -> untyped abstract syntax tree
+    -> name and type resolution
+    -> typed abstract syntax tree
+    -> ownership and effect analysis
+    -> Ketline intermediate representation (KIR)
+    -> resource analysis
+    -> OpenQASM 3 lowering
+    -> existing simulator or quantum backend
+```
+
+QIR is a later output target. OpenQASM 3 is the first target because the initial
+use cases require circuit operations and classical feedback.
+
+## Components
+
+### Front end
+
+Responsibilities:
+
+- Parse source text.
+- Preserve source locations.
+- Resolve names and types.
+- Produce stable diagnostics.
+- Reject syntax and type errors.
+
+### Ownership checker
+
+Responsibilities:
+
+- Assign one owner to each linear value.
+- Track moves and borrows.
+- Join ownership states at branches.
+- Reject leaks and invalid reuse.
+- Produce a trace that explains each rejected transition.
+
+### Effect checker
+
+Responsibilities:
+
+- Calculate local effects.
+- Validate declared operation effects.
+- Track measurement and reset boundaries.
+- Restrict classical control to supported forms.
+
+### KIR
+
+KIR must preserve:
+
+- Quantum and classical value identity
+- Ownership transitions
+- Operation effects
+- Structured control flow
+- Source locations
+- Resource annotations
+- Target-independent logical operations
+
+KIR must not contain Python objects or provider-specific job objects.
+
+### Resource analyzer
+
+Responsibilities:
+
+- Calculate exact structural counts from KIR.
+- Apply a named and versioned target model.
+- Apply a named and versioned error model.
+- Classify each output as exact, estimated, bounded, or unknown.
+- Emit machine-readable and human-readable reports.
+
+### OpenQASM 3 backend
+
+Responsibilities:
+
+- Lower supported KIR instructions.
+- Reject unsupported operations before output generation.
+- Preserve required control flow and measurement dependencies.
+- Produce deterministic output.
+- Attach compiler and model metadata outside executable statements when needed.
+
+## Proposed repository structure after Gate 0
+
+```text
+Ketline/
+  README.md
+  PLAN.md
+  STATUS.md
+  docs/
+  examples/
+  compiler/
+    Cargo.toml
+    crates/
+      ketline-cli/
+      ketline-parser/
+      ketline-types/
+      ketline-kir/
+      ketline-analysis/
+      ketline-openqasm/
+  spec/
+  tests/
+    conform/
+    reject/
+    snapshots/
+    integration/
+  models/
+  tools/
+```
+
+Do not create this implementation structure until Gate 0 passes.
+
+## Interface proposal
+
+```text
+ketline check program.ket
+ketline build program.ket --emit openqasm3
+ketline resources program.ket --model model-name
+ketline run program.ket --backend simulator-name
+```
+
+Each command must support structured output for tests and automation.
+
+## Reproducibility requirements
+
+- Pin compiler and model versions in generated reports.
+- Use stable ordering in diagnostics and generated output.
+- Require an explicit seed for stochastic compiler passes.
+- Store target data separately from language source.
+- Record all assumptions that affect resource estimates.
+
+## Security and correctness boundary
+
+The compiler can prove only the properties defined by its static model. It
+cannot prove hardware availability, calibration quality, physical error rates,
+or algorithm usefulness. User-facing output must keep this boundary explicit.

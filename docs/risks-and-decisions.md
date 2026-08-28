@@ -1,0 +1,58 @@
+# Risks and decisions
+
+## Open decisions
+
+| ID | Decision | Default | Required evidence | Decision point |
+|---|---|---|---|---|
+| D-001 | Standalone or embedded language | Standalone proposal | Phase 0 comparison | Gate 0 |
+| D-002 | Compiler implementation language | Rust | Parser and analysis spike | Start of Phase 2 |
+| D-003 | First execution format | OpenQASM 3 | Reference-program coverage | Gate 0 |
+| D-004 | First QIR support | After version 0.1 | OpenQASM limits or integration need | After Gate 4 |
+| D-005 | Measurement type transition | Unresolved | Semantic examples | Gate 1 |
+| D-006 | Automatic uncomputation | Restricted | Soundness and cost analysis | Gate 1 |
+| D-007 | Error-correction model | Unresolved | B3 benchmark requirements | Start of Phase 5 |
+| D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
+
+## Risk register
+
+| ID | Risk | Effect | Mitigation | Trigger |
+|---|---|---|---|---|
+| R-001 | Existing language already covers the thesis | Ketline duplicates prior work | Run Gate 0 before compiler work | No distinct gap remains |
+| R-002 | Scope becomes a general-purpose language | Version 0.1 does not finish | Enforce non-goals and bounded classical control | New features do not support a benchmark |
+| R-003 | Automatic cleanup changes resource costs | Reports become unpredictable | Make transformations visible and compare before and after costs | Cleanup changes a contract result |
+| R-004 | Resource estimates appear more certain than they are | Users make false hardware claims | Classify outputs and show all assumptions | A report omits model data |
+| R-005 | Backend capability differs from specification | Valid source cannot run | Use capability profiles and fail before submission | Backend rejects generated output |
+| R-006 | Linear checks reject useful programs | Language becomes impractical | Test equivalent valid patterns and scoped borrowing | Frequent workarounds appear |
+| R-007 | Host integration dominates language design | Semantics become provider-specific | Keep KIR free from provider objects | Backend type enters semantic core |
+| R-008 | Fault-tolerance scope lacks physical evidence | Project makes unsupported claims | Treat models as models and validate terminology | Documentation implies hardware proof |
+| R-009 | Syntax work hides semantic gaps | Work appears complete without correctness | Freeze syntax only after Gate 1 | Formatter or editor work starts early |
+| R-010 | Project name conflicts with an existing mark | Rename becomes costly | Perform package, domain, and trademark checks before release | Public release preparation starts |
+
+## Initial decisions
+
+### A-001: Documentation-first discovery
+
+Decision: Complete the problem, semantic, and evaluation documents before the
+production compiler.
+
+Reason: The main risk is duplication or an unclear semantic contribution.
+
+Review condition: Gate 0 passes.
+
+### A-002: Reuse execution infrastructure
+
+Decision: Use existing simulators and execution formats for version 0.1.
+
+Reason: A new simulator does not test the language thesis.
+
+Review condition: Existing tools cannot execute a required reference program.
+
+### A-003: Separate estimates from guarantees
+
+Decision: Every resource value must be labeled as exact, estimated, bounded, or
+unknown.
+
+Reason: Hardware and error-model assumptions can change the result.
+
+Review condition: None. This is a permanent correctness rule unless the project
+adopts a stronger verified model.

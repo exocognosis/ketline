@@ -1,0 +1,197 @@
+# Ketline execution plan
+
+## Objective
+
+Build and test a small fault-tolerance-first quantum language. The compiler
+must check qubit ownership and operation effects. It must also report resource
+costs and compile valid programs to an existing quantum execution format.
+
+Do not build a complete general-purpose language in version 0.1.
+
+## Work rules
+
+1. Complete each phase gate before work starts on the next phase.
+2. Keep all claims tied to tests, specifications, or cited prior work.
+3. Treat source syntax as replaceable until the semantic model is stable.
+4. Use existing simulators and backends. Do not build a simulator in version
+   0.1.
+5. Record material design changes in `docs/risks-and-decisions.md` or a later
+   architecture decision record.
+6. Reject a feature when it does not support a selected use case or a release
+   criterion.
+
+## Phase 0: Problem and prior-art validation
+
+Estimated effort: 1 to 2 weeks.
+
+### Tasks
+
+- Select three reference programs:
+  - Bell-pair preparation
+  - Quantum teleportation with classical feedback
+  - One logical operation under a named error-correction model
+- Implement or collect equivalent versions in the systems under review.
+- Complete the comparison matrix in `docs/prior-art-study.md`.
+- Identify which gaps require language semantics instead of library functions.
+- Write one falsifiable Ketline contribution statement.
+- Decide whether a standalone language is justified.
+
+### Gate 0
+
+Proceed only if all conditions are true:
+
+- At least one important gap remains after the prior-art comparison.
+- A compiler can test or enforce the proposed improvement.
+- The improvement applies to at least two reference programs.
+- The improvement does not require new quantum hardware.
+
+If the gate fails, convert Ketline into a library, compiler plug-in, or research
+prototype. Do not continue only to preserve the original language idea.
+
+## Phase 1: Semantic core
+
+Estimated effort: 1 to 2 weeks.
+
+### Tasks
+
+- Define the values `Qubit`, `Bit`, `Result`, and fixed-size collections.
+- Define ownership, borrowing, movement, measurement, reset, and release.
+- Define the operation effects `unitary`, `measure`, `reset`, and `classical`.
+- Define temporary-qubit allocation and cleanup.
+- Define bounded conditions and bounded loops.
+- Define error and resource contract syntax.
+- Write valid and invalid examples for every rule.
+- Assign a stable diagnostic code to each compile-time error class.
+
+### Gate 1
+
+- The specification resolves every example without an implementation-specific
+  exception.
+- Each invalid example maps to one primary diagnostic.
+- The core does not require unrestricted classical computation.
+
+## Phase 2: Front end
+
+Estimated effort: 2 weeks.
+
+### Tasks
+
+- Select the implementation language. Rust is the default candidate.
+- Implement the lexer and parser.
+- Create a typed abstract syntax tree.
+- Implement source spans and deterministic diagnostics.
+- Add a formatter only after the grammar stabilizes.
+- Add parser snapshot tests and malformed-input tests.
+
+### Gate 2
+
+- All reference programs parse.
+- Malformed programs fail without a compiler crash.
+- Diagnostics identify a source location and a corrective action.
+
+## Phase 3: Ownership and effect checker
+
+Estimated effort: 2 to 3 weeks.
+
+### Tasks
+
+- Track the state and owner of each qubit.
+- Reject copying, double use, use after measurement, and unapproved discard.
+- Validate operation effects across function calls.
+- Validate temporary-qubit cleanup.
+- Build a control-flow representation for branch checks.
+- Add positive and negative conformance tests.
+
+### Gate 3
+
+- The compiler rejects every required negative ownership test.
+- The compiler accepts every valid equivalent program.
+- The checks give the same result on repeated runs.
+- No check depends on simulator behavior.
+
+## Phase 4: Lowering and execution
+
+Estimated effort: 2 to 3 weeks.
+
+### Tasks
+
+- Define the Ketline intermediate representation (KIR).
+- Lower the typed syntax tree to KIR.
+- Apply explicit cleanup and control-flow transformations.
+- Emit OpenQASM 3.
+- Execute output through one existing simulator.
+- Compare output behavior with a direct Qiskit implementation.
+- Keep QIR output behind a later milestone.
+
+### Gate 4
+
+- All executable reference programs compile to valid OpenQASM 3.
+- Simulator results match the defined statistical tolerance.
+- Generated files are reproducible for the same compiler inputs.
+
+## Phase 5: Resource contracts
+
+Estimated effort: 2 to 3 weeks.
+
+### Tasks
+
+- Define a versioned target capability model.
+- Report logical qubits, temporary qubits, gate counts, measurement count, and
+  circuit depth.
+- Add configurable physical error and logical error assumptions.
+- Report assumptions with each estimate.
+- Reject resource contracts that the selected model cannot satisfy.
+- Distinguish exact counts from estimates and upper bounds.
+
+### Gate 5
+
+- Each report states its model, assumptions, units, and uncertainty class.
+- Exact counts match the generated intermediate representation.
+- Estimated values are reproducible from checked-in inputs.
+- The compiler never presents an estimate as a hardware guarantee.
+
+## Phase 6: Version 0.1 release candidate
+
+Estimated effort: 1 to 2 weeks.
+
+### Required deliverables
+
+- Language specification
+- Command-line compiler
+- OpenQASM 3 emitter
+- Resource report command
+- Ten valid example programs
+- At least twenty negative conformance tests
+- Three benchmark comparisons
+- Installation and use instructions
+- Known-limitations document
+- Versioned test results
+
+### Release gate
+
+Release version 0.1 only when all acceptance criteria in
+`docs/evaluation-plan.md` pass.
+
+## Work after version 0.1
+
+Consider these items only after the release gate:
+
+- QIR output
+- Logical-qubit standard library
+- Multiple error-correction models
+- Hardware-provider adapters
+- Language server and editor integration
+- Package management
+- Formal semantics and machine-checked proofs
+- Distributed quantum operations
+- Pulse-level control
+
+## Immediate backlog
+
+1. Complete the prior-art matrix with primary sources.
+2. Freeze the three reference programs and their expected behavior.
+3. Write the version 0.1 semantic rules.
+4. Create ten minimal syntax examples.
+5. Decide whether Ketline is standalone or embedded.
+6. Select the compiler implementation language.
+7. Build a parser spike only after Gate 0 passes.

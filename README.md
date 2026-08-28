@@ -6,9 +6,10 @@ specific design thesis:
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.1 implements a Rust compiler, linear qubit checks, declared effects,
-source resource contracts, a small intermediate representation, OpenQASM 3
-output, and model-labeled resource reports.
+Version 0.2 implements a Rust compiler, linear qubit checks, declared effects,
+source resource contracts, the Ketline intermediate representation (KIR),
+OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
+estimation.
 
 ## Proposed language properties
 
@@ -18,8 +19,8 @@ output, and model-labeled resource reports.
 - Error and resource contracts
 - Logical-qubit and fault-tolerance models
 - Hardware-independent source programs
-- OpenQASM 3 output for the first executable release
-- Quantum Intermediate Representation (QIR) output after the first release
+- OpenQASM 3 and Quantum Intermediate Representation (QIR) output
+- Hash-linked compiler and estimator evidence
 
 These properties are hypotheses until the research and evaluation gates confirm
 them.
@@ -34,7 +35,7 @@ them.
 - [Evaluation plan](docs/evaluation-plan.md): benchmarks and acceptance criteria
 - [Risks and decisions](docs/risks-and-decisions.md): risks, mitigations, and decisions
 - [Project status](STATUS.md): current proof state and next actions
-- [Draft specification](spec/ketline-0.1.md): executable version 0.1 language
+- [Version 0.2 specification](spec/ketline-0.2.md): source and output rules
 - [Benchmark report](docs/benchmark-report.md): Qiskit comparison and simulation
 - [Known limitations](docs/known-limitations.md): unsupported features and proof boundaries
 
@@ -59,42 +60,63 @@ Generate OpenQASM 3:
 ./compiler/target/release/ketline build examples/01-bell-pair.ket
 ```
 
+Generate QIR 1.0:
+
+```sh
+./compiler/target/release/ketline build examples/01-bell-pair.ket \
+  --emit qir --output build/bell.ll
+```
+
 Generate a structural resource report:
 
 ```sh
 ./compiler/target/release/ketline resources examples/01-bell-pair.ket
 ```
 
-Run the illustrative logical resource model:
-
-```sh
-./compiler/target/release/ketline resources examples/03-logical-x.ket \
-  --model models/toy-surface-v0.model
-```
-
-Validate generated OpenQASM and the two behavior benchmarks:
+Install the pinned backend and estimator packages:
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-validation.txt
-.venv/bin/python tools/validate_qasm.py
+```
+
+Run the Microsoft QDK resource estimator. The script applies the stricter of
+the model limit and the source `logical_error` target.
+
+```sh
+.venv/bin/python tools/estimate_qdk.py examples/03-logical-x.ket
+```
+
+Validate OpenQASM 3 on Qiskit Aer and QIR on QIR Runner:
+
+```sh
+.venv/bin/python tools/validate_backends.py
+```
+
+Build one hash-linked evidence report:
+
+```sh
+.venv/bin/python tools/build_evidence.py examples/01-bell-pair.ket \
+  --output build/bell-evidence.json
 ```
 
 ## Initial success condition
 
-The version 0.1 prototype:
+The version 0.2 prototype:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
-2. Compiles valid programs to OpenQASM 3.
-3. Runs the generated programs through at least one existing simulator.
+2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
+3. Runs generated programs on Qiskit Aer and QIR Runner.
 4. Produces reproducible resource reports for the benchmark suite.
 5. Detects five of five selected Ketline policy violations before emission.
+6. Records source, KIR, OpenQASM, QIR, model, and estimator hashes.
 
 The checked-in reports record the exact validation results.
 
 ## Current boundary
 
 The project does not claim formal soundness, research novelty, or
-fault-tolerant hardware execution. The Phase 0 study found that several proposed
+fault-tolerant hardware execution. QDK results are estimates under the recorded
+model parameters. The Phase 0 study found that several proposed
 features already exist in Guppy, Silq, Q#, CUDA-Q, OpenQASM 3, and QIR. Ketline
 tests their integration with source resource contracts.

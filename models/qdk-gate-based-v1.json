@@ -1,0 +1,18 @@
+{
+  "architecture": {
+    "error_rate": 0.0001,
+    "gate_time_ns": 100,
+    "kind": "GateBased",
+    "measurement_time_ns": 500
+  },
+  "error_correction": {
+    "kind": "SurfaceCode"
+  },
+  "factory": {
+    "kind": "RoundBasedFactory"
+  },
+  "max_error": 0.01,
+  "provider": "Microsoft QDK qdk.qre",
+  "qdk_version": "1.31.0",
+  "schema": "ketline.qdk-resource-model.v1"
+}

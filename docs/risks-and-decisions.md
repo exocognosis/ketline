@@ -7,10 +7,10 @@
 | D-001 | Standalone or embedded language | Standalone proposal | Phase 0 comparison | Gate 0 |
 | D-002 | Compiler implementation language | Rust | Parser and analysis spike | Start of Phase 2 |
 | D-003 | First execution format | OpenQASM 3 | Reference-program coverage | Gate 0 |
-| D-004 | First QIR support | After version 0.1 | OpenQASM limits or integration need | After Gate 4 |
+| D-004 | First QIR support | QIR 1.0 adaptive profile | Cross-backend tests | Completed in 0.2 |
 | D-005 | Measurement type transition | Unresolved | Semantic examples | Gate 1 |
 | D-006 | Automatic uncomputation | Restricted | Soundness and cost analysis | Gate 1 |
-| D-007 | Error-correction model | Unresolved | B3 benchmark requirements | Start of Phase 5 |
+| D-007 | Error-correction model | Microsoft QDK `qdk.qre` | Pinned integration test | Completed in 0.2 |
 | D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
 
 ## Risk register
@@ -56,3 +56,21 @@ Reason: Hardware and error-model assumptions can change the result.
 
 Review condition: None. This is a permanent correctness rule unless the project
 adopts a stronger verified model.
+
+### A-004: Use QIR as the second backend format
+
+Decision: Emit deterministic QIR 1.0 adaptive-profile LLVM text.
+
+Reason: QIR Runner gives an execution path that is independent of the OpenQASM
+and Qiskit path. Microsoft QDK also consumes this output for estimation.
+
+Review condition: A required program needs another QIR profile.
+
+### A-005: Replace the toy estimator
+
+Decision: Use pinned Microsoft QDK `qdk.qre` packages and a versioned model.
+
+Reason: A maintained estimator gives reproducible model inputs and traceable
+version data. The integration applies the source logical-error target.
+
+Review condition: The QDK interface or the selected model changes.

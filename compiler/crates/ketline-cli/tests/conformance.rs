@@ -39,6 +39,29 @@ fn physical_examples_emit_openqasm3() {
 }
 
 #[test]
+fn all_examples_emit_qir() {
+    let examples = repository_root().join("examples");
+    let mut paths = files_with_extension(&examples, "ket");
+    paths.sort();
+    for path in paths {
+        let source = fs::read_to_string(&path).expect("read example");
+        let output = ketline::build_qir(&source)
+            .unwrap_or_else(|diagnostics| panic!("{} failed: {diagnostics:#?}", path.display()));
+        assert!(output.contains("qir_profiles\"=\"adaptive_profile"));
+        assert!(output.contains("define i64 @ENTRYPOINT__"));
+    }
+}
+
+#[test]
+fn qir_output_is_deterministic() {
+    let path = repository_root().join("examples/02-teleportation.ket");
+    let source = fs::read_to_string(path).expect("read example");
+    let first = ketline::build_qir(&source).expect("first QIR build");
+    let second = ketline::build_qir(&source).expect("second QIR build");
+    assert_eq!(first, second);
+}
+
+#[test]
 fn rejection_suite_returns_expected_codes() {
     let reject = repository_root().join("tests/reject");
     let mut paths = files_with_extension(&reject, "ket");
@@ -82,30 +105,16 @@ fn openqasm_output_is_deterministic() {
 }
 
 #[test]
-fn logical_resource_model_is_reproducible() {
+fn structural_resource_report_is_reproducible() {
     let root = repository_root();
     let source =
         fs::read_to_string(root.join("examples/03-logical-x.ket")).expect("read logical example");
     let (program, analysis) = ketline::check_source(&source).expect("check logical example");
-    let model = ketline::model::ResourceModel::load(&root.join("models/toy-surface-v0.model"))
-        .expect("load model");
-    let target = program.logical_error_target.expect("logical error target");
-    let estimate = model
-        .estimate(
-            analysis.resources.logical_allocations,
-            analysis.resources.logical_gate_count,
-            target,
-        )
-        .expect("estimate resources");
-    assert_eq!(estimate.code_distance, 17);
-    assert_eq!(estimate.physical_qubits, 578);
-    assert_eq!(estimate.estimated_cycles, 17);
-    assert!(estimate.logical_error_estimate <= target);
-
-    let report = ketline::report::json(&program, &analysis, Some((&model, &estimate)));
-    assert!(report.contains("\"classification\":\"estimated\""));
-    assert!(report.contains("\"model\":\"toy-surface-v0\""));
-    assert!(report.contains("\"logical_error_formula\""));
+    let first = ketline::report::json(&program, &analysis);
+    let second = ketline::report::json(&program, &analysis);
+    assert_eq!(first, second);
+    assert!(first.contains("\"classification\":\"exact_except_depth_upper_bound\""));
+    assert!(first.contains("\"logical_allocations\":1"));
 }
 
 #[test]
@@ -118,6 +127,82 @@ fn bell_pair_lowers_to_expected_kir() {
     assert_eq!(kir.bit_count, 2);
     assert_eq!(kir.operations.len(), 4);
     assert_eq!(kir.outputs.len(), 2);
+}
+
+#[test]
+fn evidence_records_hashes_passes_and_contract_decisions() {
+    let root = repository_root();
+    let path = root.join("examples/01-bell-pair.ket");
+    let source = fs::read_to_string(&path).expect("read example");
+    let (program, analysis) = ketline::check_source(&source).expect("check example");
+    let model_contents = "{\"model\":\"test\"}";
+    let source_hash = ketline::evidence::sha256(source.as_bytes());
+    let qir_hash =
+        ketline::evidence::sha256(ketline::build_qir(&source).expect("build QIR").as_bytes());
+    let model_hash = ketline::evidence::sha256(model_contents.as_bytes());
+    let estimator_contents = format!(
+        "{{\"status\":\"passed\",\"source\":{{\"sha256\":\"{source_hash}\"}},\"qir\":{{\"sha256\":\"{qir_hash}\"}},\"model\":{{\"sha256\":\"{model_hash}\"}}}}"
+    );
+    let report = ketline::evidence::generate(
+        "examples/01-bell-pair.ket",
+        &source,
+        &program,
+        &analysis,
+        Some(ketline::evidence::ExternalEvidence {
+            path: "models/test.json".to_string(),
+            contents: model_contents.to_string(),
+        }),
+        Some(ketline::evidence::ExternalEvidence {
+            path: "reports/test.json".to_string(),
+            contents: estimator_contents,
+        }),
+    )
+    .expect("generate evidence");
+    let value: serde_json::Value = serde_json::from_str(&report).expect("parse evidence");
+    for pointer in [
+        "/source/sha256",
+        "/artifacts/kir/sha256",
+        "/artifacts/openqasm3/sha256",
+        "/artifacts/qir/sha256",
+        "/model/sha256",
+        "/estimator/sha256",
+    ] {
+        assert_eq!(
+            value
+                .pointer(pointer)
+                .and_then(|item| item.as_str())
+                .unwrap()
+                .len(),
+            64
+        );
+    }
+    assert_eq!(value["passes"].as_array().unwrap().len(), 6);
+    assert_eq!(value["resource_contracts"].as_array().unwrap().len(), 4);
+    assert!(value["resource_contracts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .all(|decision| decision["status"] == "passed"));
+}
+
+#[test]
+fn evidence_rejects_a_mismatched_estimator() {
+    let root = repository_root();
+    let source = fs::read_to_string(root.join("examples/01-bell-pair.ket")).expect("read example");
+    let (program, analysis) = ketline::check_source(&source).expect("check example");
+    let error = ketline::evidence::generate(
+        "examples/01-bell-pair.ket",
+        &source,
+        &program,
+        &analysis,
+        None,
+        Some(ketline::evidence::ExternalEvidence {
+            path: "reports/mismatch.json".to_string(),
+            contents: "{\"status\":\"passed\",\"source\":{\"sha256\":\"wrong\"},\"qir\":{\"sha256\":\"wrong\"}}".to_string(),
+        }),
+    )
+    .expect_err("mismatched evidence must fail");
+    assert_eq!(error.code, "A003");
 }
 
 fn files_with_extension(directory: &Path, extension: &str) -> Vec<PathBuf> {

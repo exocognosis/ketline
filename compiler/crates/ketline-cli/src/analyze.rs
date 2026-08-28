@@ -20,6 +20,17 @@ pub struct Resources {
 pub struct Analysis {
     pub resources: Resources,
     pub inferred_effects: BTreeSet<Effect>,
+    pub contract_decisions: Vec<ContractDecision>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ContractDecision {
+    pub resource: String,
+    pub actual: u64,
+    pub limit: u64,
+    pub passed: bool,
+    pub line: usize,
+    pub column: usize,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -119,6 +130,7 @@ pub fn analyze(program: &Program) -> Result<Analysis, Vec<Diagnostic>> {
         );
     }
 
+    let mut contract_decisions = Vec::new();
     for contract in &program.contracts {
         let actual = match contract.key {
             ResourceKey::Qubits | ResourceKey::TempQubits => {
@@ -128,7 +140,16 @@ pub fn analyze(program: &Program) -> Result<Analysis, Vec<Diagnostic>> {
             ResourceKey::Gates => analyzer.resources.gate_count,
             ResourceKey::Measurements => analyzer.resources.measurements,
         };
-        if actual > contract.max {
+        let passed = actual <= contract.max;
+        contract_decisions.push(ContractDecision {
+            resource: contract.key.as_str().to_string(),
+            actual,
+            limit: contract.max,
+            passed,
+            line: contract.line,
+            column: contract.column,
+        });
+        if !passed {
             analyzer.diagnostics.push(
                 Diagnostic::new(
                     "R001",
@@ -152,6 +173,7 @@ pub fn analyze(program: &Program) -> Result<Analysis, Vec<Diagnostic>> {
         Ok(Analysis {
             resources: analyzer.resources,
             inferred_effects: analyzer.effects,
+            contract_decisions,
         })
     } else {
         Err(analyzer.diagnostics)

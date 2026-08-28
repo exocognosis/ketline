@@ -3,8 +3,6 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::process;
 
-use ketline::model::ResourceModel;
-
 fn main() {
     if let Err(message) = run() {
         eprintln!("{message}");
@@ -42,41 +40,67 @@ fn run() -> Result<(), String> {
         }
         "build" => {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
-            reject_unknown_options(&args[2..], &["--output"])?;
-            let qasm = ketline::build_openqasm3(&source).map_err(format_diagnostics)?;
+            let emit =
+                option_value(&args[2..], "--emit").unwrap_or_else(|| "openqasm3".to_string());
+            reject_unknown_options(&args[2..], &["--output", "--emit"])?;
+            let artifact = match emit.as_str() {
+                "openqasm3" => ketline::build_openqasm3(&source),
+                "qir" => ketline::build_qir(&source),
+                _ => return Err(format!("unknown emission format `{emit}`")),
+            }
+            .map_err(format_diagnostics)?;
             if let Some(path) = output {
-                fs::write(&path, qasm)
+                fs::write(&path, artifact)
                     .map_err(|error| format!("cannot write `{}`: {error}", path.display()))?;
                 println!("wrote {}", path.display());
             } else {
-                print!("{qasm}");
+                print!("{artifact}");
             }
         }
         "resources" => {
-            let model_path = option_value(&args[2..], "--model").map(PathBuf::from);
-            reject_unknown_options(&args[2..], &["--model"])?;
+            reject_unknown_options(&args[2..], &[])?;
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
-            let model_and_estimate = if let Some(path) = model_path.as_deref() {
-                let model =
-                    ResourceModel::load(path).map_err(|diagnostic| diagnostic.to_string())?;
-                let target = program.logical_error_target.ok_or_else(|| {
-                    "a resource model requires `target(logical_error <= value)`".to_string()
-                })?;
-                let estimate = model
-                    .estimate(
-                        analysis.resources.logical_allocations,
-                        analysis.resources.logical_gate_count,
-                        target,
-                    )
-                    .map_err(|diagnostic| diagnostic.to_string())?;
-                Some((model, estimate))
-            } else {
-                None
-            };
-            let borrowed = model_and_estimate
+            print!("{}", ketline::report::json(&program, &analysis));
+        }
+        "evidence" => {
+            let output = option_value(&args[2..], "--output").map(PathBuf::from);
+            let model_path = option_value(&args[2..], "--model").map(PathBuf::from);
+            let estimator_path = option_value(&args[2..], "--estimator-report").map(PathBuf::from);
+            reject_unknown_options(&args[2..], &["--output", "--model", "--estimator-report"])?;
+            let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
+            let model_contents = read_optional(&model_path)?;
+            let estimator_contents = read_optional(&estimator_path)?;
+            let model =
+                model_path
+                    .as_ref()
+                    .zip(model_contents.as_deref())
+                    .map(|(path, contents)| ketline::evidence::ExternalEvidence {
+                        path: evidence_path(path),
+                        contents: contents.to_string(),
+                    });
+            let estimator = estimator_path
                 .as_ref()
-                .map(|(model, estimate)| (model, estimate));
-            print!("{}", ketline::report::json(&program, &analysis, borrowed));
+                .zip(estimator_contents.as_deref())
+                .map(|(path, contents)| ketline::evidence::ExternalEvidence {
+                    path: evidence_path(path),
+                    contents: contents.to_string(),
+                });
+            let evidence = ketline::evidence::generate(
+                &evidence_path(Path::new(source_path)),
+                &source,
+                &program,
+                &analysis,
+                model,
+                estimator,
+            )
+            .map_err(|diagnostic| diagnostic.to_string())?;
+            if let Some(path) = output {
+                fs::write(&path, evidence)
+                    .map_err(|error| format!("cannot write `{}`: {error}", path.display()))?;
+                println!("wrote {}", path.display());
+            } else {
+                print!("{evidence}");
+            }
         }
         _ => return Err(format!("unknown command `{command}`")),
     }
@@ -112,17 +136,34 @@ fn format_diagnostics(diagnostics: Vec<ketline::diagnostic::Diagnostic>) -> Stri
         .join("\n")
 }
 
+fn read_optional(path: &Option<PathBuf>) -> Result<Option<String>, String> {
+    path.as_ref()
+        .map(|path| {
+            fs::read_to_string(path)
+                .map_err(|error| format!("cannot read `{}`: {error}", path.display()))
+        })
+        .transpose()
+}
+
+fn evidence_path(path: &Path) -> String {
+    let absolute = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
+    if let Ok(current) = env::current_dir() {
+        if let Ok(relative) = absolute.strip_prefix(current) {
+            return relative.to_string_lossy().into_owned();
+        }
+    }
+    path.file_name()
+        .map(|name| name.to_string_lossy().into_owned())
+        .unwrap_or_else(|| path.to_string_lossy().into_owned())
+}
+
 fn print_help() {
     println!(
         "Ketline research compiler\n\n\
 Usage:\n  \
 ketline check <file>\n  \
-ketline build <file> [--output <file>]\n  \
-ketline resources <file> [--model <file>]\n"
+ketline build <file> [--emit openqasm3|qir] [--output <file>]\n  \
+ketline resources <file>\n  \
+ketline evidence <file> [--model <file>] [--estimator-report <file>] [--output <file>]\n"
     );
-}
-
-#[allow(dead_code)]
-fn _path(value: &str) -> &Path {
-    Path::new(value)
 }

@@ -29,6 +29,31 @@ ran the two required behavior benchmarks with 4,096 shots and seed 4,271.
 
 The generated validation report records exact counts and dependency versions.
 
+## Cross-backend results
+
+Version 0.2 executes the nine physical examples on Qiskit Aer 0.17.2 and QIR
+Runner 0.9.6. Each statistical test uses 4,096 shots and seed 4,271. The test
+compares normalized output distributions with total variation distance (TVD).
+The acceptance limit is 0.08.
+
+| Benchmark | TVD | Result |
+|---|---:|---|
+| Bell pair | 0.008544921875 | Passed |
+| Teleportation | 0.02783203125 | Passed |
+| Maximum across measured examples | 0.02783203125 | Passed |
+
+Both backends produced only `00` and `11` for the Bell program. Both backends
+produced final result `1` for every teleportation shot.
+
+## Fault-tolerance estimate
+
+Microsoft QDK `qdk.qre` 1.31.0 consumed the QIR for `03-logical-x.ket`. The
+source target is `1e-9`. The selected model uses a gate error rate of `1e-4`, a
+100 ns gate time, and a 500 ns measurement time.
+
+The estimator returned 966 physical qubits, 9,000 ns runtime, and estimated
+error `1.8e-11`. These values are model outputs. They are not hardware results.
+
 ## Policy-check comparison
 
 The comparison seeded five violations of Ketline 0.1 policy:

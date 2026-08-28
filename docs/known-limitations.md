@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.1 research prototype.
+This document applies to the Ketline 0.2 research prototype.
 
 ## Language limits
 
@@ -29,19 +29,21 @@ This document applies to the Ketline 0.1 research prototype.
 - Structural counts describe the Ketline source and lowered KIR.
 - Branch gate counts include the instructions in both branches.
 - Circuit depth is a conservative upper bound.
-- The `toy-surface-v0` model exists only to test model plumbing.
-- The report states the toy model formulas and every numeric parameter.
-- The toy model is not a validated quantum error-correction estimate.
+- Fault-tolerance estimates use Microsoft QDK `qdk.qre` 1.31.0.
+- The checked-in model selects `GateBased`, `SurfaceCode`, and
+  `RoundBasedFactory` parameters.
+- The QDK integration is tested. Its estimates are not hardware measurements.
 - Resource reports do not guarantee hardware availability or performance.
 
 ## Backend limits
 
 - OpenQASM 3 output supports physical qubits only.
-- QIR output is not implemented.
+- QIR output targets QIR 1.0 `adaptive_profile` only.
+- QIR output uses fixed qubit and result handles.
 - OpenQASM output uses fixed registers.
 - Pulse operations and timing are not implemented.
 - Provider capability profiles are not implemented.
-- The tests use Qiskit Aer. They do not include quantum hardware.
+- The tests use Qiskit Aer and QIR Runner. They do not include quantum hardware.
 
 ## Tooling limits
 
@@ -49,7 +51,7 @@ This document applies to the Ketline 0.1 research prototype.
 - The compiler has no formatter or language server.
 - The project has no package manager.
 - The command-line interface emits JSON through a fixed schema without a
-  compatibility commitment beyond version 0.1.
+  compatibility commitment beyond version 0.2.
 - The project license remains unresolved.
 - The first hosted GitHub Actions job did not start because GitHub reported an
   account billing lock. Local formatting, lint, release tests, OpenQASM parsing,
@@ -60,8 +62,9 @@ This document applies to the Ketline 0.1 research prototype.
 The test results support these claims:
 
 - The checked programs pass or fail with the recorded diagnostic codes.
-- The nine physical examples produce OpenQASM that Qiskit 2.5.2 can parse.
-- The Bell-pair and teleportation examples pass the recorded Aer checks.
+- The nine physical examples pass Qiskit Aer and QIR Runner conformance checks.
+- The QDK estimator consumes Ketline QIR and honors the source error target.
+- Evidence reports reject mismatched source, QIR, and model hashes.
 
 The results do not support claims of formal correctness, fault tolerance,
 quantum advantage, research novelty, production readiness, or hardware

@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Build one Ketline evidence report with a QDK estimate."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import tempfile
+from pathlib import Path
+
+from estimate_qdk import ROOT, run_estimate
+
+
+MANIFEST = ROOT / "compiler" / "Cargo.toml"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--model", type=Path, default=ROOT / "models/qdk-gate-based-v1.json")
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    source = args.source.resolve()
+    model = args.model.resolve()
+    output = args.output.resolve()
+
+    estimate = run_estimate(source, model)
+    with tempfile.TemporaryDirectory(prefix="ketline-evidence-") as directory:
+        estimate_path = Path(directory) / "qdk-estimate.json"
+        estimate_path.write_text(json.dumps(estimate, indent=2, sort_keys=True) + "\n")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                "cargo",
+                "run",
+                "-q",
+                "--manifest-path",
+                str(MANIFEST),
+                "-p",
+                "ketline-cli",
+                "--",
+                "evidence",
+                str(source),
+                "--model",
+                str(model),
+                "--estimator-report",
+                str(estimate_path),
+                "--output",
+                str(output),
+            ],
+            check=True,
+        )
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

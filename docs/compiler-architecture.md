@@ -11,12 +11,10 @@ Ketline source
     -> ownership and effect analysis
     -> Ketline intermediate representation (KIR)
     -> resource analysis
-    -> OpenQASM 3 lowering
-    -> existing simulator or quantum backend
+    -> OpenQASM 3 lowering -> Qiskit Aer
+    -> QIR 1.0 lowering -> QIR Runner or QDK estimator
+    -> evidence report
 ```
-
-QIR is a later output target. OpenQASM 3 is the first target because the initial
-use cases require circuit operations and classical feedback.
 
 ## Components
 
@@ -83,6 +81,24 @@ Responsibilities:
 - Produce deterministic output.
 - Attach compiler and model metadata outside executable statements when needed.
 
+### QIR backend
+
+Responsibilities:
+
+- Lower physical and modeled logical qubits to fixed QIR handles.
+- Emit QIR 1.0 adaptive-profile LLVM text.
+- Preserve measurement-dependent control flow.
+- Emit deterministic result records and module metadata.
+
+### Evidence generator
+
+Responsibilities:
+
+- Hash source, canonical KIR, OpenQASM 3, QIR, model, and estimator data.
+- Record each compiler pass in execution order.
+- Record each resource-contract value, limit, source location, and decision.
+- Reject an estimator report when its source, QIR, or model hash differs.
+
 ## Proposed repository structure after Gate 0
 
 ```text
@@ -118,8 +134,8 @@ Do not create this implementation structure until Gate 0 passes.
 ```text
 ketline check program.ket
 ketline build program.ket --emit openqasm3
-ketline resources program.ket --model model-name
-ketline run program.ket --backend simulator-name
+ketline resources program.ket
+ketline evidence program.ket --model model.json --estimator-report estimate.json
 ```
 
 Each command must support structured output for tests and automation.

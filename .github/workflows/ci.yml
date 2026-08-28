@@ -23,5 +23,9 @@ jobs:
         run: cargo clippy --manifest-path compiler/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Run compiler tests
         run: cargo test --manifest-path compiler/Cargo.toml --workspace
-      - name: Validate OpenQASM and simulations
-        run: python tools/validate_qasm.py --output build/validation-report.json
+      - name: Validate cross-backend semantics
+        run: python tools/validate_backends.py --output build/cross-backend-report.json
+      - name: Validate QDK resource estimate
+        run: python tools/estimate_qdk.py examples/03-logical-x.ket --output build/qdk-estimate.json
+      - name: Validate evidence report
+        run: python tools/build_evidence.py examples/01-bell-pair.ket --output build/bell-evidence.json

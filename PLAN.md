@@ -2,7 +2,7 @@
 
 ## Execution status
 
-Phases 0 through 6 completed for the version 0.1 research prototype on
+Phases 0 through 7 completed through the version 0.2 research prototype on
 2026-08-28. The release remains a research release. It does not make formal
 soundness or fault-tolerant hardware claims.
 
@@ -178,11 +178,33 @@ Estimated effort: 1 to 2 weeks.
 Release version 0.1 only when all acceptance criteria in
 `docs/evaluation-plan.md` pass.
 
-## Work after version 0.1
+## Phase 7: Version 0.2 backend and evidence work
+
+Status: complete on 2026-08-28.
+
+### Tasks
+
+- Emit deterministic QIR 1.0 adaptive-profile LLVM text.
+- Execute QIR with QIR Runner as the second backend.
+- Compare QIR Runner and Qiskit Aer output distributions.
+- Add hash-linked evidence and compiler-decision records.
+- Replace the toy estimator with Microsoft QDK `qdk.qre`.
+- Apply the source logical-error target to QDK estimates.
+
+### Gate 7
+
+- All ten examples emit QIR and execute with QIR Runner.
+- Nine physical examples pass cross-backend conformance.
+- Evidence tests cover all required hashes and decisions.
+- QDK consumes Ketline QIR and returns a reproducible estimate.
+
+Gate 7 passed locally. Hosted GitHub Actions remains blocked by the account
+billing state.
+
+## Work after version 0.2
 
 Consider these items only after the release gate:
 
-- QIR output
 - Logical-qubit standard library
 - Multiple error-correction models
 - Hardware-provider adapters
@@ -192,15 +214,12 @@ Consider these items only after the release gate:
 - Distributed quantum operations
 - Pulse-level control
 
-The post-0.1 work list is not authorized release scope. Each item requires a new
+The post-0.2 work list is not authorized release scope. Each item requires a new
 design decision and test gate.
 
 ## Immediate backlog
 
-1. Complete the prior-art matrix with primary sources.
-2. Freeze the three reference programs and their expected behavior.
-3. Write the version 0.1 semantic rules.
-4. Create ten minimal syntax examples.
-5. Decide whether Ketline is standalone or embedded.
-6. Select the compiler implementation language.
-7. Build a parser spike only after Gate 0 passes.
+1. Define backend capability profiles.
+2. Add negative tests for unsupported backend features.
+3. Define the KIR versioning and compatibility policy.
+4. Decide whether to formalize the ownership rules.

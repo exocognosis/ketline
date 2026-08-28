@@ -2,10 +2,11 @@ pub mod analyze;
 pub mod ast;
 pub mod diagnostic;
 pub mod emit;
+pub mod evidence;
 pub mod kir;
 pub mod lexer;
-pub mod model;
 pub mod parser;
+pub mod qir;
 pub mod report;
 
 use analyze::{analyze, Analysis};
@@ -21,4 +22,9 @@ pub fn check_source(source: &str) -> Result<(Program, Analysis), Vec<Diagnostic>
 pub fn build_openqasm3(source: &str) -> Result<String, Vec<Diagnostic>> {
     let (program, _) = check_source(source)?;
     emit::openqasm3(&program).map_err(|diagnostic| vec![diagnostic])
+}
+
+pub fn build_qir(source: &str) -> Result<String, Vec<Diagnostic>> {
+    let (program, _) = check_source(source)?;
+    qir::emit(&program).map_err(|diagnostic| vec![diagnostic])
 }

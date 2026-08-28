@@ -1,8 +1,0 @@
-# Illustrative model for compiler plumbing tests.
-# It is not a validated fault-tolerant hardware model.
-name = toy-surface-v0
-physical_error_rate = 0.001
-threshold = 0.01
-prefactor = 0.1
-physical_qubits_factor = 2.0
-cycle_time_ns = 1000

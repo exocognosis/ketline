@@ -1,0 +1,17 @@
+operation conditional_else
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 3)
+{
+    let selector = allocate();
+    let target = allocate();
+    h(selector);
+    let bit = measure(selector);
+    if bit {
+        x(target);
+    } else {
+        z(target);
+    }
+    h(target);
+    let result = measure(target);
+    output(result);
+}

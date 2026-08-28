@@ -1,0 +1,7 @@
+// expect: R001
+operation gate_contract effects(unitary, measure) requires(gates <= 1) {
+    let q = allocate();
+    h(q);
+    x(q);
+    let result = measure(q);
+}

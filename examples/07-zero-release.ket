@@ -1,0 +1,7 @@
+operation zero_release
+effects()
+requires(qubits <= 1, depth <= 0)
+{
+    let q = allocate();
+    release(q);
+}

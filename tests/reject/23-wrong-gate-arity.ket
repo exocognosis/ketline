@@ -1,0 +1,6 @@
+// expect: T003
+operation wrong_arity effects(unitary, measure) {
+    let q = allocate();
+    cx(q);
+    let result = measure(q);
+}

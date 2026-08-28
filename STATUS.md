@@ -10,23 +10,32 @@ Status date: 2026-08-28
 - Created the phase plan and release gates.
 - Proposed the language core and compiler architecture.
 - Defined the first evaluation method.
+- Completed the Phase 0 prior-art gate with a reduced contribution claim.
+- Implemented the Rust parser, static analyzer, and command-line interface.
+- Implemented qubit ownership, effect, and resource-contract checks.
+- Implemented the Ketline intermediate representation and OpenQASM 3 output.
+- Added ten valid examples and twenty-six negative conformance programs.
+- Added the illustrative logical resource model and labeled estimate report.
+- Parsed all nine physical examples with Qiskit 2.5.2.
+- Passed Bell-pair and teleportation simulation checks with Aer 0.17.2.
+- Added continuous integration for formatting, linting, tests, and simulation.
 
 ## Current state
 
-- Planning: complete for the initial discovery cycle
-- Prior-art validation: not started
-- Language specification: proposed, not validated
-- Compiler: not started
-- Runtime integration: not started
-- Hardware validation: not started
+- Planning: complete for version 0.1
+- Prior-art validation: conditional pass
+- Language specification: executable draft
+- Compiler: version 0.1 prototype implemented
+- Runtime integration: Qiskit OpenQASM import and Aer simulation passed
+- Hardware validation: not started and not required for version 0.1
 
 ## Next action
 
-Complete Phase 0. Do not start the production compiler until Gate 0 confirms a
-distinct and testable contribution.
+Review the version 0.1 design and decide whether to continue with formal
+semantics, QIR output, or an embedded-language experiment.
 
 ## Proof state
 
-Ketline is currently a design proposal. No document in this repository proves
-that the language is novel, correct, fault tolerant, or suitable for production
-use.
+Ketline is a tested research compiler prototype. The tests support the listed
+compiler checks and simulator behavior only. They do not prove that the language
+is novel, formally sound, fault tolerant, or suitable for production use.

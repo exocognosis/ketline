@@ -1,0 +1,11 @@
+// expect: Q006
+operation branch_consume_mismatch effects(measure, classical) {
+    let selector = allocate();
+    let q = allocate();
+    let bit = measure(selector);
+    if bit {
+        let result = measure(q);
+    }
+    reset(q);
+    release(q);
+}

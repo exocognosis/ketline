@@ -1,0 +1,7 @@
+// expect: R001
+operation measurement_contract effects(measure) requires(measurements <= 1) {
+    let a = allocate();
+    let b = allocate();
+    let ma = measure(a);
+    let mb = measure(b);
+}

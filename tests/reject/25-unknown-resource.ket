@@ -1,0 +1,3 @@
+// expect: P005
+operation unknown_resource effects() requires(fidelity <= 1) {
+}

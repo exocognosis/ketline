@@ -1,0 +1,6 @@
+// expect: Q005
+operation unsafe_release effects(unitary) {
+    let q = allocate();
+    h(q);
+    release(q);
+}

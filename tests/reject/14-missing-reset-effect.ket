@@ -1,0 +1,6 @@
+// expect: E001
+operation missing_reset effects() {
+    let q = allocate();
+    reset(q);
+    release(q);
+}

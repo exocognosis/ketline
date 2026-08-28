@@ -1,0 +1,4 @@
+// expect: Q004
+operation leaked_qubit effects() {
+    let q = allocate();
+}

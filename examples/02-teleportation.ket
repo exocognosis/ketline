@@ -1,0 +1,26 @@
+operation teleportation
+effects(unitary, measure, classical)
+requires(qubits <= 3, depth <= 5, gates <= 7, measurements <= 3)
+{
+    let source = allocate();
+    let a = allocate();
+    let b = allocate();
+
+    x(source);
+    h(a);
+    cx(a, b);
+    cx(source, a);
+    h(source);
+
+    let m_source = measure(source);
+    let m_a = measure(a);
+    if m_a {
+        x(b);
+    }
+    if m_source {
+        z(b);
+    }
+
+    let result = measure(b);
+    output(result);
+}

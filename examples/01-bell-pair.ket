@@ -1,0 +1,13 @@
+operation bell_pair
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 3, gates <= 2, measurements <= 2)
+{
+    let a = allocate();
+    let b = allocate();
+    h(a);
+    cx(a, b);
+    let ma = measure(a);
+    let mb = measure(b);
+    output(ma);
+    output(mb);
+}

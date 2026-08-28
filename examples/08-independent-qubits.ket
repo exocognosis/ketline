@@ -1,0 +1,13 @@
+operation independent_qubits
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 2)
+{
+    let a = allocate();
+    let b = allocate();
+    h(a);
+    x(b);
+    let ma = measure(a);
+    let mb = measure(b);
+    output(ma);
+    output(mb);
+}

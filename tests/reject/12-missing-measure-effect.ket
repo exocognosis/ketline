@@ -1,0 +1,5 @@
+// expect: E001
+operation missing_measure effects() {
+    let q = allocate();
+    let result = measure(q);
+}

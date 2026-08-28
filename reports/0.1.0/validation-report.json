@@ -1,0 +1,84 @@
+{
+  "bell_pair": {
+    "allowed_outcomes": [
+      "00",
+      "11"
+    ],
+    "counts": {
+      "00": 2011,
+      "11": 2085
+    },
+    "tolerance": [
+      0.45,
+      0.55
+    ],
+    "zero_fraction": 0.490966796875
+  },
+  "parsed_programs": [
+    {
+      "classical_bits": 2,
+      "operations": {"cx": 1, "h": 1, "measure": 2},
+      "qubits": 2,
+      "source": "01-bell-pair.ket"
+    },
+    {
+      "classical_bits": 3,
+      "operations": {"cx": 2, "h": 2, "if_else": 2, "measure": 3, "x": 1},
+      "qubits": 3,
+      "source": "02-teleportation.ket"
+    },
+    {
+      "classical_bits": 0,
+      "operations": {"h": 1, "reset": 1},
+      "qubits": 1,
+      "source": "04-reset-release.ket"
+    },
+    {
+      "classical_bits": 1,
+      "operations": {"measure": 1},
+      "qubits": 1,
+      "source": "05-single-measure.ket"
+    },
+    {
+      "classical_bits": 2,
+      "operations": {"h": 1, "if_else": 1, "measure": 2},
+      "qubits": 2,
+      "source": "06-conditional-x.ket"
+    },
+    {
+      "classical_bits": 0,
+      "operations": {},
+      "qubits": 1,
+      "source": "07-zero-release.ket"
+    },
+    {
+      "classical_bits": 2,
+      "operations": {"h": 1, "measure": 2, "x": 1},
+      "qubits": 2,
+      "source": "08-independent-qubits.ket"
+    },
+    {
+      "classical_bits": 1,
+      "operations": {"h": 1, "measure": 1, "s": 1, "t": 1, "z": 1},
+      "qubits": 1,
+      "source": "09-phase-chain.ket"
+    },
+    {
+      "classical_bits": 2,
+      "operations": {"h": 2, "if_else": 1, "measure": 2},
+      "qubits": 2,
+      "source": "10-conditional-else.ket"
+    }
+  ],
+  "qiskit_aer_version": "0.17.2",
+  "qiskit_version": "2.5.2",
+  "schema": "ketline.validation-report.v0",
+  "seed": 4271,
+  "shots": 4096,
+  "status": "passed",
+  "teleportation": {
+    "counts": {"100": 1075, "101": 1065, "110": 979, "111": 977},
+    "incorrect_output_shots": 0,
+    "prepared_output": 1
+  }
+}

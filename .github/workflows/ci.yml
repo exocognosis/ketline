@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compiler:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements-validation.txt
+      - name: Check formatting
+        run: cargo fmt --manifest-path compiler/Cargo.toml --all -- --check
+      - name: Run Clippy
+        run: cargo clippy --manifest-path compiler/Cargo.toml --workspace --all-targets -- -D warnings
+      - name: Run compiler tests
+        run: cargo test --manifest-path compiler/Cargo.toml --workspace
+      - name: Validate OpenQASM and simulations
+        run: python tools/validate_qasm.py --output build/validation-report.json

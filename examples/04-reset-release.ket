@@ -1,0 +1,9 @@
+operation reset_release
+effects(unitary, reset)
+requires(qubits <= 1, depth <= 2)
+{
+    let q = allocate();
+    h(q);
+    reset(q);
+    release(q);
+}

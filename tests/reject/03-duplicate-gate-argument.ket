@@ -1,0 +1,7 @@
+// expect: Q003
+operation duplicate_argument effects(unitary, reset) {
+    let q = allocate();
+    cx(q, q);
+    reset(q);
+    release(q);
+}

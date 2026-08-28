@@ -1,0 +1,6 @@
+// expect: Q001
+operation copy_qubit effects() {
+    let q = allocate();
+    let duplicate = q;
+    release(q);
+}

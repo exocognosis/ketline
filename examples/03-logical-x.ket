@@ -1,0 +1,10 @@
+operation logical_x
+effects(unitary, measure, classical)
+requires(qubits <= 1, gates <= 1, measurements <= 1)
+target(logical_error <= 1e-9)
+{
+    let q = allocate_logical(surface_code);
+    x(q);
+    let result = measure(q);
+    output(result);
+}

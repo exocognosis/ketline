@@ -1,0 +1,6 @@
+// expect: T001
+operation duplicate_declaration effects(measure) {
+    let q = allocate();
+    let q = allocate();
+    let result = measure(q);
+}

@@ -1,0 +1,6 @@
+// expect: Q001
+operation copy_logical effects() target(logical_error <= 1e-6) {
+    let q = allocate_logical(surface_code);
+    let duplicate = q;
+    release(q);
+}

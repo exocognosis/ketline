@@ -1,0 +1,6 @@
+// expect: Q002
+operation use_after_release effects(unitary) {
+    let q = allocate();
+    release(q);
+    h(q);
+}

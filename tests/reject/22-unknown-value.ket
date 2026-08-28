@@ -1,0 +1,4 @@
+// expect: T002
+operation unknown_value effects(unitary) {
+    h(missing);
+}

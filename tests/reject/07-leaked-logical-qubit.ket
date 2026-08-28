@@ -1,0 +1,4 @@
+// expect: Q004
+operation leaked_logical effects() target(logical_error <= 1e-6) {
+    let q = allocate_logical(surface_code);
+}

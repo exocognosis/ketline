@@ -1,0 +1,6 @@
+// expect: E001
+operation missing_classical effects(measure) {
+    let q = allocate();
+    let result = measure(q);
+    output(result);
+}

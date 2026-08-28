@@ -1,0 +1,8 @@
+operation single_measure
+effects(measure, classical)
+requires(qubits <= 1, measurements <= 1)
+{
+    let q = allocate();
+    let result = measure(q);
+    output(result);
+}

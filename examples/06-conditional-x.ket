@@ -1,0 +1,14 @@
+operation conditional_x
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 2)
+{
+    let control = allocate();
+    let target = allocate();
+    h(control);
+    let bit = measure(control);
+    if bit {
+        x(target);
+    }
+    let result = measure(target);
+    output(result);
+}

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "duplicate gate operand",
+      "ketline_code": "Q003",
+      "ketline_rejected": true,
+      "qiskit_error": "CircuitError",
+      "qiskit_rejected": true
+    },
+    {
+      "case": "use after destructive measurement",
+      "ketline_code": "Q002",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "unconsumed qubit",
+      "ketline_code": "Q004",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "undeclared unitary effect",
+      "ketline_code": "E001",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "source qubit contract",
+      "ketline_code": "R001",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    }
+  ],
+  "ketline_rejections": 5,
+  "policy": "Ketline 0.1 ownership, effect, and contract rules",
+  "qiskit_rejections": 1,
+  "schema": "ketline.check-comparison.v0",
+  "warning": "These are Ketline policy violations. Qiskit acceptance does not mean that Qiskit is incorrect. Its circuit model has different semantics."
+}

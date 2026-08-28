@@ -1,0 +1,5 @@
+// expect-build: B001
+operation logical_openqasm effects(measure) target(logical_error <= 1e-6) {
+    let q = allocate_logical(surface_code);
+    let result = measure(q);
+}

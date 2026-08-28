@@ -1,0 +1,16 @@
+[package]
+name = "ketline-cli"
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+description = "Research compiler prototype for the Ketline quantum language"
+
+[lib]
+name = "ketline"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ketline"
+path = "src/main.rs"
+
+[dependencies]

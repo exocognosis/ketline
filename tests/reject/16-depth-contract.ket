@@ -1,0 +1,7 @@
+// expect: R001
+operation depth_contract effects(unitary, measure) requires(depth <= 1) {
+    let q = allocate();
+    h(q);
+    x(q);
+    let result = measure(q);
+}

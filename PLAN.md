@@ -1,5 +1,11 @@
 # Ketline execution plan
 
+## Execution status
+
+Phases 0 through 6 completed for the version 0.1 research prototype on
+2026-08-28. The release remains a research release. It does not make formal
+soundness or fault-tolerant hardware claims.
+
 ## Objective
 
 Build and test a small fault-tolerance-first quantum language. The compiler
@@ -185,6 +191,9 @@ Consider these items only after the release gate:
 - Formal semantics and machine-checked proofs
 - Distributed quantum operations
 - Pulse-level control
+
+The post-0.1 work list is not authorized release scope. Each item requires a new
+design decision and test gate.
 
 ## Immediate backlog
 

@@ -19,21 +19,22 @@ Add another system only when it directly affects a Ketline design claim.
 
 ## Comparison matrix
 
-Complete each cell with a source reference and a tested example. Do not use a
-check mark without evidence.
+The matrix records documented behavior reviewed on 2026-08-28. `No evidence`
+means that the reviewed primary sources did not document the capability. It does
+not prove that the capability is absent.
 
-| Capability | Qiskit | Q# | Guppy | Silq | CUDA-Q | OpenQASM 3 | QIR | Ketline need |
+| Capability | Qiskit | Q# | Guppy | Silq | CUDA-Q | OpenQASM 3 | QIR | Ketline decision |
 |---|---|---|---|---|---|---|---|---|
-| Linear qubit ownership | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Use-after-measurement check | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Automatic uncomputation | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Explicit effect system | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Mid-circuit classical feedback | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Logical-qubit abstraction | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Fault-tolerant resource estimate | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Error and resource contracts | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Portable output | Research | Research | Research | Research | Research | Research | Research | Decide |
-| Formal semantics | Research | Research | Research | Research | Research | Research | Research | Decide |
+| Linear qubit ownership | No evidence | Scoped allocation; release state is not compiler-enforced | Compiler-enforced linear types | Type-system support | Non-copyable C++ qudit; Python differs | No source ownership system | Profile restricts use after irreversible calls | Required, but not novel alone |
+| Use-after-measurement check | No evidence | Runtime and scope rules | Compiler-enforced for destructive measurement | Type-system result | No evidence | Representation rule, not source check | Base Profile restriction | Required |
+| Automatic uncomputation | No evidence | Adjoint operations; manual use | No general claim found | Safe automatic uncomputation | Adjoint operations | No | No | Deferred until cost behavior is defined |
+| Explicit effect system | Circuit instructions | Operation characteristics, not the proposed four effects | Operation and ownership semantics | Type qualifiers | Kernel restrictions | Instructions expose effects | Attributes and profile rules | Small declared effect set |
+| Mid-circuit classical feedback | Yes | Yes | Yes | Yes | Yes | Yes | Adaptive profiles | Required |
+| Logical-qubit abstraction | No core evidence | Application and estimator models | User types and QEC programs | No reviewed evidence | QEC libraries | No | Can encode lowered operations | Model-backed declaration only |
+| Fault-tolerant resource estimate | External tools | Microsoft estimator | No reviewed built-in estimator | No reviewed evidence | Structural resource counts | Input to external estimators | Input to external estimators | Reuse external models after prototype |
+| Source resource contracts | No evidence | Error budget is estimator input | No evidence | No evidence | Counting API | No | Entry-point requirements, not source contracts | Primary experiment |
+| Portable output | OpenQASM support | QIR and OpenQASM workflows | HUGR and toolchain integration | Research compiler | Quake and target backends | Hardware-facing language | LLVM-based interchange | OpenQASM 3 first; QIR later |
+| Formal semantics | SDK behavior | Language specification | Type-system implementation | Published semantics | Language specification | Language specification | IR specification | Required for later soundness claim |
 
 ## Primary questions
 
@@ -84,3 +85,30 @@ Produce a short report with one of these outcomes:
 - Build Ketline as an embedded language.
 - Build only the checker or resource-contract component.
 - Stop because existing systems already solve the selected problem.
+
+## Gate 0 result
+
+Result: **conditional pass** on 2026-08-28.
+
+Ketline will continue as a small research compiler prototype. It will not claim
+that linear qubit ownership, automatic uncomputation, or fault-tolerant resource
+estimation are new. The experiment will test one narrower contribution:
+
+> Can one source program combine linear ownership, declared quantum effects,
+> and enforceable resource contracts, with reproducible OpenQASM 3 output and
+> explicit estimate assumptions?
+
+This statement is falsifiable. The conformance and benchmark suites can test
+it. The prototype will stop or change form if it cannot show a measured benefit
+over existing circuit construction and analysis workflows.
+
+The Gate 0 conditions pass as follows:
+
+- The reviewed sources did not show the proposed integrated source-contract
+  check.
+- A compiler can enforce structural bounds and validate declared effects.
+- Bell-pair, teleportation, and logical-operation examples exercise the check.
+- The work uses existing simulators and does not require new hardware.
+
+This gate does not establish research novelty. A publication claim would need a
+broader literature review and independent review.

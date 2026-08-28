@@ -1,0 +1,7 @@
+// expect: R001
+operation qubit_contract effects(measure) requires(qubits <= 1) {
+    let a = allocate();
+    let b = allocate();
+    let ma = measure(a);
+    let mb = measure(b);
+}

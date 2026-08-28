@@ -1,0 +1,5 @@
+// expect: R002
+operation missing_target effects(measure) {
+    let q = allocate_logical(surface_code);
+    let result = measure(q);
+}

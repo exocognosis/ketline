@@ -1,0 +1,12 @@
+operation phase_chain
+effects(unitary, measure, classical)
+requires(qubits <= 1, depth <= 5, gates <= 4)
+{
+    let q = allocate();
+    h(q);
+    s(q);
+    t(q);
+    z(q);
+    let result = measure(q);
+    output(result);
+}

@@ -51,6 +51,9 @@ This document applies to the Ketline 0.1 research prototype.
 - The command-line interface emits JSON through a fixed schema without a
   compatibility commitment beyond version 0.1.
 - The project license remains unresolved.
+- The first hosted GitHub Actions job did not start because GitHub reported an
+  account billing lock. Local formatting, lint, release tests, OpenQASM parsing,
+  and simulation passed.
 
 ## Claim boundary
 

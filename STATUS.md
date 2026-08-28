@@ -18,7 +18,8 @@ Status date: 2026-08-28
 - Added the illustrative logical resource model and labeled estimate report.
 - Parsed all nine physical examples with Qiskit 2.5.2.
 - Passed Bell-pair and teleportation simulation checks with Aer 0.17.2.
-- Added continuous integration for formatting, linting, tests, and simulation.
+- Added a continuous-integration workflow for formatting, linting, tests, and
+  simulation.
 
 ## Current state
 
@@ -28,6 +29,8 @@ Status date: 2026-08-28
 - Compiler: version 0.1 prototype implemented
 - Runtime integration: Qiskit OpenQASM import and Aer simulation passed
 - Hardware validation: not started and not required for version 0.1
+- Hosted continuous integration: blocked before job start by the GitHub account
+  billing state
 
 ## Next action
 
@@ -39,3 +42,7 @@ semantics, QIR output, or an embedded-language experiment.
 Ketline is a tested research compiler prototype. The tests support the listed
 compiler checks and simulator behavior only. They do not prove that the language
 is novel, formally sound, fault tolerant, or suitable for production use.
+
+The first GitHub Actions run, `33197265450`, started no steps. GitHub reported
+that the account was locked because of a billing issue. The same commands passed
+locally before publication.

@@ -1,0 +1,4 @@
+// expect: C005
+entry operation entry_parameter(q: Qubit) {
+    release(q);
+}

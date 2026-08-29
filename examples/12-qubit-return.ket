@@ -1,0 +1,14 @@
+operation restore(q: Qubit) -> Qubit effects(reset) {
+    reset(q);
+    return q;
+}
+
+entry operation qubit_return
+effects(unitary, reset)
+requires(qubits <= 1, depth <= 2, gates <= 1)
+{
+    let q = allocate();
+    x(q);
+    let ready = restore(q);
+    release(ready);
+}

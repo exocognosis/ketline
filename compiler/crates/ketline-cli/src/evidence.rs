@@ -48,7 +48,12 @@ pub fn generate(
         .collect::<Vec<_>>();
 
     let source_hash = sha256(source.as_bytes());
-    let ast_hash = sha256(format!("{program:#?}").as_bytes());
+    let module_ast_text = format!(
+        "ketline.module-ast.v1\noperations={}\n{source}",
+        program.operation_count
+    );
+    let module_ast_hash = sha256(module_ast_text.as_bytes());
+    let expanded_ast_hash = sha256(format!("{program:#?}").as_bytes());
     let analysis_text = serde_json::to_string(&json!({
         "effects": effects,
         "physical_allocations": analysis.resources.physical_allocations,
@@ -82,11 +87,24 @@ pub fn generate(
     )?;
 
     let passes = vec![
-        pass("parse", "source", &source_hash, "ast", &ast_hash),
+        pass(
+            "parse",
+            "source",
+            &source_hash,
+            "module_ast",
+            &module_ast_hash,
+        ),
+        pass(
+            "source_expansion",
+            "module_ast",
+            &module_ast_hash,
+            "expanded_ast",
+            &expanded_ast_hash,
+        ),
         pass(
             "static_analysis",
-            "ast",
-            &ast_hash,
+            "expanded_ast",
+            &expanded_ast_hash,
             "typed_ast",
             &analysis_hash,
         ),
@@ -128,7 +146,7 @@ pub fn generate(
     ];
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v3",
+        "schema": "ketline.evidence-report.v4",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -139,6 +157,13 @@ pub fn generate(
             "sha256": source_hash
         },
         "operation": program.name,
+        "source_expansion": {
+            "strategy": "static_inline_and_unroll",
+            "operation_count": program.operation_count,
+            "expanded_call_count": program.expanded_call_count,
+            "expanded_loop_iterations": program.expanded_loop_iterations,
+            "fixed_collection_count": program.fixed_collection_count
+        },
         "passes": passes,
         "resource_contracts": contracts,
         "backend_profile": {

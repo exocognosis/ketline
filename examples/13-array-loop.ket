@@ -1,0 +1,17 @@
+entry operation array_loop
+effects(unitary, measure, classical)
+requires(qubits <= 4, depth <= 2, gates <= 4, measurements <= 4)
+{
+    let qs = allocate_array(4);
+    for i in 0..4 {
+        h(qs[i]);
+    }
+    let b0 = measure(qs[0]);
+    let b1 = measure(qs[1]);
+    let b2 = measure(qs[2]);
+    let b3 = measure(qs[3]);
+    let bits = collect(b0, b1, b2, b3);
+    for i in 0..4 {
+        output(bits[i]);
+    }
+}

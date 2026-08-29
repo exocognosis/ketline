@@ -1,0 +1,7 @@
+// expect: P010
+operation typed(value: Integer) {
+}
+
+entry operation unknown_type {
+    typed();
+}

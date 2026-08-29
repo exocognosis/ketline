@@ -1,0 +1,11 @@
+// expect: C007
+operation shadow(q: Qubit) {
+    let q = allocate();
+    release(q);
+}
+
+entry operation parameter_shadow {
+    let q = allocate();
+    shadow(q);
+    release(q);
+}

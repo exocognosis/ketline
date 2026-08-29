@@ -186,6 +186,16 @@ impl Lowerer {
                     self.bits.insert(result.clone(), self.next_bit);
                     self.next_bit += 1;
                 }
+                StatementKind::Copy { target, source } => {
+                    if let Some(index) = self.bits.get(source).copied() {
+                        self.bits.insert(target.clone(), index);
+                    }
+                }
+                StatementKind::Move { target, source } => {
+                    if let Some(index) = self.qubits.get(source).copied() {
+                        self.qubits.insert(target.clone(), index);
+                    }
+                }
                 StatementKind::If {
                     then_branch,
                     else_branch,
@@ -216,7 +226,9 @@ impl Lowerer {
                     logical_model: logical_model.clone(),
                     source,
                 }),
-                StatementKind::Copy { .. } => {}
+                StatementKind::Copy { .. }
+                | StatementKind::Move { .. }
+                | StatementKind::AssertType { .. } => {}
                 StatementKind::Gate { gate, qubits } => operations.push(KirOperation::Gate {
                     gate: gate.clone(),
                     qubits: qubits.iter().map(|name| self.qubits[name]).collect(),

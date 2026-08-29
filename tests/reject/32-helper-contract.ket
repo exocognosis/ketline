@@ -1,0 +1,9 @@
+// expect: C006
+operation limited(q: Qubit) requires(gates <= 1) {
+    release(q);
+}
+
+entry operation helper_contract {
+    let q = allocate();
+    limited(q);
+}

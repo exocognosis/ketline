@@ -253,6 +253,44 @@ impl Analyzer {
                     None => self.unknown(source, statement),
                 }
             }
+            StatementKind::Move { target, source } => {
+                if self.values.contains_key(target) {
+                    self.duplicate(target, statement);
+                    return;
+                }
+                match self.values.get(source).cloned() {
+                    Some(Value::Qubit {
+                        available: true,
+                        known_zero,
+                        logical,
+                        depth,
+                    }) => {
+                        if let Some(Value::Qubit { available, .. }) = self.values.get_mut(source) {
+                            *available = false;
+                        }
+                        self.values.insert(
+                            target.clone(),
+                            Value::Qubit {
+                                available: true,
+                                known_zero,
+                                logical,
+                                depth,
+                            },
+                        );
+                        self.origins
+                            .insert(target.clone(), (statement.line, statement.column));
+                    }
+                    Some(Value::Qubit { .. }) => self.unavailable(source, statement),
+                    Some(Value::Bit) => self.type_error(source, "qubit", statement),
+                    None => self.unknown(source, statement),
+                }
+            }
+            StatementKind::AssertType { value, expected } => match self.values.get(value) {
+                Some(Value::Qubit { .. }) if *expected == crate::ast::ValueType::Qubit => {}
+                Some(Value::Bit) if *expected == crate::ast::ValueType::Bit => {}
+                Some(_) => self.type_error(value, expected.as_str(), statement),
+                None => self.unknown(value, statement),
+            },
             StatementKind::Gate { gate, qubits } => {
                 let expected = if matches!(gate.as_str(), "cx" | "cz") {
                     2

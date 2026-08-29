@@ -5,7 +5,9 @@
 ```text
 Ketline source
     -> lexer and parser
-    -> untyped abstract syntax tree
+    -> module abstract syntax tree
+    -> static call inlining and loop unrolling
+    -> expanded abstract syntax tree
     -> name and type resolution
     -> typed abstract syntax tree
     -> ownership and effect analysis
@@ -38,6 +40,18 @@ Responsibilities:
 - Join ownership states at branches.
 - Reject leaks and invalid reuse.
 - Produce a trace that explains each rejected transition.
+
+### Source expander
+
+Responsibilities:
+
+- Resolve one entry operation and all reachable helpers.
+- Reject unknown, recursive, or invalid calls.
+- Check scalar parameter and return boundaries.
+- Inline calls with deterministic local names.
+- Resolve fixed collection indexes.
+- Unroll bounded loops before resource analysis.
+- Record operation, call, loop, and collection counts.
 
 ### Effect checker
 

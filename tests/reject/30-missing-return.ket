@@ -1,0 +1,10 @@
+// expect: C004
+operation missing(q: Qubit) -> Bit effects(measure) {
+    let bit = measure(q);
+}
+
+entry operation missing_return effects(measure, classical) {
+    let q = allocate();
+    let bit = missing(q);
+    output(bit);
+}

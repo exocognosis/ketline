@@ -2,7 +2,7 @@
 
 ## Execution status
 
-Phases 0 through 9 completed through the version 0.4 research prototype on
+Phases 0 through 10 completed through the version 0.5 research prototype on
 2026-08-28. The release remains a research release. It does not make formal
 soundness or fault-tolerant hardware claims.
 
@@ -224,7 +224,7 @@ Status: complete on 2026-08-29.
 
 Gate 8 passed locally.
 
-## Long-term work after version 0.4
+## Long-term work after version 0.5
 
 Consider these items only after the release gate:
 
@@ -237,7 +237,7 @@ Consider these items only after the release gate:
 - Distributed quantum operations
 - Pulse-level control
 
-The post-0.4 work list is not authorized release scope. Each item requires a new
+The post-0.5 work list is not authorized release scope. Each item requires a new
 design decision and test gate.
 
 ## Phase 9: Version 0.4 KIR and semantic model
@@ -265,8 +265,32 @@ Status: complete on 2026-08-29.
 
 Gate 9 passed locally.
 
+## Phase 10: Version 0.5 source expansion
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Add typed `Qubit` and `Bit` parameters and returns.
+- Add non-recursive calls and static inlining.
+- Add returned-qubit ownership transfer.
+- Add fixed collections and compile-time index checks.
+- Add bounded loops and static unrolling.
+- Record source-expansion decisions in evidence reports.
+
+### Gate 10
+
+- Thirteen valid examples pass static analysis and KIR validation.
+- Forty-one negative programs return their expected codes.
+- Ten repeated feature builds produce identical KIR and QIR.
+- Twelve physical programs pass Qiskit Aer and QIR Runner conformance.
+- Evidence-report v4 records source-expansion hashes and decisions.
+- The QDK estimator gate still passes.
+
+Gate 10 passed locally.
+
 ## Immediate backlog
 
-1. Add operation parameters, returns, and non-recursive calls.
-2. Add fixed collections and bounded loops.
+1. Add estimated-resource policies and unknown-value fail-closed behavior.
+2. Add a second versioned estimator model.
 3. Expand semantic-model comparison to the full negative conformance suite.

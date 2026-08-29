@@ -1,0 +1,18 @@
+operation flip(q: Qubit) effects(unitary) {
+    x(q);
+}
+
+operation sample(q: Qubit) -> Bit effects(measure) {
+    let result = measure(q);
+    return result;
+}
+
+entry operation operation_calls
+effects(unitary, measure, classical)
+requires(qubits <= 1, depth <= 2, gates <= 1, measurements <= 1)
+{
+    let q = allocate();
+    flip(q);
+    let result = sample(q);
+    output(result);
+}

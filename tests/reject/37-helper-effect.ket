@@ -1,0 +1,11 @@
+// expect: E001
+operation hidden(q: Qubit) {
+    x(q);
+}
+
+entry operation helper_effect effects(unitary) {
+    let q = allocate();
+    hidden(q);
+    reset(q);
+    release(q);
+}

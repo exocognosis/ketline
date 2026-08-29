@@ -1,0 +1,7 @@
+// expect: C008
+operation unused(q: Qubit) {
+    release(q);
+}
+
+entry operation unreachable_operation {
+}

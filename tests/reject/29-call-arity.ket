@@ -1,0 +1,11 @@
+// expect: C003
+operation pair(a: Qubit, b: Qubit) effects(unitary) {
+    cx(a, b);
+}
+
+entry operation call_arity effects(unitary) {
+    let q = allocate();
+    pair(q);
+    reset(q);
+    release(q);
+}

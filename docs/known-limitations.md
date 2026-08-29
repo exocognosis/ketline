@@ -1,19 +1,26 @@
 # Known limitations
 
-This document applies to the Ketline 0.4 research prototype.
+This document applies to the Ketline 0.5 research prototype.
 
 ## Language limits
 
-- One file contains one entry operation.
-- Operations have no parameters or return values.
-- The language has no operation calls.
-- The language has no loops, recursion, arrays, structs, modules, or packages.
+- One file can contain multiple operations and one entry operation.
+- Parameters and returns support `Qubit` and `Bit` only.
+- Calls are statically inlined. Recursion and runtime dispatch are not supported.
+- Every helper operation must be reachable from the entry operation.
+- Resource contracts and logical targets are supported on the entry operation only.
+- Fixed collections cannot be passed as parameters or returned.
+- One bounded loop can contain at most 1,024 iterations.
+- The language has no structs, dynamic collections, modules across files, or
+  packages.
 - Classical values are measurement bits only.
 - Classical expressions are not supported.
 - An `if` condition must be one measured bit.
 - The gate set is `h`, `x`, `z`, `s`, `t`, `cx`, and `cz`.
 - Automatic uncomputation is not implemented.
 - Borrow scopes are internal to one gate statement.
+- Helper parameters use call-boundary type assertions. The compiler does not
+  expose a generic type system.
 
 ## Ownership limits
 
@@ -55,6 +62,8 @@ This document applies to the Ketline 0.4 research prototype.
 - The project has no package manager.
 - KIR 1.0 has a compatibility policy. Other command JSON schemas do not yet
   have a complete compatibility policy.
+- Module and expanded-AST hashes use compiler-version-specific canonical forms.
+  They are deterministic within one recorded compiler version.
 - The project license remains unresolved.
 
 ## Claim boundary
@@ -62,7 +71,7 @@ This document applies to the Ketline 0.4 research prototype.
 The test results support these claims:
 
 - The checked programs pass or fail with the recorded diagnostic codes.
-- The nine physical examples pass Qiskit Aer and QIR Runner conformance checks.
+- The twelve physical examples pass Qiskit Aer and QIR Runner conformance checks.
 - The QDK estimator consumes Ketline QIR and honors the source error target.
 - Evidence reports reject mismatched source, QIR, and model hashes.
 - Unknown profiles and unsupported capabilities fail before output generation.

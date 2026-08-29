@@ -8,7 +8,12 @@ pub enum TokenKind {
     RBrace,
     LParen,
     RParen,
+    LBracket,
+    RBracket,
     Comma,
+    Colon,
+    Arrow,
+    DotDot,
     Semicolon,
     Equal,
     LessEqual,
@@ -57,7 +62,10 @@ pub fn lex(source: &str) -> Result<Vec<Token>, Diagnostic> {
             '}' => Some(TokenKind::RBrace),
             '(' => Some(TokenKind::LParen),
             ')' => Some(TokenKind::RParen),
+            '[' => Some(TokenKind::LBracket),
+            ']' => Some(TokenKind::RBracket),
             ',' => Some(TokenKind::Comma),
+            ':' => Some(TokenKind::Colon),
             ';' => Some(TokenKind::Semicolon),
             '=' => Some(TokenKind::Equal),
             _ => None,
@@ -82,6 +90,26 @@ pub fn lex(source: &str) -> Result<Vec<Token>, Diagnostic> {
             column += 2;
             continue;
         }
+        if ch == '-' && chars.get(i + 1) == Some(&'>') {
+            tokens.push(Token {
+                kind: TokenKind::Arrow,
+                line: start_line,
+                column: start_column,
+            });
+            i += 2;
+            column += 2;
+            continue;
+        }
+        if ch == '.' && chars.get(i + 1) == Some(&'.') {
+            tokens.push(Token {
+                kind: TokenKind::DotDot,
+                line: start_line,
+                column: start_column,
+            });
+            i += 2;
+            column += 2;
+            continue;
+        }
         if ch.is_ascii_alphabetic() || ch == '_' {
             let start = i;
             while i < chars.len() && (chars[i].is_ascii_alphanumeric() || chars[i] == '_') {
@@ -99,11 +127,29 @@ pub fn lex(source: &str) -> Result<Vec<Token>, Diagnostic> {
             || (ch == '.' && chars.get(i + 1).is_some_and(|c| c.is_ascii_digit()))
         {
             let start = i;
-            while i < chars.len()
-                && (chars[i].is_ascii_digit() || matches!(chars[i], '.' | 'e' | 'E' | '+' | '-'))
-            {
+            while i < chars.len() && chars[i].is_ascii_digit() {
                 i += 1;
                 column += 1;
+            }
+            if chars.get(i) == Some(&'.') && chars.get(i + 1) != Some(&'.') {
+                i += 1;
+                column += 1;
+                while i < chars.len() && chars[i].is_ascii_digit() {
+                    i += 1;
+                    column += 1;
+                }
+            }
+            if chars.get(i).is_some_and(|value| matches!(value, 'e' | 'E')) {
+                i += 1;
+                column += 1;
+                if chars.get(i).is_some_and(|value| matches!(value, '+' | '-')) {
+                    i += 1;
+                    column += 1;
+                }
+                while i < chars.len() && chars[i].is_ascii_digit() {
+                    i += 1;
+                    column += 1;
+                }
             }
             tokens.push(Token {
                 kind: TokenKind::Number(chars[start..i].iter().collect()),

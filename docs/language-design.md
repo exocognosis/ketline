@@ -2,6 +2,16 @@
 
 This document defines a design hypothesis. It is not a stable specification.
 
+## Executable version 0.5 subset
+
+Version 0.5 supports multiple operations in one file, one `entry operation`,
+typed `Qubit` and `Bit` parameters and returns, non-recursive calls, fixed
+collections, and end-exclusive bounded loops. The compiler inlines calls and
+unrolls loops before ownership and resource analysis.
+
+See `spec/ketline-0.5.md` for the executable grammar, limits, and diagnostic
+codes.
+
 ## Semantic units
 
 ### Qubit

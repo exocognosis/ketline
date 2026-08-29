@@ -1,0 +1,10 @@
+// expect: C002
+operation recurse(q: Qubit) {
+    recurse(q);
+}
+
+entry operation recursive_call {
+    let q = allocate();
+    recurse(q);
+    release(q);
+}

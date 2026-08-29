@@ -1,0 +1,6 @@
+// expect: P009
+entry operation loop_bound {
+    for i in 0..1025 {
+        missing();
+    }
+}

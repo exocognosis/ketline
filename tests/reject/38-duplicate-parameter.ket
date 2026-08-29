@@ -1,0 +1,6 @@
+// expect: C007
+operation duplicate(q: Qubit, q: Qubit) {
+}
+
+entry operation duplicate_parameter {
+}

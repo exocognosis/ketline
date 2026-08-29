@@ -21,8 +21,14 @@ pub fn json(program: &Program, analysis: &Analysis) -> String {
     format!(
         concat!(
             "{{",
-            "\"schema\":\"ketline.resource-report.v1\",",
+            "\"schema\":\"ketline.resource-report.v2\",",
             "\"operation\":\"{}\",",
+            "\"source_expansion\":{{",
+            "\"operation_count\":{},",
+            "\"expanded_call_count\":{},",
+            "\"expanded_loop_iterations\":{},",
+            "\"fixed_collection_count\":{}",
+            "}},",
             "\"logical_error_target\":{},",
             "\"structural\":{{",
             "\"classification\":\"exact_except_depth_upper_bound\",",
@@ -40,6 +46,10 @@ pub fn json(program: &Program, analysis: &Analysis) -> String {
             "}}\n"
         ),
         program.name,
+        program.operation_count,
+        program.expanded_call_count,
+        program.expanded_loop_iterations,
+        program.fixed_collection_count,
         logical_error_target,
         analysis.resources.physical_allocations,
         analysis.resources.logical_allocations,

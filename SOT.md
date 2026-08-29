@@ -465,14 +465,14 @@ research demonstration.
 
 | Obligation | State on 2026-08-29 | Current evidence gap |
 |---|---|---|
-| P1: Earlier errors | Partial | The selected policy passed, but the 1.0 language and full negative suite do not exist. |
+| P1: Earlier errors | Partial | Forty-one negative programs pass. The 50-program 1.0 suite remains. |
 | P2: Reproducible estimates | Partial | One QDK model and two example reports exist. The two-model and ten-run gates remain. |
 | P3: Resource budgets | Partial | Structural source contracts work. Estimated budgets and unknown-value fail-closed behavior remain. |
-| P4: Backend semantics | Partial | Nine physical examples pass versioned Aer and QIR Runner profiles. The full 1.0 reference suite remains. |
-| P5: Audit evidence | Partial | Reports include profile hashes and decisions. Result hashes and an independent verifier remain. |
+| P4: Backend semantics | Partial | Twelve physical examples pass versioned Aer and QIR Runner profiles. The full 1.0 reference suite remains. |
+| P5: Audit evidence | Partial | Reports include source-expansion, pass, profile, and decision hashes. Result hashes and an independent verifier remain. |
 | P6: Semantic consistency | Partial | KIR 1.0 has an executable ownership and effect model. Full negative-suite comparison and machine-checked proof remain. |
 
-Ketline 0.4 is an experimental compiler prototype. It is not Ketline 1.0 and
+Ketline 0.5 is an experimental compiler prototype. It is not Ketline 1.0 and
 must not make the final claim yet.
 
 ## Ordered roadmap
@@ -480,7 +480,7 @@ must not make the final claim yet.
 1. Version 0.3: backend capability profiles and fail-closed validation. Complete.
 2. Version 0.4: KIR 1.0, compatibility rules, and core semantic model. Complete.
 3. Version 0.5: operations, parameters, returns, calls, fixed collections, and
-   bounded loops.
+   bounded loops. Complete.
 4. Version 0.6: full resource policies, two estimator models, and estimate
    enforcement.
 5. Version 0.7: complete evidence schema, independent verifier, and runtime

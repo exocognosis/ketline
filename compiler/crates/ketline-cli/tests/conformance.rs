@@ -12,7 +12,7 @@ fn repository_root() -> PathBuf {
 fn all_examples_pass_static_checks() {
     let examples = repository_root().join("examples");
     let mut paths = files_with_extension(&examples, "ket");
-    assert_eq!(paths.len(), 10, "version 0.1 requires ten examples");
+    assert_eq!(paths.len(), 13, "version 0.5 requires thirteen examples");
     paths.sort();
     for path in paths {
         let source = fs::read_to_string(&path).expect("read example");
@@ -157,6 +157,117 @@ fn bell_pair_lowers_to_expected_kir() {
 }
 
 #[test]
+fn calls_collections_and_loops_expand_before_analysis() {
+    let root = repository_root();
+    let calls = fs::read_to_string(root.join("examples/11-operation-calls.ket"))
+        .expect("read calls example");
+    let (program, analysis) = ketline::check_source(&calls).expect("check calls");
+    assert_eq!(program.operation_count, 3);
+    assert_eq!(program.expanded_call_count, 2);
+    assert_eq!(analysis.resources.gate_count, 1);
+    assert_eq!(analysis.resources.measurements, 1);
+
+    let loop_source =
+        fs::read_to_string(root.join("examples/13-array-loop.ket")).expect("read loop example");
+    let (program, analysis) = ketline::check_source(&loop_source).expect("check loop");
+    assert_eq!(program.operation_count, 1);
+    assert_eq!(program.expanded_loop_iterations, 8);
+    assert_eq!(program.fixed_collection_count, 2);
+    assert_eq!(analysis.resources.max_concurrent_qubits, 4);
+    assert_eq!(analysis.resources.gate_count, 4);
+    assert_eq!(analysis.resources.measurements, 4);
+    let report = ketline::report::json(&program, &analysis);
+    let value: serde_json::Value = serde_json::from_str(&report).expect("parse report");
+    assert_eq!(value["schema"], "ketline.resource-report.v2");
+    assert_eq!(value["source_expansion"]["expanded_loop_iterations"], 8);
+}
+
+#[test]
+fn zero_iteration_loop_is_valid_and_emits_no_operations() {
+    let source = r#"entry operation zero_loop {
+    for i in 0..0 {
+        missing();
+    }
+}
+"#;
+    let (program, analysis) = ketline::check_source(source).expect("check zero loop");
+    assert!(program.statements.is_empty());
+    assert_eq!(analysis.resources.gate_count, 0);
+}
+
+#[test]
+fn version_0_5_expansion_is_deterministic() {
+    let root = repository_root();
+    for name in [
+        "11-operation-calls.ket",
+        "12-qubit-return.ket",
+        "13-array-loop.ket",
+    ] {
+        let source = fs::read_to_string(root.join("examples").join(name)).expect("read example");
+        let expected_kir = ketline::build_kir(&source).expect("build KIR");
+        let expected_qir = ketline::build_qir(&source).expect("build QIR");
+        for _ in 0..10 {
+            assert_eq!(
+                ketline::build_kir(&source).expect("repeat KIR"),
+                expected_kir
+            );
+            assert_eq!(
+                ketline::build_qir(&source).expect("repeat QIR"),
+                expected_qir
+            );
+        }
+    }
+}
+
+#[test]
+fn helper_loop_counts_each_call_expansion() {
+    let source = r#"operation twice(q: Qubit) effects(unitary) {
+    for i in 0..2 {
+        x(q);
+    }
+}
+
+entry operation helper_loop effects(unitary, reset) {
+    let a = allocate();
+    let b = allocate();
+    twice(a);
+    twice(b);
+    reset(a);
+    reset(b);
+    release(a);
+    release(b);
+}
+"#;
+    let (program, analysis) = ketline::check_source(source).expect("check helper loop");
+    assert_eq!(program.expanded_call_count, 2);
+    assert_eq!(program.expanded_loop_iterations, 4);
+    assert_eq!(analysis.resources.gate_count, 4);
+}
+
+#[test]
+fn nested_non_recursive_calls_expand() {
+    let source = r#"operation inner(q: Qubit) effects(unitary) {
+    x(q);
+}
+
+operation outer(q: Qubit) effects(unitary) {
+    inner(q);
+}
+
+entry operation nested_calls effects(unitary, reset) {
+    let q = allocate();
+    outer(q);
+    reset(q);
+    release(q);
+}
+"#;
+    let (program, analysis) = ketline::check_source(source).expect("check nested calls");
+    assert_eq!(program.operation_count, 3);
+    assert_eq!(program.expanded_call_count, 2);
+    assert_eq!(analysis.resources.gate_count, 1);
+}
+
+#[test]
 fn evidence_records_hashes_passes_and_contract_decisions() {
     let root = repository_root();
     let path = root.join("examples/01-bell-pair.ket");
@@ -224,8 +335,8 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
             64
         );
     }
-    assert_eq!(value["passes"].as_array().unwrap().len(), 7);
-    assert_eq!(value["schema"], "ketline.evidence-report.v3");
+    assert_eq!(value["passes"].as_array().unwrap().len(), 8);
+    assert_eq!(value["schema"], "ketline.evidence-report.v4");
     assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
         pass["input"]["sha256"]
             .as_str()

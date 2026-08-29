@@ -45,12 +45,20 @@ The acceptance limit is 0.08.
 Both backends produced only `00` and `11` for the Bell program. Both backends
 produced final result `1` for every teleportation shot.
 
-Version 0.4 repeats this suite after KIR 1.0 capability validation. The Qiskit
+Version 0.5 runs twelve physical programs after KIR 1.0 capability validation.
+The suite includes typed calls, a returned qubit, a four-qubit fixed
+collection, and two unrolled loops. The Qiskit
 Aer profile hash is `b0d132d565fe65f78ea50f208689bbbe5f89b8f45f9a2ac6a922b81de781a61a`.
 The QIR Runner profile hash is
 `e0c80552bb84bbc6f56ff7ea713c05cc0fd9e1522dcca1f4c6003299f9041dd7`.
-All nine physical programs passed both profile checks before execution. The
-statistical results and maximum TVD did not change.
+All twelve physical programs passed both profile checks before execution. The
+maximum TVD was `0.052001953125`, below the `0.08` limit.
+
+| Version 0.5 benchmark | TVD | Result |
+|---|---:|---|
+| Operation calls | 0.0 | Passed |
+| Fixed collection and bounded loops | 0.052001953125 | Passed |
+| Maximum across twelve programs | 0.052001953125 | Passed |
 
 ## Fault-tolerance estimate
 

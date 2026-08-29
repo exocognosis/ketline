@@ -1,0 +1,11 @@
+// expect: T002
+operation flip(q: Qubit) effects(unitary) {
+    x(q);
+}
+
+entry operation call_type effects(unitary, measure, classical) {
+    let q = allocate();
+    let bit = measure(q);
+    flip(bit);
+    output(bit);
+}

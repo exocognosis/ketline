@@ -69,14 +69,29 @@ def validate() -> dict[str, object]:
                 }
             )
 
-        bell_source = EXAMPLES / "01-bell-pair.ket"
-        repeat_hashes: list[str] = []
-        for index in range(10):
-            output = temporary / f"repeat-{index}.kir.json"
-            ketline("build", str(bell_source), "--emit", "kir", "--output", str(output))
-            repeat_hashes.append(hashlib.sha256(output.read_bytes()).hexdigest())
-        if len(set(repeat_hashes)) != 1:
-            raise AssertionError("repeated KIR builds are not identical")
+        deterministic_programs: list[dict[str, object]] = []
+        for name in [
+            "01-bell-pair.ket",
+            "11-operation-calls.ket",
+            "12-qubit-return.ket",
+            "13-array-loop.ket",
+        ]:
+            source = EXAMPLES / name
+            repeat_hashes: list[str] = []
+            for index in range(10):
+                output = temporary / f"repeat-{source.stem}-{index}.kir.json"
+                ketline("build", str(source), "--emit", "kir", "--output", str(output))
+                repeat_hashes.append(hashlib.sha256(output.read_bytes()).hexdigest())
+            if len(set(repeat_hashes)) != 1:
+                raise AssertionError(f"repeated KIR builds differ for {name}")
+            deterministic_programs.append(
+                {
+                    "source": name,
+                    "repetitions": 10,
+                    "kir_sha256": repeat_hashes[0],
+                    "status": "passed",
+                }
+            )
 
         baseline_path = temporary / "01-bell-pair.kir.json"
         baseline = json.loads(baseline_path.read_text())
@@ -122,12 +137,7 @@ def validate() -> dict[str, object]:
         "compiler_version": ketline("--version").stdout.strip(),
         "kir_version": "1.0",
         "programs": programs,
-        "determinism": {
-            "source": "01-bell-pair.ket",
-            "repetitions": 10,
-            "kir_sha256": repeat_hashes[0],
-            "status": "passed",
-        },
+        "determinism": {"programs": deterministic_programs, "status": "passed"},
         "compatibility": {
             "unknown_major": {"expected_code": "K001", "status": "passed"},
             "compatible_minor": {"version": "1.1", "status": "passed"},

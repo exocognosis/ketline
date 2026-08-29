@@ -72,6 +72,10 @@ pub struct Contract {
 #[derive(Debug, Clone)]
 pub struct Program {
     pub name: String,
+    pub operation_count: usize,
+    pub expanded_call_count: usize,
+    pub expanded_loop_iterations: u64,
+    pub fixed_collection_count: usize,
     pub effects: BTreeSet<Effect>,
     pub contracts: Vec<Contract>,
     pub logical_error_target: Option<f64>,
@@ -95,6 +99,14 @@ pub enum StatementKind {
         target: String,
         source: String,
     },
+    Move {
+        target: String,
+        source: String,
+    },
+    AssertType {
+        value: String,
+        expected: ValueType,
+    },
     Gate {
         gate: String,
         qubits: Vec<String>,
@@ -117,4 +129,27 @@ pub enum StatementKind {
         then_branch: Vec<Statement>,
         else_branch: Vec<Statement>,
     },
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ValueType {
+    Qubit,
+    Bit,
+}
+
+impl ValueType {
+    pub fn parse(value: &str) -> Option<Self> {
+        match value {
+            "Qubit" => Some(Self::Qubit),
+            "Bit" => Some(Self::Bit),
+            _ => None,
+        }
+    }
+
+    pub fn as_str(self) -> &'static str {
+        match self {
+            Self::Qubit => "Qubit",
+            Self::Bit => "Bit",
+        }
+    }
 }

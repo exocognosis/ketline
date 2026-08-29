@@ -1,0 +1,14 @@
+// expect: C002
+operation first(q: Qubit) {
+    second(q);
+}
+
+operation second(q: Qubit) {
+    first(q);
+}
+
+entry operation indirect_recursion {
+    let q = allocate();
+    first(q);
+    release(q);
+}

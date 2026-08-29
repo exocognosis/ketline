@@ -1,0 +1,6 @@
+// expect: P008
+entry operation collection_bound effects(measure, classical) {
+    let qs = allocate_array(2);
+    let bit = measure(qs[2]);
+    output(bit);
+}

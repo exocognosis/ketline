@@ -27,6 +27,7 @@ them.
 
 ## Project documents
 
+- [Source of truth](SOT.md): final capabilities, proof obligations, and 1.0 gate
 - [PLAN.md](PLAN.md): ordered execution plan and release gates
 - [Project charter](docs/project-charter.md): purpose, scope, and non-goals
 - [Prior-art study](docs/prior-art-study.md): comparison method and open questions

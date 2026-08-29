@@ -1,0 +1,507 @@
+# Ketline source of truth
+
+Status: normative product and proof target
+
+Target: Ketline 1.0 research demonstration
+
+Last updated: 2026-08-29
+
+## Authority
+
+This file defines what Ketline must ultimately do and prove. It controls product
+scope, capability priorities, acceptance gates, and permitted claims.
+
+Use this priority when documents conflict:
+
+1. `SOT.md` defines the final product and proof target.
+2. A versioned specification defines language behavior for one release.
+3. Conformance tests define executable examples of that behavior.
+4. Evidence reports record what one compiler build or execution proved.
+5. Plans and status files record sequence and progress.
+
+Do not mark a capability complete only because code exists. Mark it complete
+only when its acceptance evidence passes.
+
+## Purpose
+
+Ketline is a small quantum programming language and research compiler. It must
+make quantum-state ownership, operation effects, resource obligations, backend
+requirements, and compiler decisions explicit before execution.
+
+Ketline must demonstrate five results:
+
+1. It finds defined quantum-program errors before output generation.
+2. It makes fault-tolerant resource estimates reproducible.
+3. It prevents a program from exceeding an approved resource budget.
+4. It preserves defined program meaning across supported backends.
+5. It produces evidence that an independent reviewer can audit.
+
+These results are the Ketline product thesis. Features that do not support one
+of these results are not part of the 1.0 release target.
+
+## Final claim
+
+Ketline 1.0 can claim the following result after all release gates pass:
+
+> For the specified language subset, Ketline rejects defined ownership, effect,
+> resource, and backend-capability violations before emission. It produces
+> deterministic OpenQASM 3 and QIR output for supported programs. It preserves
+> tested semantics across two independent runtime paths. It produces
+> reproducible, model-labeled resource estimates and hash-linked evidence.
+
+This claim does not include formal correctness outside the specified subset,
+hardware fault tolerance, quantum advantage, or unrestricted hardware
+portability.
+
+## Required language capabilities
+
+### Program structure
+
+Ketline 1.0 must support:
+
+- Modules with multiple named operations.
+- Typed operation parameters and return values.
+- Operation calls without recursion.
+- Explicit move and bounded borrow semantics for qubits.
+- Fixed-size collections with compile-time-known sizes.
+- Bounded loops with compile-time-known maximum iteration counts.
+- Structured `if` and `else` control flow.
+- Source locations for all semantic objects and diagnostics.
+
+Ketline does not need unrestricted recursion, dynamic memory, or a
+general-purpose classical runtime.
+
+### Quantum values
+
+The type system must define:
+
+- `Qubit` for one physical quantum-state owner.
+- `LogicalQubit<Model>` for one modeled encoded qubit.
+- `Result` for a backend measurement result.
+- `Bit` for a copyable classical Boolean value.
+- Fixed-size collections of supported value types.
+
+The type system must reject:
+
+- Qubit copies.
+- Use after move, measurement, or release.
+- Two mutable uses of one qubit in one operation.
+- Qubits that leave scope without an approved terminal action.
+- Incompatible ownership states at a control-flow join.
+- Logical-qubit operations without a named model and logical-error target.
+
+### Qubit lifecycle
+
+The normative lifecycle is:
+
+```text
+allocated -> available -> borrowed -> available
+                       -> moved
+                       -> measured
+                       -> reset -> available
+                       -> released
+```
+
+The specification must define each transition. The compiler must reject all
+other transitions. Measurement consumes coherent ownership unless a future
+version defines a separate measured-qubit type.
+
+### Effects
+
+Ketline must track these effects:
+
+- `unitary`
+- `measure`
+- `reset`
+- `classical`
+- `allocate`
+- `release`
+
+The compiler must infer local effects. Public operations must expose effects
+that can change caller behavior or backend requirements. An undeclared escaping
+effect must cause a compile error.
+
+### Quantum operations
+
+The required portable gate basis is:
+
+- `h`, `x`, `y`, `z`
+- `s`, `sdg`, `t`, `tdg`
+- `rx`, `ry`, `rz` with compile-time numeric parameters
+- `cx`, `cy`, `cz`, `swap`
+- Measurement and reset
+- Measurement-dependent bounded classical control
+
+A backend profile can support a smaller basis. The compiler must decompose a
+gate through a declared and recorded pass or reject the program.
+
+### Classical computation
+
+The required classical subset is:
+
+- Boolean values and Boolean operators.
+- Fixed-width signed and unsigned integers.
+- Compile-time constants.
+- Comparisons used by bounded control flow.
+- Fixed-size indexing with a statically checked bound.
+
+Floating-point classical runtime computation, dynamic allocation, file access,
+network access, and unrestricted host-language calls are outside the 1.0 core.
+
+## Required compiler capabilities
+
+### Front end
+
+The compiler must:
+
+- Parse the complete 1.0 grammar.
+- Resolve names and types.
+- Preserve exact source spans.
+- Produce stable diagnostic codes.
+- Recover from independent source errors when recovery cannot change meaning.
+- Never crash on a conformance-suite input.
+
+### Semantic analysis
+
+The compiler must perform these passes before emission:
+
+1. Name resolution.
+2. Type checking.
+3. Ownership and lifecycle checking.
+4. Effect inference and validation.
+5. Bounded-control validation.
+6. Structural resource analysis.
+7. Resource-contract evaluation.
+8. Backend-capability validation.
+
+Each pass must record its version, input hash, output hash, result, and material
+decisions in the evidence report.
+
+### Ketline intermediate representation
+
+Ketline intermediate representation (KIR) must be:
+
+- Target-independent.
+- Typed.
+- Versioned.
+- Deterministic.
+- Able to represent ownership state, effects, structured control flow, source
+  spans, resource annotations, and logical models.
+- Free of provider client objects and runtime credentials.
+
+KIR 1.0 needs a compatibility policy. A tool must reject an unsupported KIR
+major version. A minor version must not change existing instruction meaning.
+
+### Backend capability profiles
+
+Each backend must have a versioned capability profile. A profile must declare:
+
+- Supported KIR and output-format versions.
+- Native and decomposable gates.
+- Measurement, reset, and adaptive-control support.
+- Static and dynamic qubit-management support.
+- Result and classical-data limits.
+- Maximum declared qubits, operations, depth, and shots when known.
+- Logical-qubit and estimator support.
+- Unsupported features.
+
+The compiler must compare program requirements with the selected profile before
+emission. It must fail closed when a required capability is unknown or absent.
+The evidence report must include the profile hash and each capability decision.
+
+### Output backends
+
+Ketline 1.0 must support two output standards:
+
+- OpenQASM 3 for circuit and adaptive-control workflows.
+- QIR for LLVM-based execution and estimator workflows.
+
+The same source program must not need provider-specific source changes when the
+selected profiles support the same semantics. Backend-specific lowering is
+permitted only when its transformation and semantic rule are recorded.
+
+### Runtime adapters
+
+The 1.0 proof suite must use at least two independently maintained runtime
+paths:
+
+1. OpenQASM 3 through Qiskit Aer or a compatible runtime.
+2. QIR through QIR Runner or a compatible runtime.
+
+A hardware adapter can extend this evidence. A hardware-portability claim needs
+successful runs on the named hardware providers. Simulator results alone do not
+support that claim.
+
+## Resource contracts and estimates
+
+### Structural resources
+
+Ketline must calculate or bound:
+
+- Physical and logical qubit allocations.
+- Maximum concurrent qubits.
+- Temporary qubits.
+- Gate counts by gate type.
+- Measurement and reset counts.
+- Circuit depth.
+- Bounded-loop expansion.
+- Classical branch count.
+
+Every value must use one classification:
+
+- `exact`
+- `upper_bound`
+- `estimated`
+- `unknown`
+
+### Approved budgets
+
+A source contract or approved build policy must be able to limit:
+
+- Physical qubits.
+- Logical qubits.
+- Temporary qubits.
+- Total gates and named gates.
+- Measurements and resets.
+- Depth.
+- Estimated physical qubits.
+- Estimated runtime.
+- Estimated logical error.
+
+The compiler must stop before emission when a proven exact value or upper bound
+exceeds its limit. It must stop before execution when an estimate exceeds a
+required estimate limit. It must fail closed when a required value is unknown.
+
+### Fault-tolerant estimation
+
+Ketline must use a maintained external estimator through a versioned adapter.
+The 1.0 reference adapter is Microsoft QDK `qdk.qre`.
+
+Each estimate must record:
+
+- Source and KIR hashes.
+- Estimator package and adapter versions.
+- Architecture, error-correction, and factory models.
+- All physical error, timing, and error-budget inputs.
+- Source logical-error target.
+- Effective error target used by the estimator.
+- Physical-qubit, runtime, and error outputs.
+- Warnings, unsupported instructions, and unknown values.
+
+The 1.0 suite must use at least two versioned model profiles. One unchanged
+source program must produce a reproducible result for both profiles.
+
+## Evidence and audit requirements
+
+Every auditable build must produce one machine-readable evidence report. The
+report must contain:
+
+- Compiler, schema, KIR, adapter, runtime, and model versions.
+- Source, abstract syntax tree, KIR, output, profile, model, and runtime-result
+  hashes.
+- Ordered compiler-pass records.
+- Ownership, effect, resource-contract, and capability decisions.
+- Transformation records for decomposition and optimization.
+- Selected backend, profile, seed, shot count, and execution settings.
+- Structural resources and estimator outputs with classifications.
+- Final status and all warnings.
+
+An independent verifier must be able to recompute all local artifact hashes.
+The verifier must reject missing data, hash mismatches, unsupported schema
+versions, and failed estimator status.
+
+The evidence report proves artifact consistency. It does not prove the truth of
+physical-model assumptions.
+
+## Required command functions
+
+The final command-line interface must provide these functions. Exact option
+names can change before 1.0.
+
+```text
+ketline check FILE
+ketline build FILE --emit openqasm3|qir --profile PROFILE
+ketline resources FILE --model MODEL --policy POLICY
+ketline run FILE --backend BACKEND --shots N --seed N
+ketline evidence FILE --model MODEL --profile PROFILE --output REPORT
+ketline conformance --suite SUITE
+ketline verify-evidence REPORT
+ketline version --json
+```
+
+All commands must support deterministic, machine-readable output. Commands that
+use stochastic execution must require or record an explicit seed.
+
+## Minimum 1.0 demonstration capacities
+
+These values are acceptance-test floors. They are not language maximums.
+
+| Area | Minimum capacity |
+|---|---:|
+| Named operations in one module | 32 |
+| Fixed collection elements | 1,024 |
+| Qubits in a compile-only stress program | 1,024 |
+| KIR instructions in a compile-only stress program | 100,000 |
+| Valid conformance programs | 25 |
+| Negative conformance programs | 50 |
+| Independent runtime paths | 2 |
+| Output standards | 2 |
+| Versioned estimator model profiles | 2 |
+| Repeat builds for determinism evidence | 10 |
+| Shots for frozen statistical benchmarks | 4,096 |
+
+The compile-only stress test must finish in 30 seconds and use no more than 2
+GiB of memory on the recorded reference system. A report must identify the
+processor, operating system, compiler build, elapsed time, and peak memory.
+
+## Required proof obligations
+
+### P1: Earlier error detection
+
+Ketline must reject every required negative conformance program before output
+generation. Each rejection must have the intended diagnostic code and source
+location. Equivalent valid programs must compile.
+
+The proof report must compare the same seeded violations with the direct
+backend workflow. The report must state which errors each workflow finds and at
+which stage.
+
+### P2: Reproducible fault-tolerant estimates
+
+A clean environment must reproduce each checked-in estimate from the source,
+lockfiles, model, and one documented command. Ten repeated runs must produce
+identical source, KIR, model, and estimate-report hashes.
+
+### P3: Enforced resource budgets
+
+Every supported resource contract must have three boundary tests:
+
+- A value below the limit passes.
+- A value equal to the limit passes.
+- A value above the limit fails before emission or execution.
+
+A required contract with an unknown value must fail closed.
+
+### P4: Cross-backend semantic preservation
+
+The suite must execute the same source on the two required runtime paths. It
+must include deterministic, probabilistic, reset, phase, entanglement,
+measurement, and adaptive-control behavior.
+
+Deterministic outputs must match exactly. Frozen probabilistic benchmarks must
+use 4,096 shots, an explicit seed, and total variation distance at or below
+0.08. Backend-specific source edits are not permitted.
+
+### P5: Auditable evidence
+
+The independent evidence verifier must accept every valid release report. It
+must reject reports with changed source, KIR, output, model, profile, estimator,
+or result data. The audit must identify the compiler pass or external step that
+produced each artifact.
+
+### P6: Semantic model consistency
+
+The 1.0 specification must define an executable or mechanized core semantic
+model for ownership, measurement, reset, release, effects, and branch joins.
+The compiler conformance suite must test the implementation against this model.
+
+A machine-checked proof is preferred. If it is not available, the release must
+state the exact tested state space and the unproved properties.
+
+## Reference programs
+
+The final suite must include at least these programs:
+
+- Bell-state preparation.
+- Quantum teleportation with adaptive correction.
+- Reset and safe release.
+- Phase-sensitive interference.
+- One bounded iterative algorithm.
+- One multi-operation program with moves and borrows.
+- One logical operation under two estimator models.
+- One program that exceeds each supported resource budget.
+- One program that a selected backend profile cannot support.
+
+Each program needs defined inputs, expected semantics, resource expectations,
+supported profiles, and acceptance criteria.
+
+## Quality and release requirements
+
+Ketline 1.0 requires:
+
+- 100 percent pass rate for valid and negative conformance suites.
+- No compiler crash on the release corpus.
+- No unresolved severity-one correctness defect.
+- Identical output hashes across ten repeated deterministic builds.
+- Pinned compiler, Python, runtime, estimator, and model dependencies.
+- A clean-environment reproduction guide.
+- Versioned schemas and compatibility rules.
+- A license decision for source and generated artifacts.
+- A release evidence index that links each claim to its report.
+
+Hosted continuous integration must run the complete gate before 1.0 release.
+Local results alone are not sufficient for the final release gate.
+
+## Explicit non-goals
+
+Ketline 1.0 does not need:
+
+- A new quantum simulator.
+- A new quantum hardware service.
+- A general-purpose classical language.
+- Pulse-level programming.
+- Automatic quantum-algorithm discovery.
+- Proof that a quantum algorithm is useful or correct.
+- Proof of quantum advantage.
+- Proof that physical hardware satisfies a resource model.
+- Unrestricted recursion or dynamic allocation.
+- A graphical development environment.
+- A public package registry.
+
+These items require separate product decisions. They must not delay the 1.0
+research demonstration.
+
+## Current proof state
+
+| Obligation | State on 2026-08-29 | Current evidence gap |
+|---|---|---|
+| P1: Earlier errors | Partial | The selected policy passed, but the 1.0 language and full negative suite do not exist. |
+| P2: Reproducible estimates | Partial | One QDK model and two example reports exist. The two-model and ten-run gates remain. |
+| P3: Resource budgets | Partial | Structural source contracts work. Estimated budgets and unknown-value fail-closed behavior remain. |
+| P4: Backend semantics | Partial | Nine physical examples passed Aer and QIR Runner. Capability profiles and the full reference suite remain. |
+| P5: Audit evidence | Partial | Hash-linked reports exist. Profile decisions, result hashes, and an independent verifier remain. |
+| P6: Semantic consistency | Not started | The core has tests but no executable or mechanized formal model. |
+
+Ketline 0.2 is an experimental compiler prototype. It is not Ketline 1.0 and
+must not make the final claim yet.
+
+## Ordered roadmap
+
+1. Version 0.3: backend capability profiles and fail-closed validation.
+2. Version 0.4: KIR 1.0, compatibility rules, and core semantic model.
+3. Version 0.5: operations, parameters, returns, calls, fixed collections, and
+   bounded loops.
+4. Version 0.6: full resource policies, two estimator models, and estimate
+   enforcement.
+5. Version 0.7: complete evidence schema, independent verifier, and runtime
+   result hashes.
+6. Version 0.8: scale tests, diagnostic quality, and clean-environment
+   reproduction.
+7. Version 1.0: frozen specification, full proof campaign, release evidence
+   index, and hosted continuous integration.
+
+Complete each gate before the next milestone adds syntax or tooling.
+
+## Change control
+
+A change to this file must include:
+
+- The requirement that changes.
+- The technical or product evidence for the change.
+- The effect on proof obligations and release gates.
+- The compatibility effect on source, KIR, schemas, and reports.
+- The date of the decision.
+
+Do not remove a proof obligation only because its implementation is difficult.
+Change an obligation only when evidence shows that it does not support the
+Ketline purpose.

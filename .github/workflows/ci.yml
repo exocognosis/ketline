@@ -16,13 +16,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-validation.txt
+        run: python -m pip install -r requirements-validation.lock
       - name: Check formatting
         run: cargo fmt --manifest-path compiler/Cargo.toml --all -- --check
       - name: Run Clippy
         run: cargo clippy --manifest-path compiler/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Run compiler tests
         run: cargo test --manifest-path compiler/Cargo.toml --workspace
+      - name: Validate pinned environment
+        run: python tools/validate_environment.py --output build/environment-validation-report.json
+      - name: Validate scale floors
+        run: python tools/validate_scale.py --output build/scale-validation-report.json
+      - name: Validate diagnostics
+        run: python tools/validate_diagnostics.py --output build/diagnostic-validation-report.json
+      - name: Validate semantic model classification
+        run: python tools/validate_semantic_model.py --output build/semantic-model-validation-report.json
       - name: Validate KIR 1.0
         run: python tools/validate_kir.py --output build/kir-validation-report.json
       - name: Validate cross-backend semantics

@@ -1,0 +1,6 @@
+operation s_reset effects(unitary, reset) {
+    let q = allocate();
+    s(q);
+    reset(q);
+    release(q);
+}

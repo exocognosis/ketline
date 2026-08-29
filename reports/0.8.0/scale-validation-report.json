@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "deterministic_repetitions": 2,
+      "elapsed_seconds": 0.201659,
+      "kir_instructions": 34,
+      "kir_sha256": "9390ddc0de707a397de9c2c749c80c0288c84ea3cdb8cfdc74af8ab59a75721b",
+      "name": "named_operations",
+      "peak_memory_bytes": 32768,
+      "qubits": 1,
+      "source_bytes": 2575,
+      "source_sha256": "7a75adb0f4d5c09fc256520d32621ffb80defc96b6cfbbe1c4e2a06649d10fdb",
+      "status": "passed"
+    },
+    {
+      "deterministic_repetitions": 2,
+      "elapsed_seconds": 0.021954,
+      "kir_instructions": 2048,
+      "kir_sha256": "b3b4dea8a59600d703f13810a932610cd143fa7c359641d2f5ae77c899968369",
+      "name": "fixed_collection",
+      "peak_memory_bytes": 4243456,
+      "qubits": 1024,
+      "source_bytes": 125,
+      "source_sha256": "04956fec2dbda1730171ef52ae87e7149a91bb79c82c437f38149e42717ce845",
+      "status": "passed"
+    },
+    {
+      "deterministic_repetitions": 2,
+      "elapsed_seconds": 0.022665,
+      "kir_instructions": 2048,
+      "kir_sha256": "e0895f4bd5fbbf74657df5c244c10dcac4c13ef952f951649111c9b676c76598",
+      "name": "qubit_scale",
+      "peak_memory_bytes": 4243456,
+      "qubits": 1024,
+      "source_bytes": 120,
+      "source_sha256": "46b746dfd4a197175489dab38d66c68b22589db264bcf5cd94b9679b76d63d35",
+      "status": "passed"
+    },
+    {
+      "deterministic_repetitions": 2,
+      "elapsed_seconds": 0.383962,
+      "kir_instructions": 100355,
+      "kir_sha256": "6830cc5795c83f0a4a1d4a7e2cb98330f639e490b1bc4fb8f04ad05131851d32",
+      "name": "instruction_scale",
+      "peak_memory_bytes": 47333376,
+      "qubits": 1,
+      "source_bytes": 1579,
+      "source_sha256": "d7b2d90f78bd7eaf8dd366de149a5b6c47ba2e06c70497e4dfef0316aae99c92",
+      "status": "passed"
+    }
+  ],
+  "compiler_version": "ketline 0.8.0",
+  "reference_system": {
+    "machine": "arm64",
+    "operating_system": "macOS-26.6.1-arm64-arm-64bit",
+    "processor": "arm",
+    "python": "3.12.8"
+  },
+  "requirements": {
+    "fixed_collection_elements": 1024,
+    "kir_instructions": 100000,
+    "memory_limit_bytes": 2147483648,
+    "named_operations": 32,
+    "qubits": 1024,
+    "time_limit_seconds": 30.0
+  },
+  "schema": "ketline.scale-validation.v1",
+  "status": "passed"
+}

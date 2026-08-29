@@ -6,7 +6,7 @@ specific design thesis:
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.7 implements a Rust compiler, linear qubit checks, declared effects,
+Version 0.8 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
 estimation. KIR 1.0 has deterministic JSON, compatibility rules, source spans,
@@ -17,6 +17,9 @@ Versioned resource policies reject estimates above approved physical-qubit,
 runtime, and error limits before execution.
 Evidence-report v6 records runtime results and supports deterministic
 verification against local artifacts.
+Version 0.8 adds the final minimum scale capacities, 25 valid programs, 50
+negative programs, diagnostic-quality checks, semantic-layer classification,
+and a pinned one-command reproduction gate.
 
 ## Proposed language properties
 
@@ -49,6 +52,8 @@ them.
 - [Version 0.5 specification](spec/ketline-0.5.md): operations and source-expansion rules
 - [Version 0.6 specification](spec/ketline-0.6.md): estimated-resource enforcement
 - [Version 0.7 specification](spec/ketline-0.7.md): evidence verification and runtime results
+- [Version 0.8 specification](spec/ketline-0.8.md): scale, diagnostics, and reproduction
+- [Reproduction command](REPRODUCING.md): pinned local proof procedure
 - [Evidence report v6](spec/evidence-report-v6.md): report schema, hashing, and diagnostics
 - [Estimated resource policy v1](spec/estimated-resource-policy-v1.md): policy schema and diagnostics
 - [KIR 1.0 specification](spec/kir-1.0.md): schema, compatibility, and semantics
@@ -58,6 +63,11 @@ them.
 - [Version 0.7 evidence verification](reports/0.7.0/evidence-verification-report.json): valid report checks
 - [Version 0.7 evidence determinism](reports/0.7.0/evidence-determinism-report.json): ten identical builds
 - [Version 0.7 tamper validation](reports/0.7.0/evidence-tamper-validation-report.json): changed artifact checks
+- [Version 0.8 reproduction](reports/0.8.0/reproduction-report.json): complete clean-environment gate
+- [Version 0.8 scale report](reports/0.8.0/scale-validation-report.json): minimum capacity and resource use
+- [Version 0.8 diagnostic report](reports/0.8.0/diagnostic-validation-report.json): fifty stable-code checks
+- [Version 0.8 semantic report](reports/0.8.0/semantic-model-validation-report.json): full negative-suite classification
+- [Version 0.8 cross-backend report](reports/0.8.0/cross-backend-report.json): twenty-four physical programs
 
 ## Quick start
 
@@ -114,7 +124,7 @@ Install the pinned backend and estimator packages:
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-validation.txt
+.venv/bin/python -m pip install -r requirements-validation.lock
 ```
 
 Run the Microsoft QDK resource estimator. The script applies the stricter of
@@ -171,15 +181,21 @@ Verify the report:
 ./compiler/target/release/ketline verify-evidence build/bell-evidence.json
 ```
 
+Run all version 0.8 proof gates with one command:
+
+```sh
+.venv/bin/python tools/reproduce_release.py --output-dir build/reproduction
+```
+
 ## Initial success condition
 
-The version 0.7 prototype:
+The version 0.8 prototype:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
 2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
 3. Runs generated programs on Qiskit Aer and QIR Runner.
 4. Produces reproducible resource reports for the benchmark suite.
-5. Rejects forty-one negative conformance programs with stable codes.
+5. Rejects fifty negative conformance programs with stable codes and source locations.
 6. Records source, KIR, OpenQASM, QIR, model, and estimator hashes.
 7. Rejects backend capability mismatches before output generation.
 8. Serializes KIR 1.0 and checks its ownership and effect transitions.
@@ -191,6 +207,11 @@ The version 0.7 prototype:
 14. Records policy hashes and all estimate decisions in evidence-report v5.
 15. Records runtime-result hashes and execution settings in evidence-report v6.
 16. Reconstructs reports and rejects nine changed artifact classes.
+17. Compiles the required 32-operation, 1,024-element, 1,024-qubit, and
+    100,000-instruction scale programs.
+18. Classifies all fifty negative programs by compiler or KIR validation layer.
+19. Reproduces all local proof reports from two pinned dependency locks with one
+    command.
 
 The checked-in reports record the exact validation results.
 

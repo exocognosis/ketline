@@ -92,6 +92,20 @@ changes fail with their intended `V012` through `V020` diagnostic codes.
 This result proves consistency with the checked-in files and embedded hashes.
 It does not authenticate the report author or rerun the backends.
 
+## Version 0.8 scale and diagnostic results
+
+Version 0.8 compiles 32 named operations, a 1,024-element fixed collection,
+1,024 physical qubits, and 100,355 KIR instructions. The checked scale report
+records elapsed time, peak resident memory, processor, operating system, and
+compiler version. Each generated program produced one KIR hash across two
+builds.
+
+The diagnostic gate checks 50 negative programs. Each program failed with its
+declared stable code and a one-based source location. Diagnostic output was
+identical across two checks. The semantic report classifies every negative
+program. It compares applicable ownership, release, branch, effect, and KIR
+structure cases with the executable KIR model.
+
 ## Policy-check comparison
 
 The comparison seeded five violations of Ketline 0.1 policy:

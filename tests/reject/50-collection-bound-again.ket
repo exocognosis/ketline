@@ -1,0 +1,5 @@
+// expect: P008
+entry operation collection_bound_again effects(measure) {
+    let qs = allocate_array(1);
+    let bit = measure(qs[1]);
+}

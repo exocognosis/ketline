@@ -12,7 +12,7 @@ fn repository_root() -> PathBuf {
 fn all_examples_pass_static_checks() {
     let examples = repository_root().join("examples");
     let mut paths = files_with_extension(&examples, "ket");
-    assert_eq!(paths.len(), 13, "version 0.5 requires thirteen examples");
+    assert_eq!(paths.len(), 25, "version 0.8 requires twenty-five examples");
     paths.sort();
     for path in paths {
         let source = fs::read_to_string(&path).expect("read example");
@@ -65,9 +65,10 @@ fn qir_output_is_deterministic() {
 fn rejection_suite_returns_expected_codes() {
     let reject = repository_root().join("tests/reject");
     let mut paths = files_with_extension(&reject, "ket");
-    assert!(
-        paths.len() >= 20,
-        "version 0.1 requires at least twenty rejection tests"
+    assert_eq!(
+        paths.len(),
+        50,
+        "version 0.8 requires fifty rejection tests"
     );
     paths.sort();
     for path in paths {

@@ -1,0 +1,5 @@
+// expect: T003
+operation wrong_gate_arity_again effects(unitary) {
+    let q = allocate();
+    cx(q);
+}

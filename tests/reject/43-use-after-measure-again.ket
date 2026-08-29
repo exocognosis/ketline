@@ -1,0 +1,6 @@
+// expect: Q002
+operation use_after_measure_again effects(unitary, measure) {
+    let q = allocate();
+    let bit = measure(q);
+    x(q);
+}

@@ -1,0 +1,117 @@
+{
+  "cargo": "cargo 1.88.0 (873a06493 2025-05-10)",
+  "compiler_version": "ketline 0.8.0",
+  "locks": {
+    "cargo": {
+      "path": "compiler/Cargo.lock",
+      "sha256": "32534c119c3f0e1768d6e000d2e96d718737dbe23e297084f38cb6a426b701a7"
+    },
+    "python": {
+      "path": "requirements-validation.lock",
+      "sha256": "9669eda220fac960aafafa9ecb1c1dcf745a0137bd24c83d4eb60a0d9c3be493"
+    }
+  },
+  "machine": "arm64",
+  "operating_system": "macOS-26.6.1-arm64-arm-64bit",
+  "python": "3.12.8",
+  "python_distributions": [
+    {
+      "name": "antlr4-python3-runtime",
+      "status": "passed",
+      "version": "4.13.2"
+    },
+    {
+      "name": "dill",
+      "status": "passed",
+      "version": "0.4.1"
+    },
+    {
+      "name": "numpy",
+      "status": "passed",
+      "version": "2.5.2"
+    },
+    {
+      "name": "openqasm3",
+      "status": "passed",
+      "version": "1.0.1"
+    },
+    {
+      "name": "pandas",
+      "status": "passed",
+      "version": "3.0.5"
+    },
+    {
+      "name": "psutil",
+      "status": "passed",
+      "version": "7.2.2"
+    },
+    {
+      "name": "pyqir",
+      "status": "passed",
+      "version": "0.12.5"
+    },
+    {
+      "name": "python-dateutil",
+      "status": "passed",
+      "version": "2.9.0.post0"
+    },
+    {
+      "name": "qdk",
+      "status": "passed",
+      "version": "1.31.0"
+    },
+    {
+      "name": "qirrunner",
+      "status": "passed",
+      "version": "0.9.6"
+    },
+    {
+      "name": "qiskit",
+      "status": "passed",
+      "version": "2.5.2"
+    },
+    {
+      "name": "qiskit-aer",
+      "status": "passed",
+      "version": "0.17.2"
+    },
+    {
+      "name": "qiskit-qasm3-import",
+      "status": "passed",
+      "version": "0.6.0"
+    },
+    {
+      "name": "qsharp",
+      "status": "passed",
+      "version": "1.31.0"
+    },
+    {
+      "name": "rustworkx",
+      "status": "passed",
+      "version": "0.18.1"
+    },
+    {
+      "name": "scipy",
+      "status": "passed",
+      "version": "1.18.1"
+    },
+    {
+      "name": "six",
+      "status": "passed",
+      "version": "1.17.0"
+    },
+    {
+      "name": "stevedore",
+      "status": "passed",
+      "version": "5.9.1"
+    },
+    {
+      "name": "typing_extensions",
+      "status": "passed",
+      "version": "4.16.0"
+    }
+  ],
+  "rustc": "rustc 1.88.0 (6b00bc388 2025-06-23)",
+  "schema": "ketline.environment-validation.v1",
+  "status": "passed"
+}

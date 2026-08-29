@@ -1,0 +1,9 @@
+operation cx_reset effects(unitary, reset) {
+    let control = allocate();
+    let target = allocate();
+    cx(control, target);
+    reset(control);
+    reset(target);
+    release(control);
+    release(target);
+}

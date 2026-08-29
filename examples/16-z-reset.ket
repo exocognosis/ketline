@@ -1,0 +1,6 @@
+operation z_reset effects(unitary, reset) {
+    let q = allocate();
+    z(q);
+    reset(q);
+    release(q);
+}

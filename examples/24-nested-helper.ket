@@ -1,0 +1,14 @@
+operation inner_x(q: Qubit) effects(unitary) {
+    x(q);
+}
+
+operation outer_x(q: Qubit) effects(unitary) {
+    inner_x(q);
+}
+
+entry operation nested_helper effects(unitary, reset) {
+    let q = allocate();
+    outer_x(q);
+    reset(q);
+    release(q);
+}

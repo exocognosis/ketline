@@ -1,0 +1,10 @@
+operation apply_h(q: Qubit) effects(unitary) {
+    h(q);
+}
+
+entry operation helper_h effects(unitary, reset) {
+    let q = allocate();
+    apply_h(q);
+    reset(q);
+    release(q);
+}

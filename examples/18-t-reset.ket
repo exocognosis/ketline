@@ -1,0 +1,6 @@
+operation t_reset effects(unitary, reset) {
+    let q = allocate();
+    t(q);
+    reset(q);
+    release(q);
+}

@@ -1,0 +1,8 @@
+entry operation pair_loop effects(unitary, reset) {
+    let qs = allocate_array(2);
+    for i in 0..2 {
+        h(qs[i]);
+        reset(qs[i]);
+        release(qs[i]);
+    }
+}

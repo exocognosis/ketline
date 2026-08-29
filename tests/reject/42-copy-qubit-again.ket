@@ -1,0 +1,6 @@
+// expect: Q001
+operation copy_qubit_again {
+    let q = allocate();
+    let alias = q;
+    release(q);
+}

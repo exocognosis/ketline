@@ -1,0 +1,6 @@
+operation single_one effects(unitary, measure, classical) {
+    let q = allocate();
+    x(q);
+    let result = measure(q);
+    output(result);
+}

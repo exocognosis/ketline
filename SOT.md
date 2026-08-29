@@ -465,14 +465,14 @@ research demonstration.
 
 | Obligation | State on 2026-08-29 | Current evidence gap |
 |---|---|---|
-| P1: Earlier errors | Partial | Forty-one negative programs pass. The 50-program 1.0 suite remains. |
-| P2: Reproducible estimates | Partial | Two QDK model profiles pass ten-run determinism. Clean-environment reproduction remains. |
+| P1: Earlier errors | Passed for required capacity | Fifty negative programs fail with stable codes and source locations before output. Direct-workflow comparison remains limited to five seeded policy cases. |
+| P2: Reproducible estimates | Passed locally | Two QDK model profiles pass ten-run determinism. The pinned one-command reproduction gate records both lockfiles and the environment. |
 | P3: Resource budgets | Partial | Structural contracts and three estimated limits work. The remaining 1.0 structural resource kinds remain. |
-| P4: Backend semantics | Partial | Twelve physical examples pass versioned Aer and QIR Runner profiles. The full 1.0 reference suite remains. |
+| P4: Backend semantics | Partial | Twenty-four physical examples pass versioned Aer and QIR Runner profiles. The final frozen 1.0 reference matrix remains. |
 | P5: Audit evidence | Partial | Evidence-report v6, runtime-result hashes, and tamper verification pass. A signed release index remains. |
-| P6: Semantic consistency | Partial | KIR 1.0 has an executable ownership and effect model. Full negative-suite comparison and machine-checked proof remain. |
+| P6: Semantic consistency | Partial | All fifty negative programs have an explicit layer classification. Fifteen map to tested KIR semantic states and one maps to KIR structural validation. A machine-checked proof remains. |
 
-Ketline 0.7 is an experimental compiler prototype. It is not Ketline 1.0 and
+Ketline 0.8 is an experimental compiler prototype. It is not Ketline 1.0 and
 must not make the final claim yet.
 
 ## Ordered roadmap
@@ -486,7 +486,7 @@ must not make the final claim yet.
 5. Version 0.7: complete evidence schema, independent verifier, and runtime
    result hashes. Complete.
 6. Version 0.8: scale tests, diagnostic quality, and clean-environment
-   reproduction.
+   reproduction. Complete.
 7. Version 1.0: frozen specification, full proof campaign, release evidence
    index, and hosted continuous integration.
 
@@ -503,5 +503,21 @@ A change to this file must include:
 - The date of the decision.
 
 Do not remove a proof obligation only because its implementation is difficult.
+
+## Change record
+
+### 2026-08-29: Version 0.8 proof-gate completion
+
+- Requirement: minimum conformance capacities, scale floors, diagnostic
+  quality, semantic consistency, and clean-environment reproduction.
+- Evidence: version 0.8 scale, diagnostic, semantic-model, environment, runtime,
+  estimator, and evidence reports.
+- Proof effect: P1 passes its required capacity. P2 passes the local pinned
+  reproduction gate. P4 has 24 physical cross-backend programs. P6 now
+  classifies all 50 negative programs. Formal proof and release authentication
+  remain open.
+- Compatibility: source syntax, KIR 1.0, backend-profile v1,
+  estimated-resource-policy v1, and evidence-report v6 do not change. Version
+  0.8 adds five validation report schemas.
 Change an obligation only when evidence shows that it does not support the
 Ketline purpose.

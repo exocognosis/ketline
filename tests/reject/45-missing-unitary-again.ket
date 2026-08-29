@@ -1,0 +1,7 @@
+// expect: E001
+operation missing_unitary_again effects(reset) {
+    let q = allocate();
+    x(q);
+    reset(q);
+    release(q);
+}

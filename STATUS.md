@@ -14,7 +14,7 @@ Status date: 2026-08-29
 - Implemented the Rust parser, static analyzer, and command-line interface.
 - Implemented qubit ownership, effect, and resource-contract checks.
 - Implemented the Ketline intermediate representation and OpenQASM 3 output.
-- Added thirteen valid examples and forty-one negative conformance programs.
+- Added twenty-five valid examples and fifty negative conformance programs.
 - Added deterministic QIR 1.0 adaptive-profile output.
 - Executed twelve physical QIR examples with QIR Runner 0.9.6.
 - Defined cross-backend semantic conformance tests for twelve physical examples.
@@ -58,23 +58,29 @@ Status date: 2026-08-29
 - Added `ketline verify-evidence` with stable diagnostics `V010` through `V020`.
 - Added independent report reconstruction and nine artifact-class tamper tests.
 - Added an explicit warning when an evidence build has no runtime result.
+- Added full negative-suite semantic-layer classification.
+- Added deterministic diagnostic code, location, and message checks.
+- Passed the 32-operation, 1,024-element, 1,024-qubit, and 100,000-instruction
+  scale floors.
+- Added a complete pinned Python validation lock and environment report.
+- Added one command that reproduces all version 0.8 local proof reports.
 
 ## Current state
 
-- Planning: complete through version 0.7
+- Planning: complete through version 0.8
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.7 prototype implemented
+- Compiler: version 0.8 prototype implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
 - Audit evidence: v6 report verification and runtime-result hashes passed
 - Estimated-resource enforcement: three limits pass with fail-closed behavior
-- Hardware validation: not started and not required for version 0.7
+- Hardware validation: not started and not required for version 0.8
 
 ## Next action
 
-Expand semantic-model comparison and add scale tests for version 0.8.
+Freeze the version 1.0 specifications and create the signed release evidence index.
 
 ## Proof state
 

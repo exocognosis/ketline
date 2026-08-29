@@ -1,0 +1,8 @@
+operation two_zeroes effects(measure, classical) {
+    let a = allocate();
+    let b = allocate();
+    let first = measure(a);
+    let second = measure(b);
+    output(first);
+    output(second);
+}

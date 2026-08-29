@@ -1,0 +1,4 @@
+// expect: C001
+entry operation unknown_call_again {
+    absent();
+}

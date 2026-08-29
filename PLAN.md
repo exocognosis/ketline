@@ -337,8 +337,35 @@ Status: complete on 2026-08-29.
 
 Gate 12 passed locally.
 
+## Phase 13: Version 0.8 scale and reproduction gates
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Expand the valid suite to 25 programs and the negative suite to 50 programs.
+- Classify all negative programs by compiler, KIR structure, or KIR semantics.
+- Add diagnostic code, source-location, message, and determinism checks.
+- Add the 32-operation, 1,024-element, 1,024-qubit, and 100,000-instruction
+  scale programs.
+- Pin the complete Python validation environment.
+- Add one command that reproduces all local release proof reports.
+
+### Gate 13
+
+- All 25 valid and 50 negative conformance programs pass their intended checks.
+- All 50 negative programs have an explicit semantic-layer classification.
+- The instruction stress program stays below 30 seconds and 2 GiB on the
+  recorded reference system.
+- Generated scale KIR is byte-identical across repeated builds.
+- A pinned environment reproduces compiler, runtime, estimator, and evidence
+  reports with one command.
+- Existing compiler, cross-backend, estimator, and evidence gates pass.
+
+Gate 13 passed locally.
+
 ## Immediate backlog
 
-1. Expand semantic-model comparison to the full negative conformance suite.
-2. Add the remaining 1.0 structural resource kinds and scale tests.
-3. Add clean-environment reproduction and a signed release evidence index.
+1. Freeze the Ketline 1.0 source and report specifications.
+2. Run the full 1.0 proof campaign from a clean release environment.
+3. Create and sign the release evidence index.

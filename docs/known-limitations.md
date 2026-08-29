@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.7 research prototype.
+This document applies to the Ketline 0.8 research prototype.
 
 ## Language limits
 
@@ -61,7 +61,7 @@ This document applies to the Ketline 0.7 research prototype.
 
 ## Tooling limits
 
-- Diagnostics have stable codes but limited source context.
+- Diagnostics have stable codes and one-based locations but no rendered source excerpts.
 - The compiler has no formatter or language server.
 - The project has no package manager.
 - KIR 1.0 has a compatibility policy. Other command JSON schemas do not yet
@@ -69,7 +69,7 @@ This document applies to the Ketline 0.7 research prototype.
 - Module and expanded-AST hashes use compiler-version-specific canonical forms.
   They are deterministic within one recorded compiler version.
 - Evidence verification uses the recorded compiler version's reconstruction
-  rules. Version 0.7 does not verify older evidence schemas.
+  rules. Version 0.8 does not verify older evidence schemas.
 - Evidence reports are not signed. Detecting a self-consistent report
   replacement requires an externally published or signed report hash.
 - The verifier checks recorded runtime data and artifact links. It does not
@@ -81,7 +81,7 @@ This document applies to the Ketline 0.7 research prototype.
 The test results support these claims:
 
 - The checked programs pass or fail with the recorded diagnostic codes.
-- The twelve physical examples pass Qiskit Aer and QIR Runner conformance checks.
+- The twenty-four physical examples pass Qiskit Aer and QIR Runner conformance checks.
 - The QDK estimator consumes Ketline QIR and honors the source error target.
 - Evidence reports reject mismatched source, QIR, and model hashes.
 - Unknown profiles and unsupported capabilities fail before output generation.

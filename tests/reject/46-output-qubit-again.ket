@@ -1,0 +1,5 @@
+// expect: T002
+operation output_qubit_again effects(classical) {
+    let q = allocate();
+    output(q);
+}

@@ -12,6 +12,7 @@
 | D-006 | Automatic uncomputation | Restricted | Soundness and cost analysis | Gate 1 |
 | D-007 | Error-correction model | Microsoft QDK `qdk.qre` | Pinned integration test | Completed in 0.2 |
 | D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
+| D-009 | Backend capability source | Versioned JSON profiles | Fail-closed conformance tests | Completed in 0.3 |
 
 ## Risk register
 
@@ -74,3 +75,14 @@ Reason: A maintained estimator gives reproducible model inputs and traceable
 version data. The integration applies the source logical-error target.
 
 Review condition: The QDK interface or the selected model changes.
+
+### A-006: Validate backend capabilities before emission
+
+Decision: Compare KIR requirements with a versioned JSON profile before output
+generation.
+
+Reason: Output syntax alone does not prove that a runtime supports the required
+gate, reset, measurement, adaptive-control, or logical-qubit semantics.
+
+Review condition: KIR 1.0 adds a requirement that profile version 1 cannot
+represent.

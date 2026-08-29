@@ -135,6 +135,9 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
     let path = root.join("examples/01-bell-pair.ket");
     let source = fs::read_to_string(&path).expect("read example");
     let (program, analysis) = ketline::check_source(&source).expect("check example");
+    let profile =
+        ketline::profile::LoadedProfile::load(&root.join("profiles/qir-runner-adaptive-v1.json"))
+            .expect("load profile");
     let model_contents = "{\"model\":\"test\"}";
     let source_hash = ketline::evidence::sha256(source.as_bytes());
     let qir_hash =
@@ -148,6 +151,23 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         &source,
         &program,
         &analysis,
+        &profile,
+        Some(ketline::evidence::ExternalEvidence {
+            path: "models/test.json".to_string(),
+            contents: model_contents.to_string(),
+        }),
+        Some(ketline::evidence::ExternalEvidence {
+            path: "reports/test.json".to_string(),
+            contents: estimator_contents.clone(),
+        }),
+    )
+    .expect("generate evidence");
+    let repeated = ketline::evidence::generate(
+        "examples/01-bell-pair.ket",
+        &source,
+        &program,
+        &analysis,
+        &profile,
         Some(ketline::evidence::ExternalEvidence {
             path: "models/test.json".to_string(),
             contents: model_contents.to_string(),
@@ -157,7 +177,8 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
             contents: estimator_contents,
         }),
     )
-    .expect("generate evidence");
+    .expect("repeat evidence");
+    assert_eq!(report, repeated);
     let value: serde_json::Value = serde_json::from_str(&report).expect("parse evidence");
     for pointer in [
         "/source/sha256",
@@ -176,8 +197,13 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
             64
         );
     }
-    assert_eq!(value["passes"].as_array().unwrap().len(), 6);
+    assert_eq!(value["passes"].as_array().unwrap().len(), 7);
     assert_eq!(value["resource_contracts"].as_array().unwrap().len(), 4);
+    assert_eq!(
+        value["backend_profile"]["sha256"].as_str().unwrap().len(),
+        64
+    );
+    assert_eq!(value["capability_decisions"].as_array().unwrap().len(), 7);
     assert!(value["resource_contracts"]
         .as_array()
         .unwrap()
@@ -190,11 +216,15 @@ fn evidence_rejects_a_mismatched_estimator() {
     let root = repository_root();
     let source = fs::read_to_string(root.join("examples/01-bell-pair.ket")).expect("read example");
     let (program, analysis) = ketline::check_source(&source).expect("check example");
+    let profile =
+        ketline::profile::LoadedProfile::load(&root.join("profiles/qir-runner-adaptive-v1.json"))
+            .expect("load profile");
     let error = ketline::evidence::generate(
         "examples/01-bell-pair.ket",
         &source,
         &program,
         &analysis,
+        &profile,
         None,
         Some(ketline::evidence::ExternalEvidence {
             path: "reports/mismatch.json".to_string(),

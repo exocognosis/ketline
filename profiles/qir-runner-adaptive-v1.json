@@ -1,0 +1,28 @@
+{
+  "capabilities": {
+    "adaptive_control": true,
+    "gates": [
+      "cx",
+      "cz",
+      "h",
+      "s",
+      "t",
+      "x",
+      "z"
+    ],
+    "logical_qubits": "unsupported",
+    "measurement": true,
+    "reset": true
+  },
+  "id": "qir-runner-adaptive",
+  "output": {
+    "format": "qir",
+    "profile": "1.0-adaptive"
+  },
+  "runtime": {
+    "name": "qirrunner",
+    "version": "0.9.6"
+  },
+  "schema": "ketline.backend-profile.v1",
+  "version": "1.0.0"
+}

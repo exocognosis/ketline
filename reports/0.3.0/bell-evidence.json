@@ -1,0 +1,288 @@
+{
+  "analysis": {
+    "classification": "exact_except_depth_upper_bound",
+    "depth_upper_bound": 3,
+    "effects": [
+      "unitary",
+      "measure",
+      "classical"
+    ],
+    "gate_count": 2,
+    "gate_counts": {
+      "cx": 1,
+      "h": 1
+    },
+    "logical_allocations": 0,
+    "logical_gate_count": 0,
+    "max_concurrent_qubits": 2,
+    "measurements": 2,
+    "physical_allocations": 2,
+    "resets": 0
+  },
+  "artifacts": {
+    "kir": {
+      "format": "ketline-kir-v0",
+      "sha256": "8d441e0d296b3efe0134c9d4454e3284d494e2828b6124de36a192bce3cd4241"
+    },
+    "openqasm3": {
+      "format": "OpenQASM 3.0",
+      "sha256": "d9ed9b8d4bd6cb74c3785f405d8d366b64b902df3b7dff5cf28097f01fc9d7e7"
+    },
+    "qir": {
+      "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+      "sha256": "56f14d5085b249d0a8e0c95ec9b30220d56c7975d3de6fc7d66ff072a7cd253b"
+    }
+  },
+  "backend_profile": {
+    "definition": {
+      "capabilities": {
+        "adaptive_control": true,
+        "gates": [
+          "cx",
+          "cz",
+          "h",
+          "s",
+          "t",
+          "x",
+          "z"
+        ],
+        "logical_qubits": "unsupported",
+        "measurement": true,
+        "reset": true
+      },
+      "id": "qir-runner-adaptive",
+      "output": {
+        "format": "qir",
+        "profile": "1.0-adaptive"
+      },
+      "runtime": {
+        "name": "qirrunner",
+        "version": "0.9.6"
+      },
+      "schema": "ketline.backend-profile.v1",
+      "version": "1.0.0"
+    },
+    "path": "profiles/qir-runner-adaptive-v1.json",
+    "sha256": "d2bde023afc3f67d74d56d241b0b67cbd8203a8f30394ea72f613ce2eb1ef969"
+  },
+  "capability_decisions": [
+    {
+      "capability": "output_format",
+      "profile_value": "qir",
+      "requirement": "qir",
+      "status": "passed"
+    },
+    {
+      "capability": "gate:cx",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "gate:h",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "measurement",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "reset",
+      "profile_value": "supported",
+      "requirement": "not_required",
+      "status": "not_required"
+    },
+    {
+      "capability": "adaptive_control",
+      "profile_value": "supported",
+      "requirement": "not_required",
+      "status": "not_required"
+    },
+    {
+      "capability": "logical_qubits",
+      "profile_value": "unsupported",
+      "requirement": "not_required",
+      "status": "not_required"
+    }
+  ],
+  "compiler": {
+    "name": "ketline",
+    "version": "0.3.0"
+  },
+  "estimator": {
+    "path": "qdk-estimate.json",
+    "report": {
+      "backend_profile": {
+        "path": "profiles/qdk-qre-qir-v1.json",
+        "sha256": "1f13a00c5669f43319b0690d9755c18110ece6dc7dc363d7c3e15b58b536df82"
+      },
+      "estimates": [
+        {
+          "error": 0.000054,
+          "physical_qubits": 153,
+          "runtime_ns": 6000
+        }
+      ],
+      "estimator": {
+        "configured_max_error": 0.01,
+        "effective_max_error": 0.01,
+        "interface": "qdk.qre",
+        "package": "qdk",
+        "source_logical_error_target": null,
+        "version": "1.31.0"
+      },
+      "model": {
+        "parameters": {
+          "architecture": {
+            "error_rate": 0.0001,
+            "gate_time_ns": 100,
+            "kind": "GateBased",
+            "measurement_time_ns": 500
+          },
+          "error_correction": {
+            "kind": "SurfaceCode"
+          },
+          "factory": {
+            "kind": "RoundBasedFactory"
+          },
+          "max_error": 0.01,
+          "provider": "Microsoft QDK qdk.qre",
+          "qdk_version": "1.31.0",
+          "schema": "ketline.qdk-resource-model.v1"
+        },
+        "path": "models/qdk-gate-based-v1.json",
+        "sha256": "ab404834668004fbb22b825796174026cd4ab059418a18052e7e7a0bbeddfba5"
+      },
+      "qir": {
+        "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+        "sha256": "56f14d5085b249d0a8e0c95ec9b30220d56c7975d3de6fc7d66ff072a7cd253b"
+      },
+      "schema": "ketline.qdk-estimate.v1",
+      "source": {
+        "path": "examples/01-bell-pair.ket",
+        "sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f"
+      },
+      "status": "passed"
+    },
+    "sha256": "51055f63e8cde47b959d7dabe15d8aca431ba093aaf1e021ec790d146de23a23"
+  },
+  "model": {
+    "path": "models/qdk-gate-based-v1.json",
+    "report": {
+      "architecture": {
+        "error_rate": 0.0001,
+        "gate_time_ns": 100,
+        "kind": "GateBased",
+        "measurement_time_ns": 500
+      },
+      "error_correction": {
+        "kind": "SurfaceCode"
+      },
+      "factory": {
+        "kind": "RoundBasedFactory"
+      },
+      "max_error": 0.01,
+      "provider": "Microsoft QDK qdk.qre",
+      "qdk_version": "1.31.0",
+      "schema": "ketline.qdk-resource-model.v1"
+    },
+    "sha256": "ab404834668004fbb22b825796174026cd4ab059418a18052e7e7a0bbeddfba5"
+  },
+  "operation": "bell_pair",
+  "passes": [
+    {
+      "input": "source",
+      "name": "parse",
+      "output": "ast",
+      "status": "passed"
+    },
+    {
+      "input": "ast",
+      "name": "static_analysis",
+      "output": "typed_ast",
+      "status": "passed"
+    },
+    {
+      "input": "typed_ast",
+      "name": "resource_contracts",
+      "output": "contract_decisions",
+      "status": "passed"
+    },
+    {
+      "input": "typed_ast",
+      "name": "kir_lowering",
+      "output": "ketline-kir-v0",
+      "status": "passed"
+    },
+    {
+      "input": "ketline-kir-v0",
+      "name": "backend_capability_validation",
+      "output": "capability_decisions",
+      "status": "passed"
+    },
+    {
+      "input": "ketline-kir-v0",
+      "name": "openqasm3_emission",
+      "output": "openqasm3",
+      "status": "passed"
+    },
+    {
+      "input": "ketline-kir-v0",
+      "name": "qir_emission",
+      "output": "qir-1.0",
+      "status": "passed"
+    }
+  ],
+  "resource_contracts": [
+    {
+      "actual": 2,
+      "limit": 2,
+      "resource": "qubits",
+      "source": {
+        "column": 10,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 3,
+      "limit": 3,
+      "resource": "depth",
+      "source": {
+        "column": 23,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 2,
+      "limit": 2,
+      "resource": "gates",
+      "source": {
+        "column": 35,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 2,
+      "limit": 2,
+      "resource": "measurements",
+      "source": {
+        "column": 47,
+        "line": 3
+      },
+      "status": "passed"
+    }
+  ],
+  "schema": "ketline.evidence-report.v2",
+  "source": {
+    "path": "examples/01-bell-pair.ket",
+    "sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f"
+  },
+  "status": "passed"
+}

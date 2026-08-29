@@ -16,6 +16,7 @@ from qiskit_aer import AerSimulator
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "compiler" / "Cargo.toml"
 EXAMPLES = ROOT / "examples"
+PROFILE = ROOT / "profiles" / "qiskit-aer-openqasm3-v1.json"
 LOGICAL_EXAMPLE = "03-logical-x.ket"
 SHOTS = 4096
 SEED = 4271
@@ -34,6 +35,8 @@ def compile_program(source: Path, output: Path) -> None:
             "--",
             "build",
             str(source),
+            "--profile",
+            str(PROFILE),
             "--output",
             str(output),
         ],

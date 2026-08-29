@@ -6,6 +6,7 @@ pub mod evidence;
 pub mod kir;
 pub mod lexer;
 pub mod parser;
+pub mod profile;
 pub mod qir;
 pub mod report;
 

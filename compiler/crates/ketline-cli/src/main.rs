@@ -42,11 +42,21 @@ fn run() -> Result<(), String> {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
             let emit =
                 option_value(&args[2..], "--emit").unwrap_or_else(|| "openqasm3".to_string());
-            reject_unknown_options(&args[2..], &["--output", "--emit"])?;
+            let profile_path = required_profile(&args[2..])?;
+            reject_unknown_options(&args[2..], &["--output", "--emit", "--profile"])?;
+            if !matches!(emit.as_str(), "openqasm3" | "qir") {
+                return Err(format!("unknown emission format `{emit}`"));
+            }
+            let profile = load_profile(&profile_path)?;
+            let (program, _) = ketline::check_source(&source).map_err(format_diagnostics)?;
+            let kir = ketline::kir::lower_qir(&program).map_err(|error| error.to_string())?;
+            profile
+                .validate(&kir, &emit)
+                .map_err(|error| error.to_string())?;
             let artifact = match emit.as_str() {
                 "openqasm3" => ketline::build_openqasm3(&source),
                 "qir" => ketline::build_qir(&source),
-                _ => return Err(format!("unknown emission format `{emit}`")),
+                _ => unreachable!(),
             }
             .map_err(format_diagnostics)?;
             if let Some(path) = output {
@@ -66,7 +76,12 @@ fn run() -> Result<(), String> {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
             let model_path = option_value(&args[2..], "--model").map(PathBuf::from);
             let estimator_path = option_value(&args[2..], "--estimator-report").map(PathBuf::from);
-            reject_unknown_options(&args[2..], &["--output", "--model", "--estimator-report"])?;
+            let profile_path = required_profile(&args[2..])?;
+            reject_unknown_options(
+                &args[2..],
+                &["--output", "--model", "--estimator-report", "--profile"],
+            )?;
+            let profile = load_profile(&profile_path)?;
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
             let model_contents = read_optional(&model_path)?;
             let estimator_contents = read_optional(&estimator_path)?;
@@ -90,6 +105,7 @@ fn run() -> Result<(), String> {
                 &source,
                 &program,
                 &analysis,
+                &profile,
                 model,
                 estimator,
             )
@@ -145,6 +161,19 @@ fn read_optional(path: &Option<PathBuf>) -> Result<Option<String>, String> {
         .transpose()
 }
 
+fn required_profile(args: &[String]) -> Result<PathBuf, String> {
+    option_value(args, "--profile")
+        .map(PathBuf::from)
+        .ok_or_else(|| "B010: build requires `--profile <file>` at 1:1".to_string())
+}
+
+fn load_profile(path: &Path) -> Result<ketline::profile::LoadedProfile, String> {
+    let mut profile =
+        ketline::profile::LoadedProfile::load(path).map_err(|error| error.to_string())?;
+    profile.path = evidence_path(path);
+    Ok(profile)
+}
+
 fn evidence_path(path: &Path) -> String {
     let absolute = path.canonicalize().unwrap_or_else(|_| path.to_path_buf());
     if let Ok(current) = env::current_dir() {
@@ -162,8 +191,8 @@ fn print_help() {
         "Ketline research compiler\n\n\
 Usage:\n  \
 ketline check <file>\n  \
-ketline build <file> [--emit openqasm3|qir] [--output <file>]\n  \
+ketline build <file> --profile <file> [--emit openqasm3|qir] [--output <file>]\n  \
 ketline resources <file>\n  \
-ketline evidence <file> [--model <file>] [--estimator-report <file>] [--output <file>]\n"
+ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--output <file>]\n"
     );
 }

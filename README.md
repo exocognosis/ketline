@@ -6,10 +6,11 @@ specific design thesis:
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.2 implements a Rust compiler, linear qubit checks, declared effects,
+Version 0.3 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
-estimation.
+estimation. Versioned backend profiles reject unsupported KIR requirements
+before output generation.
 
 ## Proposed language properties
 
@@ -37,6 +38,8 @@ them.
 - [Risks and decisions](docs/risks-and-decisions.md): risks, mitigations, and decisions
 - [Project status](STATUS.md): current proof state and next actions
 - [Version 0.2 specification](spec/ketline-0.2.md): source and output rules
+- [Version 0.3 specification](spec/ketline-0.3.md): profiled build and evidence rules
+- [Backend profile v1](spec/backend-profile-v1.md): capability schema and diagnostics
 - [Benchmark report](docs/benchmark-report.md): Qiskit comparison and simulation
 - [Known limitations](docs/known-limitations.md): unsupported features and proof boundaries
 
@@ -58,14 +61,16 @@ Check a program:
 Generate OpenQASM 3:
 
 ```sh
-./compiler/target/release/ketline build examples/01-bell-pair.ket
+./compiler/target/release/ketline build examples/01-bell-pair.ket \
+  --profile profiles/qiskit-aer-openqasm3-v1.json
 ```
 
 Generate QIR 1.0:
 
 ```sh
 ./compiler/target/release/ketline build examples/01-bell-pair.ket \
-  --emit qir --output build/bell.ll
+  --emit qir --profile profiles/qir-runner-adaptive-v1.json \
+  --output build/bell.ll
 ```
 
 Generate a structural resource report:
@@ -103,7 +108,7 @@ Build one hash-linked evidence report:
 
 ## Initial success condition
 
-The version 0.2 prototype:
+The version 0.3 prototype:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
 2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
@@ -111,6 +116,7 @@ The version 0.2 prototype:
 4. Produces reproducible resource reports for the benchmark suite.
 5. Detects five of five selected Ketline policy violations before emission.
 6. Records source, KIR, OpenQASM, QIR, model, and estimator hashes.
+7. Rejects backend capability mismatches before output generation.
 
 The checked-in reports record the exact validation results.
 

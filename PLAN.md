@@ -2,7 +2,7 @@
 
 ## Execution status
 
-Phases 0 through 7 completed through the version 0.2 research prototype on
+Phases 0 through 8 completed through the version 0.3 research prototype on
 2026-08-28. The release remains a research release. It does not make formal
 soundness or fault-tolerant hardware claims.
 
@@ -201,7 +201,32 @@ Status: complete on 2026-08-28.
 Gate 7 passed locally. Hosted GitHub Actions remains blocked by the account
 billing state.
 
-## Work after version 0.2
+## Phase 8: Version 0.3 backend capability profiles
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Define versioned Qiskit Aer and QIR Runner profiles.
+- Derive backend requirements from KIR.
+- Reject unsupported capabilities before emission.
+- Add stable backend diagnostic codes.
+- Record profile hashes and capability decisions in evidence reports.
+- Preserve cross-backend conformance behavior.
+
+### Gate 8
+
+- All nine physical programs validate against both execution profiles.
+- Gate, reset, measurement, adaptive-control, and logical-qubit negative tests
+  return the intended diagnostics.
+- Unknown profiles fail before output generation.
+- Repeated validations produce identical hashes and ordered decisions.
+- The cross-backend suite passes with the selected profiles.
+
+Gate 8 passed locally. Hosted GitHub Actions remains blocked by the account
+billing state.
+
+## Work after version 0.3
 
 Consider these items only after the release gate:
 
@@ -214,12 +239,12 @@ Consider these items only after the release gate:
 - Distributed quantum operations
 - Pulse-level control
 
-The post-0.2 work list is not authorized release scope. Each item requires a new
+The post-0.3 work list is not authorized release scope. Each item requires a new
 design decision and test gate.
 
 ## Immediate backlog
 
-1. Define backend capability profiles.
-2. Add negative tests for unsupported backend features.
-3. Define the KIR versioning and compatibility policy.
-4. Decide whether to formalize the ownership rules.
+1. Define the KIR versioning and compatibility policy.
+2. Define an executable semantic model for ownership and effects.
+3. Add operation parameters, returns, and non-recursive calls.
+4. Add fixed collections and bounded loops.

@@ -4,6 +4,7 @@ use sha2::{Digest, Sha256};
 use crate::analyze::Analysis;
 use crate::ast::Program;
 use crate::diagnostic::Diagnostic;
+use crate::profile::LoadedProfile;
 use crate::{emit, kir, qir};
 
 pub struct ExternalEvidence {
@@ -16,11 +17,13 @@ pub fn generate(
     source: &str,
     program: &Program,
     analysis: &Analysis,
+    profile: &LoadedProfile,
     model: Option<ExternalEvidence>,
     estimator_report: Option<ExternalEvidence>,
 ) -> Result<String, Diagnostic> {
     let lowered = kir::lower_qir(program)?;
     let canonical_kir = kir::canonical_text(&lowered);
+    let capability_decisions = profile.validate(&lowered, &profile.profile.output.format)?;
     let openqasm3 = emit::openqasm3(program)?;
     let qir = qir::emit(program)?;
 
@@ -66,6 +69,12 @@ pub fn generate(
         ),
         pass("kir_lowering", "typed_ast", "ketline-kir-v0", "passed"),
         pass(
+            "backend_capability_validation",
+            "ketline-kir-v0",
+            "capability_decisions",
+            "passed",
+        ),
+        pass(
             "openqasm3_emission",
             "ketline-kir-v0",
             "openqasm3",
@@ -75,7 +84,8 @@ pub fn generate(
     ];
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v1",
+        "schema": "ketline.evidence-report.v2",
+        "status": "passed",
         "compiler": {
             "name": "ketline",
             "version": env!("CARGO_PKG_VERSION")
@@ -87,6 +97,12 @@ pub fn generate(
         "operation": program.name,
         "passes": passes,
         "resource_contracts": contracts,
+        "backend_profile": {
+            "path": profile.path,
+            "sha256": profile.sha256,
+            "definition": profile.profile
+        },
+        "capability_decisions": capability_decisions,
         "analysis": {
             "effects": effects,
             "classification": "exact_except_depth_upper_bound",

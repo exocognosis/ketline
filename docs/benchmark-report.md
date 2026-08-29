@@ -45,6 +45,13 @@ The acceptance limit is 0.08.
 Both backends produced only `00` and `11` for the Bell program. Both backends
 produced final result `1` for every teleportation shot.
 
+Version 0.3 repeats this suite after KIR capability validation. The Qiskit Aer
+profile hash is `c7b2a4f94f16a23e45c2cc2b763a91545d4e3830523797deb232fa7ee99ef4a5`.
+The QIR Runner profile hash is
+`d2bde023afc3f67d74d56d241b0b67cbd8203a8f30394ea72f613ce2eb1ef969`.
+All nine physical programs passed both profile checks before execution. The
+statistical results and maximum TVD did not change.
+
 ## Fault-tolerance estimate
 
 Microsoft QDK `qdk.qre` 1.31.0 consumed the QIR for `03-logical-x.ket`. The

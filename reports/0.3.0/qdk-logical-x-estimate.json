@@ -1,0 +1,53 @@
+{
+  "backend_profile": {
+    "path": "profiles/qdk-qre-qir-v1.json",
+    "sha256": "1f13a00c5669f43319b0690d9755c18110ece6dc7dc363d7c3e15b58b536df82"
+  },
+  "estimates": [
+    {
+      "error": 1.8000000000000002e-11,
+      "physical_qubits": 966,
+      "runtime_ns": 9000
+    }
+  ],
+  "estimator": {
+    "configured_max_error": 0.01,
+    "effective_max_error": 1e-09,
+    "interface": "qdk.qre",
+    "package": "qdk",
+    "source_logical_error_target": 1e-09,
+    "version": "1.31.0"
+  },
+  "model": {
+    "parameters": {
+      "architecture": {
+        "error_rate": 0.0001,
+        "gate_time_ns": 100,
+        "kind": "GateBased",
+        "measurement_time_ns": 500
+      },
+      "error_correction": {
+        "kind": "SurfaceCode"
+      },
+      "factory": {
+        "kind": "RoundBasedFactory"
+      },
+      "max_error": 0.01,
+      "provider": "Microsoft QDK qdk.qre",
+      "qdk_version": "1.31.0",
+      "schema": "ketline.qdk-resource-model.v1"
+    },
+    "path": "models/qdk-gate-based-v1.json",
+    "sha256": "ab404834668004fbb22b825796174026cd4ab059418a18052e7e7a0bbeddfba5"
+  },
+  "qir": {
+    "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+    "sha256": "32c1700d41a5cac4244fb3805c773304cccad525d12de73747f13df2325f8b6f"
+  },
+  "schema": "ketline.qdk-estimate.v1",
+  "source": {
+    "path": "examples/03-logical-x.ket",
+    "sha256": "7fef62cfeed26a88f1d963a6dd406a9146fd847ebec297e17ca6a08cded30fa9"
+  },
+  "status": "passed"
+}

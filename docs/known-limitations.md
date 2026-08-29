@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.2 research prototype.
+This document applies to the Ketline 0.3 research prototype.
 
 ## Language limits
 
@@ -42,7 +42,8 @@ This document applies to the Ketline 0.2 research prototype.
 - QIR output uses fixed qubit and result handles.
 - OpenQASM output uses fixed registers.
 - Pulse operations and timing are not implemented.
-- Provider capability profiles are not implemented.
+- Capability profiles cover Qiskit Aer, QIR Runner, and QDK estimation only.
+- Profiles do not yet define numeric backend capacity limits.
 - The tests use Qiskit Aer and QIR Runner. They do not include quantum hardware.
 
 ## Tooling limits
@@ -51,7 +52,7 @@ This document applies to the Ketline 0.2 research prototype.
 - The compiler has no formatter or language server.
 - The project has no package manager.
 - The command-line interface emits JSON through a fixed schema without a
-  compatibility commitment beyond version 0.2.
+  compatibility commitment beyond version 0.3.
 - The project license remains unresolved.
 - The first hosted GitHub Actions job did not start because GitHub reported an
   account billing lock. Local formatting, lint, release tests, OpenQASM parsing,
@@ -65,6 +66,7 @@ The test results support these claims:
 - The nine physical examples pass Qiskit Aer and QIR Runner conformance checks.
 - The QDK estimator consumes Ketline QIR and honors the source error target.
 - Evidence reports reject mismatched source, QIR, and model hashes.
+- Unknown profiles and unsupported capabilities fail before output generation.
 
 The results do not support claims of formal correctness, fault tolerance,
 quantum advantage, research novelty, production readiness, or hardware

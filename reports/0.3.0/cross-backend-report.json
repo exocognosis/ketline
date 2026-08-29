@@ -1,0 +1,184 @@
+{
+  "backends": {
+    "qirrunner": {
+      "profile": "profiles/qir-runner-adaptive-v1.json",
+      "profile_sha256": "d2bde023afc3f67d74d56d241b0b67cbd8203a8f30394ea72f613ce2eb1ef969",
+      "version": "0.9.6"
+    },
+    "qiskit": {
+      "profile": "profiles/qiskit-aer-openqasm3-v1.json",
+      "profile_sha256": "c7b2a4f94f16a23e45c2cc2b763a91545d4e3830523797deb232fa7ee99ef4a5",
+      "version": "2.5.2"
+    },
+    "qiskit-aer": {
+      "version": "0.17.2"
+    }
+  },
+  "programs": [
+    {
+      "classical_bits": 2,
+      "openqasm3_sha256": "d9ed9b8d4bd6cb74c3785f405d8d366b64b902df3b7dff5cf28097f01fc9d7e7",
+      "qir_runner_counts": {
+        "00": 2046,
+        "11": 2050
+      },
+      "qir_sha256": "56f14d5085b249d0a8e0c95ec9b30220d56c7975d3de6fc7d66ff072a7cd253b",
+      "qiskit_aer_counts": {
+        "00": 2011,
+        "11": 2085
+      },
+      "shots": 4096,
+      "source": "01-bell-pair.ket",
+      "source_sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f",
+      "status": "passed",
+      "total_variation_distance": 0.008544921875
+    },
+    {
+      "classical_bits": 3,
+      "openqasm3_sha256": "3f3f222d4eefbf9cda585816623b6b7c21d644cac318752c005473567ea62d26",
+      "qir_runner_counts": {
+        "001": 1033,
+        "011": 1045,
+        "101": 993,
+        "111": 1025
+      },
+      "qir_sha256": "f776307251789a03e2b0adbe299068ab07401308b2f0d233811e59dd056d0605",
+      "qiskit_aer_counts": {
+        "001": 1075,
+        "011": 979,
+        "101": 1065,
+        "111": 977
+      },
+      "shots": 4096,
+      "source": "02-teleportation.ket",
+      "source_sha256": "380986b76c8838a06eedaaa5ae7fbc2703bcedcced58c0b4a3bc45d5f5ae62c2",
+      "status": "passed",
+      "total_variation_distance": 0.02783203125
+    },
+    {
+      "classical_bits": 0,
+      "openqasm3_sha256": "126095b3c9be2659c7f30e80bf522ca6b253658ba288b34710c1466b3a6772d3",
+      "qir_runner_counts": {
+        "": 1
+      },
+      "qir_sha256": "95c5c8e7a562bad28bb238494abc50168c3c3ccfa8f5084ed4f28555d9028eae",
+      "qiskit_aer_counts": {},
+      "shots": 1,
+      "source": "04-reset-release.ket",
+      "source_sha256": "c2537885c6633fa37aff55153065f8b66f6ee0827ce974b00d9aab52eeca34ff",
+      "status": "passed",
+      "total_variation_distance": null
+    },
+    {
+      "classical_bits": 1,
+      "openqasm3_sha256": "da001f3450675d620596d57b58e965257e1426f703e8e1d36065e4ae95fe3845",
+      "qir_runner_counts": {
+        "0": 4096
+      },
+      "qir_sha256": "218290821042a39318c015408f1222d20893e73896ff9b207a90010408f76587",
+      "qiskit_aer_counts": {
+        "0": 4096
+      },
+      "shots": 4096,
+      "source": "05-single-measure.ket",
+      "source_sha256": "b23d1a38664309210567e021f5ccf9e098a347df9f7d5f94341b36f0ade13763",
+      "status": "passed",
+      "total_variation_distance": 0.0
+    },
+    {
+      "classical_bits": 2,
+      "openqasm3_sha256": "c60cc35f87ed2a21a6145a9df5cca9dc08acdb0ae152eafe6da43e0b3f712337",
+      "qir_runner_counts": {
+        "00": 2046,
+        "11": 2050
+      },
+      "qir_sha256": "cf364b049b218d6447fc925c1c8b2caf55aef7467deee996ea5ff31e043e458a",
+      "qiskit_aer_counts": {
+        "00": 2054,
+        "11": 2042
+      },
+      "shots": 4096,
+      "source": "06-conditional-x.ket",
+      "source_sha256": "e45c9799d2f51c146c88c06a8dcad8ebf4db33f79186f1849df02d5e9801eeb9",
+      "status": "passed",
+      "total_variation_distance": 0.001953125
+    },
+    {
+      "classical_bits": 0,
+      "openqasm3_sha256": "78ad830c6a53f4666898bd00b494d1a50e7d317b3f960055b32fb4f179c35979",
+      "qir_runner_counts": {
+        "": 1
+      },
+      "qir_sha256": "376cb5219d576d9fbd76ba7d4db6bd27a36682256b39b319dfe7697ba8b7da53",
+      "qiskit_aer_counts": {},
+      "shots": 1,
+      "source": "07-zero-release.ket",
+      "source_sha256": "e6c5c075c6ccef9de6b7da72609ac5a30a90736060dab3fce04be7c4f4ecfb4c",
+      "status": "passed",
+      "total_variation_distance": null
+    },
+    {
+      "classical_bits": 2,
+      "openqasm3_sha256": "71335e05ba309d2be365b67ca2ed1e7b455fd6b4e3c248c575fbdebae3294137",
+      "qir_runner_counts": {
+        "01": 2046,
+        "11": 2050
+      },
+      "qir_sha256": "d754d1b7c894806f38ef7306ec6723d05a251ebd31432328b23ef6bdc1dff167",
+      "qiskit_aer_counts": {
+        "01": 2011,
+        "11": 2085
+      },
+      "shots": 4096,
+      "source": "08-independent-qubits.ket",
+      "source_sha256": "964a6874c03e356d1ca9c4fb083cf03505f6ba4fb0deb6769b7cdd781391597e",
+      "status": "passed",
+      "total_variation_distance": 0.008544921875
+    },
+    {
+      "classical_bits": 1,
+      "openqasm3_sha256": "357ea64ef6faf7d99ff141470a68ed1d2b6ffa609590b142666a28538ae5b1ea",
+      "qir_runner_counts": {
+        "0": 2039,
+        "1": 2057
+      },
+      "qir_sha256": "f1474d77c84a8f616487d9bbf7200c2501ba361492dca999bc435e76a3716463",
+      "qiskit_aer_counts": {
+        "0": 2062,
+        "1": 2034
+      },
+      "shots": 4096,
+      "source": "09-phase-chain.ket",
+      "source_sha256": "8c2e4e70b56e27b974cdbd2a2bc9c226f00c8d90c2503e0dc7b1708ac0f0a742",
+      "status": "passed",
+      "total_variation_distance": 0.005615234375
+    },
+    {
+      "classical_bits": 2,
+      "openqasm3_sha256": "166ff67897fd9b999f6f8241662471406e0ae9e1882cd86935fbc8d15b90617a",
+      "qir_runner_counts": {
+        "00": 1014,
+        "01": 1032,
+        "10": 1040,
+        "11": 1010
+      },
+      "qir_sha256": "b8d0db31f6ce777d87c2bee16bcd77655e5a8de52795a263f4eef231a53384e5",
+      "qiskit_aer_counts": {
+        "00": 1075,
+        "01": 979,
+        "10": 1065,
+        "11": 977
+      },
+      "shots": 4096,
+      "source": "10-conditional-else.ket",
+      "source_sha256": "d280f2180aeb9df5d19c698884771ee343b65659fc5986c38f6b640d59ff2a2b",
+      "status": "passed",
+      "total_variation_distance": 0.02099609375
+    }
+  ],
+  "schema": "ketline.cross-backend-conformance.v2",
+  "seed": 4271,
+  "shots": 4096,
+  "status": "passed",
+  "total_variation_limit": 0.08
+}

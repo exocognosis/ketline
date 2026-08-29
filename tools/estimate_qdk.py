@@ -18,6 +18,7 @@ from qdk.qre.models import GateBased, RoundBasedFactory, SurfaceCode
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "compiler" / "Cargo.toml"
+QDK_PROFILE = ROOT / "profiles" / "qdk-qre-qir-v1.json"
 
 
 def sha256(contents: bytes) -> str:
@@ -46,6 +47,8 @@ def compile_qir(source: Path, output: Path) -> None:
             str(source),
             "--emit",
             "qir",
+            "--profile",
+            str(QDK_PROFILE),
             "--output",
             str(output),
         ],
@@ -139,6 +142,10 @@ def run_estimate(source: Path, model_path: Path) -> dict[str, object]:
         "qir": {
             "format": "QIR 1.0 adaptive_profile textual LLVM IR",
             "sha256": sha256(qir_bytes),
+        },
+        "backend_profile": {
+            "path": display_path(QDK_PROFILE),
+            "sha256": sha256(QDK_PROFILE.read_bytes()),
         },
         "model": {
             "path": display_path(model_path),

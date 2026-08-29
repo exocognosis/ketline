@@ -1,6 +1,6 @@
 # Ketline status
 
-Status date: 2026-08-28
+Status date: 2026-08-29
 
 ## Done
 
@@ -22,6 +22,10 @@ Status date: 2026-08-28
 - Added evidence reports with source, KIR, OpenQASM, QIR, model, and estimator
   SHA-256 hashes.
 - Added ordered compiler-pass records and resource-contract decisions.
+- Added versioned Qiskit Aer, QIR Runner, and QDK estimator profiles.
+- Added fail-closed KIR capability validation before output generation.
+- Added stable backend diagnostics `B010` through `B017`.
+- Added profile hashes and ordered capability decisions to evidence reports.
 - Replaced the toy model with Microsoft QDK `qdk.qre` 1.31.0 integration.
 - Applied the source logical-error target to QDK estimates.
 - Added a continuous-integration workflow for formatting, linting, tests, and
@@ -29,21 +33,22 @@ Status date: 2026-08-28
 
 ## Current state
 
-- Planning: complete through version 0.2
+- Planning: complete through version 0.3
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.2 prototype implemented
+- Compiler: version 0.3 prototype implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
-- Audit evidence: hash and decision report implemented
-- Hardware validation: not started and not required for version 0.1
+- Backend capability validation: Qiskit Aer and QIR Runner profiles passed
+- Audit evidence: profile hash and capability decisions implemented
+- Hardware validation: not started and not required for version 0.3
 - Hosted continuous integration: blocked before job start by the GitHub account
   billing state
 
 ## Next action
 
-Define a backend capability profile. Then reject unsupported QIR or OpenQASM
-features before emission.
+Define KIR 1.0 versioning and compatibility rules. Then define an executable
+semantic model for ownership and effects.
 
 ## Proof state
 

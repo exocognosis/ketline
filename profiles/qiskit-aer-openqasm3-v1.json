@@ -1,0 +1,28 @@
+{
+  "capabilities": {
+    "adaptive_control": true,
+    "gates": [
+      "cx",
+      "cz",
+      "h",
+      "s",
+      "t",
+      "x",
+      "z"
+    ],
+    "logical_qubits": "unsupported",
+    "measurement": true,
+    "reset": true
+  },
+  "id": "qiskit-aer-openqasm3",
+  "output": {
+    "format": "openqasm3",
+    "profile": "3.0"
+  },
+  "runtime": {
+    "name": "qiskit-aer",
+    "version": "0.17.2"
+  },
+  "schema": "ketline.backend-profile.v1",
+  "version": "1.0.0"
+}

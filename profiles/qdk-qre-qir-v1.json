@@ -1,0 +1,28 @@
+{
+  "capabilities": {
+    "adaptive_control": true,
+    "gates": [
+      "cx",
+      "cz",
+      "h",
+      "s",
+      "t",
+      "x",
+      "z"
+    ],
+    "logical_qubits": "estimator_only",
+    "measurement": true,
+    "reset": true
+  },
+  "id": "qdk-qre-qir",
+  "output": {
+    "format": "qir",
+    "profile": "1.0-adaptive"
+  },
+  "runtime": {
+    "name": "qdk.qre",
+    "version": "1.31.0"
+  },
+  "schema": "ketline.backend-profile.v1",
+  "version": "1.0.0"
+}

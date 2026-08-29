@@ -21,6 +21,8 @@ from qiskit_aer import AerSimulator
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "compiler" / "Cargo.toml"
 EXAMPLES = ROOT / "examples"
+QISKIT_PROFILE = ROOT / "profiles" / "qiskit-aer-openqasm3-v1.json"
+QIR_PROFILE = ROOT / "profiles" / "qir-runner-adaptive-v1.json"
 LOGICAL_EXAMPLE = "03-logical-x.ket"
 SHOTS = 4096
 SEED = 4271
@@ -28,7 +30,7 @@ TV_LIMIT = 0.08
 RESULT = re.compile(r"OUTPUT\tRESULT\t([01])\t")
 
 
-def compile_program(source: Path, emit: str, output: Path) -> None:
+def compile_program(source: Path, emit: str, profile: Path, output: Path) -> None:
     subprocess.run(
         [
             "cargo",
@@ -43,6 +45,8 @@ def compile_program(source: Path, emit: str, output: Path) -> None:
             str(source),
             "--emit",
             emit,
+            "--profile",
+            str(profile),
             "--output",
             str(output),
         ],
@@ -87,8 +91,8 @@ def validate() -> dict[str, object]:
         for source in physical_sources:
             qasm_path = outputs / f"{source.stem}.qasm"
             qir_path = outputs / f"{source.stem}.ll"
-            compile_program(source, "openqasm3", qasm_path)
-            compile_program(source, "qir", qir_path)
+            compile_program(source, "openqasm3", QISKIT_PROFILE, qasm_path)
+            compile_program(source, "qir", QIR_PROFILE, qir_path)
             circuit = qasm3.load(qasm_path)
 
             shots = SHOTS if circuit.num_clbits else 1
@@ -127,15 +131,23 @@ def validate() -> dict[str, object]:
             raise AssertionError(f"{backend} produced an incorrect teleportation output")
 
     return {
-        "schema": "ketline.cross-backend-conformance.v1",
+        "schema": "ketline.cross-backend-conformance.v2",
         "status": "passed",
         "seed": SEED,
         "shots": SHOTS,
         "total_variation_limit": TV_LIMIT,
         "backends": {
-            "qiskit": importlib.metadata.version("qiskit"),
-            "qiskit-aer": importlib.metadata.version("qiskit-aer"),
-            "qirrunner": importlib.metadata.version("qirrunner"),
+            "qiskit": {
+                "version": importlib.metadata.version("qiskit"),
+                "profile": str(QISKIT_PROFILE.relative_to(ROOT)),
+                "profile_sha256": hashlib.sha256(QISKIT_PROFILE.read_bytes()).hexdigest(),
+            },
+            "qiskit-aer": {"version": importlib.metadata.version("qiskit-aer")},
+            "qirrunner": {
+                "version": importlib.metadata.version("qirrunner"),
+                "profile": str(QIR_PROFILE.relative_to(ROOT)),
+                "profile_sha256": hashlib.sha256(QIR_PROFILE.read_bytes()).hexdigest(),
+            },
         },
         "programs": programs,
     }

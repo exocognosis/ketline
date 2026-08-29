@@ -11,6 +11,7 @@ Ketline source
     -> ownership and effect analysis
     -> Ketline intermediate representation (KIR)
     -> resource analysis
+    -> backend capability validation
     -> OpenQASM 3 lowering -> Qiskit Aer
     -> QIR 1.0 lowering -> QIR Runner or QDK estimator
     -> evidence report
@@ -99,6 +100,16 @@ Responsibilities:
 - Record each resource-contract value, limit, source location, and decision.
 - Reject an estimator report when its source, QIR, or model hash differs.
 
+### Backend capability validator
+
+Responsibilities:
+
+- Derive gate, measurement, reset, adaptive-control, and logical-qubit
+  requirements from KIR.
+- Compare each requirement with a versioned backend profile.
+- Reject unknown profiles and unsupported requirements before emission.
+- Produce deterministic capability decisions for the evidence report.
+
 ## Proposed repository structure after Gate 0
 
 ```text
@@ -133,9 +144,9 @@ Do not create this implementation structure until Gate 0 passes.
 
 ```text
 ketline check program.ket
-ketline build program.ket --emit openqasm3
+ketline build program.ket --emit openqasm3 --profile profile.json
 ketline resources program.ket
-ketline evidence program.ket --model model.json --estimator-report estimate.json
+ketline evidence program.ket --profile profile.json --model model.json --estimator-report estimate.json
 ```
 
 Each command must support structured output for tests and automation.

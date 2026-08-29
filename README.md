@@ -6,7 +6,7 @@ specific design thesis:
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.6 implements a Rust compiler, linear qubit checks, declared effects,
+Version 0.7 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
 estimation. KIR 1.0 has deterministic JSON, compatibility rules, source spans,
@@ -15,6 +15,8 @@ calls, fixed collections, and bounded loops expand before analysis. Versioned
 backend profiles reject unsupported KIR requirements before output generation.
 Versioned resource policies reject estimates above approved physical-qubit,
 runtime, and error limits before execution.
+Evidence-report v6 records runtime results and supports deterministic
+verification against local artifacts.
 
 ## Proposed language properties
 
@@ -46,12 +48,16 @@ them.
 - [Version 0.4 specification](spec/ketline-0.4.md): KIR and semantic-model rules
 - [Version 0.5 specification](spec/ketline-0.5.md): operations and source-expansion rules
 - [Version 0.6 specification](spec/ketline-0.6.md): estimated-resource enforcement
+- [Version 0.7 specification](spec/ketline-0.7.md): evidence verification and runtime results
+- [Evidence report v6](spec/evidence-report-v6.md): report schema, hashing, and diagnostics
 - [Estimated resource policy v1](spec/estimated-resource-policy-v1.md): policy schema and diagnostics
 - [KIR 1.0 specification](spec/kir-1.0.md): schema, compatibility, and semantics
 - [Backend profile v1](spec/backend-profile-v1.md): capability schema and diagnostics
 - [Benchmark report](docs/benchmark-report.md): Qiskit comparison and simulation
 - [Known limitations](docs/known-limitations.md): unsupported features and proof boundaries
-- [Version 0.6 estimate validation](reports/0.6.0/estimate-validation-report.json): two-model determinism and policy results
+- [Version 0.7 evidence verification](reports/0.7.0/evidence-verification-report.json): valid report checks
+- [Version 0.7 evidence determinism](reports/0.7.0/evidence-determinism-report.json): ten identical builds
+- [Version 0.7 tamper validation](reports/0.7.0/evidence-tamper-validation-report.json): changed artifact checks
 
 ## Quick start
 
@@ -147,9 +153,27 @@ Build one hash-linked evidence report:
   --output build/logical-x-evidence.json
 ```
 
+Build complete Bell evidence with runtime results:
+
+```sh
+.venv/bin/python tools/validate_backends.py \
+  --output build/cross-backend-report.json
+.venv/bin/python tools/build_evidence.py examples/01-bell-pair.ket \
+  --policy policies/qdk-bell-reference-v1.json \
+  --profile profiles/qir-runner-adaptive-v1.json \
+  --runtime-result build/cross-backend-report.json \
+  --output build/bell-evidence.json
+```
+
+Verify the report:
+
+```sh
+./compiler/target/release/ketline verify-evidence build/bell-evidence.json
+```
+
 ## Initial success condition
 
-The version 0.6 prototype:
+The version 0.7 prototype:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
 2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
@@ -165,6 +189,8 @@ The version 0.6 prototype:
 12. Enforces three estimated-resource limits with stable diagnostics.
 13. Reproduces QDK estimates under two versioned model profiles.
 14. Records policy hashes and all estimate decisions in evidence-report v5.
+15. Records runtime-result hashes and execution settings in evidence-report v6.
+16. Reconstructs reports and rejects nine changed artifact classes.
 
 The checked-in reports record the exact validation results.
 

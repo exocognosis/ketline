@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.6 research prototype.
+This document applies to the Ketline 0.7 research prototype.
 
 ## Language limits
 
@@ -68,6 +68,12 @@ This document applies to the Ketline 0.6 research prototype.
   have a complete compatibility policy.
 - Module and expanded-AST hashes use compiler-version-specific canonical forms.
   They are deterministic within one recorded compiler version.
+- Evidence verification uses the recorded compiler version's reconstruction
+  rules. Version 0.7 does not verify older evidence schemas.
+- Evidence reports are not signed. Detecting a self-consistent report
+  replacement requires an externally published or signed report hash.
+- The verifier checks recorded runtime data and artifact links. It does not
+  rerun a quantum backend during verification.
 - The project license remains unresolved.
 
 ## Claim boundary
@@ -81,6 +87,8 @@ The test results support these claims:
 - Unknown profiles and unsupported capabilities fail before output generation.
 - Estimated-resource policies reject unknown or over-limit values before
   execution.
+- Evidence-report v6 rejects changed local artifacts, embedded reports, and
+  compiler decisions with stable verifier diagnostics.
 
 The results do not support claims of formal correctness, fault tolerance,
 quantum advantage, research novelty, production readiness, or hardware

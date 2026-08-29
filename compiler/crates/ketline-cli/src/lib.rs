@@ -11,6 +11,7 @@ pub mod qir;
 pub mod report;
 pub mod resource_policy;
 pub mod semantics;
+pub mod verifier;
 
 use analyze::{analyze, Analysis};
 use ast::Program;

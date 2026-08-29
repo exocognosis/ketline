@@ -78,6 +78,20 @@ hash and one identical policy-decision hash across its ten runs. The checked-in
 policies passed at their inclusive physical-qubit and runtime limits. These are
 model comparisons, not hardware measurements.
 
+## Evidence verification
+
+Version 0.7 builds one complete Bell report with source, KIR, OpenQASM 3, QIR,
+profile, model, estimator, policy, and cross-backend runtime data. Ten repeated
+builds produce identical report bytes.
+
+The independent verification path reconstructs compiler artifacts, decisions,
+and pass hashes. It accepts the complete Bell report and the two logical-X
+estimate reports. The tamper suite changes nine artifact classes. All nine
+changes fail with their intended `V012` through `V020` diagnostic codes.
+
+This result proves consistency with the checked-in files and embedded hashes.
+It does not authenticate the report author or rerun the backends.
+
 ## Policy-check comparison
 
 The comparison seeded five violations of Ketline 0.1 policy:

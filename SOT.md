@@ -469,10 +469,10 @@ research demonstration.
 | P2: Reproducible estimates | Partial | Two QDK model profiles pass ten-run determinism. Clean-environment reproduction remains. |
 | P3: Resource budgets | Partial | Structural contracts and three estimated limits work. The remaining 1.0 structural resource kinds remain. |
 | P4: Backend semantics | Partial | Twelve physical examples pass versioned Aer and QIR Runner profiles. The full 1.0 reference suite remains. |
-| P5: Audit evidence | Partial | Reports include source-expansion, pass, profile, and decision hashes. Result hashes and an independent verifier remain. |
+| P5: Audit evidence | Partial | Evidence-report v6, runtime-result hashes, and tamper verification pass. A signed release index remains. |
 | P6: Semantic consistency | Partial | KIR 1.0 has an executable ownership and effect model. Full negative-suite comparison and machine-checked proof remain. |
 
-Ketline 0.6 is an experimental compiler prototype. It is not Ketline 1.0 and
+Ketline 0.7 is an experimental compiler prototype. It is not Ketline 1.0 and
 must not make the final claim yet.
 
 ## Ordered roadmap
@@ -484,7 +484,7 @@ must not make the final claim yet.
 4. Version 0.6: full resource policies, two estimator models, and estimate
    enforcement. Complete.
 5. Version 0.7: complete evidence schema, independent verifier, and runtime
-   result hashes.
+   result hashes. Complete.
 6. Version 0.8: scale tests, diagnostic quality, and clean-environment
    reproduction.
 7. Version 1.0: frozen specification, full proof campaign, release evidence

@@ -29,5 +29,13 @@ jobs:
         run: python tools/validate_backends.py --output build/cross-backend-report.json
       - name: Validate QDK models and resource policies
         run: python tools/validate_estimates.py --output build/estimate-validation-report.json
-      - name: Validate evidence report
-        run: python tools/build_evidence.py examples/03-logical-x.ket --profile profiles/qdk-qre-qir-v1.json --output build/logical-x-evidence.json
+      - name: Build evidence reports
+        run: |
+          python tools/build_evidence.py examples/01-bell-pair.ket --policy policies/qdk-bell-reference-v1.json --profile profiles/qir-runner-adaptive-v1.json --runtime-result build/cross-backend-report.json --output build/bell-evidence.json
+          python tools/build_evidence.py examples/03-logical-x.ket --profile profiles/qdk-qre-qir-v1.json --output build/logical-x-evidence.json
+      - name: Verify evidence reports
+        run: python tools/verify_evidence.py build/bell-evidence.json build/logical-x-evidence.json --output build/evidence-verification-report.json
+      - name: Validate evidence determinism
+        run: python tools/validate_evidence_determinism.py --runtime-result build/cross-backend-report.json --output build/evidence-determinism-report.json
+      - name: Validate evidence tamper detection
+        run: python tools/validate_evidence_tampering.py build/bell-evidence.json --output build/evidence-tamper-validation-report.json

@@ -52,24 +52,29 @@ Status date: 2026-08-29
 - Added ten-run, two-model estimate and policy-decision validation.
 - Added policy hashes, selected estimates, and ordered decisions to
   evidence-report v5.
+- Added evidence-report v6 with canonical embedded-report hashes.
+- Added runtime-result hashes, backend versions, seeds, shots, and execution
+  pass records.
+- Added `ketline verify-evidence` with stable diagnostics `V010` through `V020`.
+- Added independent report reconstruction and nine artifact-class tamper tests.
+- Added an explicit warning when an evidence build has no runtime result.
 
 ## Current state
 
-- Planning: complete through version 0.6
+- Planning: complete through version 0.7
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.6 prototype implemented
+- Compiler: version 0.7 prototype implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
-- Audit evidence: pass hashes, profile hash, and capability decisions implemented
+- Audit evidence: v6 report verification and runtime-result hashes passed
 - Estimated-resource enforcement: three limits pass with fail-closed behavior
-- Hardware validation: not started and not required for version 0.6
+- Hardware validation: not started and not required for version 0.7
 
 ## Next action
 
-Add the independent evidence verifier and runtime-result hashes for version
-0.7.
+Expand semantic-model comparison and add scale tests for version 0.8.
 
 ## Proof state
 

@@ -118,11 +118,25 @@ fn run() -> Result<(), String> {
                 program.name, program.version.major, program.version.minor
             );
         }
+        "verify-evidence" => {
+            reject_unknown_options(&args[2..], &[])?;
+            let base = env::current_dir()
+                .map_err(|error| format!("cannot read current directory: {error}"))?;
+            let verification =
+                ketline::verifier::verify(&evidence_path(Path::new(source_path)), &source, &base)
+                    .map_err(|diagnostic| diagnostic.to_string())?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&verification)
+                    .map_err(|error| format!("cannot encode verification report: {error}"))?
+            );
+        }
         "evidence" => {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
             let model_path = option_value(&args[2..], "--model").map(PathBuf::from);
             let estimator_path = option_value(&args[2..], "--estimator-report").map(PathBuf::from);
             let policy_path = option_value(&args[2..], "--policy").map(PathBuf::from);
+            let runtime_path = option_value(&args[2..], "--runtime-result").map(PathBuf::from);
             let profile_path = required_profile(&args[2..])?;
             reject_unknown_options(
                 &args[2..],
@@ -131,6 +145,7 @@ fn run() -> Result<(), String> {
                     "--model",
                     "--estimator-report",
                     "--policy",
+                    "--runtime-result",
                     "--profile",
                 ],
             )?;
@@ -139,6 +154,7 @@ fn run() -> Result<(), String> {
             let model_contents = read_optional(&model_path)?;
             let estimator_contents = read_optional(&estimator_path)?;
             let policy_contents = read_optional(&policy_path)?;
+            let runtime_contents = read_optional(&runtime_path)?;
             let model =
                 model_path
                     .as_ref()
@@ -162,6 +178,14 @@ fn run() -> Result<(), String> {
                         path: evidence_path(path),
                         contents: contents.to_string(),
                     });
+            let runtime =
+                runtime_path
+                    .as_ref()
+                    .zip(runtime_contents.as_deref())
+                    .map(|(path, contents)| ketline::evidence::ExternalEvidence {
+                        path: evidence_path(path),
+                        contents: contents.to_string(),
+                    });
             let evidence = ketline::evidence::generate(
                 &evidence_path(Path::new(source_path)),
                 &source,
@@ -172,6 +196,7 @@ fn run() -> Result<(), String> {
                     model,
                     estimator_report: estimator,
                     resource_policy: policy,
+                    runtime_result: runtime,
                 },
             )
             .map_err(|diagnostic| diagnostic.to_string())?;
@@ -267,6 +292,7 @@ ketline build <file> --profile <file> --emit openqasm3|qir [--output <file>]\n  
 ketline validate-kir <file>\n  \
 ketline resources <file>\n  \
 ketline enforce-estimate <estimate-report> --policy <file> [--output <file>]\n  \
-ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--policy <file>] [--output <file>]\n"
+ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--policy <file>] [--runtime-result <file>] [--output <file>]\n  \
+ketline verify-evidence <report>\n"
     );
 }

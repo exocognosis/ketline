@@ -276,13 +276,15 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
     let profile =
         ketline::profile::LoadedProfile::load(&root.join("profiles/qir-runner-adaptive-v1.json"))
             .expect("load profile");
-    let model_contents = "{\"model\":\"test\"}";
+    let model_contents = "{\"schema\":\"ketline.qdk-resource-model.v1\",\"model\":\"test\"}";
     let source_hash = ketline::evidence::sha256(source.as_bytes());
     let qir_hash =
         ketline::evidence::sha256(ketline::build_qir(&source).expect("build QIR").as_bytes());
+    let kir_hash =
+        ketline::evidence::sha256(ketline::build_kir(&source).expect("build KIR").as_bytes());
     let model_hash = ketline::evidence::sha256(model_contents.as_bytes());
     let estimator_contents = format!(
-        "{{\"status\":\"passed\",\"source\":{{\"sha256\":\"{source_hash}\"}},\"qir\":{{\"sha256\":\"{qir_hash}\"}},\"model\":{{\"sha256\":\"{model_hash}\"}}}}"
+        "{{\"schema\":\"ketline.qdk-estimate.v1\",\"status\":\"passed\",\"source\":{{\"sha256\":\"{source_hash}\"}},\"kir\":{{\"sha256\":\"{kir_hash}\"}},\"qir\":{{\"sha256\":\"{qir_hash}\"}},\"model\":{{\"sha256\":\"{model_hash}\"}}}}"
     );
     let report = ketline::evidence::generate(
         "examples/01-bell-pair.ket",
@@ -300,6 +302,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
                 contents: estimator_contents.clone(),
             }),
             resource_policy: None,
+            runtime_result: None,
         },
     )
     .expect("generate evidence");
@@ -319,6 +322,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
                 contents: estimator_contents,
             }),
             resource_policy: None,
+            runtime_result: None,
         },
     )
     .expect("repeat evidence");
@@ -342,7 +346,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         );
     }
     assert_eq!(value["passes"].as_array().unwrap().len(), 8);
-    assert_eq!(value["schema"], "ketline.evidence-report.v5");
+    assert_eq!(value["schema"], "ketline.evidence-report.v6");
     assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
         pass["input"]["sha256"]
             .as_str()
@@ -385,6 +389,7 @@ fn evidence_rejects_a_mismatched_estimator() {
                 contents: "{\"status\":\"passed\",\"source\":{\"sha256\":\"wrong\"},\"qir\":{\"sha256\":\"wrong\"}}".to_string(),
             }),
             resource_policy: None,
+            runtime_result: None,
         },
     )
     .expect_err("mismatched evidence must fail");

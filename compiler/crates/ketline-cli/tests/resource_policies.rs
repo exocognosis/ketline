@@ -148,6 +148,7 @@ fn checked_in_policies_have_stable_model_bindings() {
     let root = repository_root();
     for (policy_name, model_name) in [
         ("qdk-reference-v1.json", "qdk-gate-based-v1.json"),
+        ("qdk-bell-reference-v1.json", "qdk-gate-based-v1.json"),
         (
             "qdk-conservative-v1.json",
             "qdk-gate-based-conservative-v1.json",
@@ -198,15 +199,18 @@ fn evidence_records_policy_hash_and_all_decisions() {
     let profile =
         ketline::profile::LoadedProfile::load(&root.join("profiles/qir-runner-adaptive-v1.json"))
             .expect("load profile");
-    let model_contents = "{\"model\":\"test\"}";
+    let model_contents = "{\"schema\":\"ketline.qdk-resource-model.v1\",\"model\":\"test\"}";
     let model_hash = ketline::evidence::sha256(model_contents.as_bytes());
     let source_hash = ketline::evidence::sha256(source.as_bytes());
     let qir_hash =
         ketline::evidence::sha256(ketline::build_qir(&source).expect("build QIR").as_bytes());
+    let kir_hash =
+        ketline::evidence::sha256(ketline::build_kir(&source).expect("build KIR").as_bytes());
     let estimator_contents = json!({
         "schema": "ketline.qdk-estimate.v1",
         "status": "passed",
         "source": {"sha256": source_hash},
+        "kir": {"sha256": kir_hash},
         "qir": {"sha256": qir_hash},
         "estimator": {"package": "qdk", "interface": "qdk.qre"},
         "model": {"sha256": model_hash},
@@ -233,11 +237,12 @@ fn evidence_records_policy_hash_and_all_decisions() {
                 path: "policies/test.json".to_string(),
                 contents: policy_contents,
             }),
+            runtime_result: None,
         },
     )
     .expect("generate evidence");
     let value: Value = serde_json::from_str(&report).expect("parse evidence");
-    assert_eq!(value["schema"], "ketline.evidence-report.v5");
+    assert_eq!(value["schema"], "ketline.evidence-report.v6");
     assert_eq!(value["passes"].as_array().unwrap().len(), 9);
     assert_eq!(
         value["estimated_resource_policy"]["policy"]["sha256"]

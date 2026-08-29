@@ -17,6 +17,7 @@ pub struct ExternalInputs {
     pub model: Option<ExternalEvidence>,
     pub estimator_report: Option<ExternalEvidence>,
     pub resource_policy: Option<ExternalEvidence>,
+    pub runtime_result: Option<ExternalEvidence>,
 }
 
 pub fn generate(
@@ -31,6 +32,7 @@ pub fn generate(
         model,
         estimator_report,
         resource_policy,
+        runtime_result,
     } = external;
     let lowered = kir::lower_qir(program)?;
     let canonical_kir = kir::canonical_text(&lowered);
@@ -92,15 +94,16 @@ pub fn generate(
     let kir_hash = sha256(canonical_kir.as_bytes());
     let openqasm3_hash = openqasm3.as_ref().map(|output| sha256(output.as_bytes()));
     let qir_hash = sha256(qir.as_bytes());
-    let model_json = model.as_ref().map(parse_external_json).transpose()?;
+    let model_json = model.as_ref().map(parse_external_file_json).transpose()?;
     let estimator_json = estimator_report
         .as_ref()
-        .map(parse_external_json)
+        .map(parse_embedded_json)
         .transpose()?;
     validate_estimator(
         estimator_json.as_ref(),
         model_json.as_ref(),
         &source_hash,
+        &kir_hash,
         &qir_hash,
     )?;
     let policy_json = match (resource_policy.as_ref(), estimator_report.as_ref()) {
@@ -118,6 +121,17 @@ pub fn generate(
         }
         (None, _) => None,
     };
+    let runtime_json = runtime_result
+        .as_ref()
+        .map(parse_embedded_json)
+        .transpose()?;
+    let execution = validate_runtime_result(
+        runtime_json.as_ref(),
+        source_path,
+        &source_hash,
+        openqasm3_hash.as_deref(),
+        &qir_hash,
+    )?;
 
     let mut passes = vec![
         pass(
@@ -198,9 +212,31 @@ pub fn generate(
             &sha256(decisions_text.as_bytes()),
         ));
     }
+    if let Some(runtime) = &runtime_json {
+        let bundle = serde_json::to_string(&json!({
+            "openqasm3": openqasm3_hash.as_deref(),
+            "qir": qir_hash
+        }))
+        .expect("runtime input bundle must serialize");
+        passes.push(pass(
+            "runtime_execution",
+            "emitted_outputs",
+            &sha256(bundle.as_bytes()),
+            "runtime_result",
+            runtime["sha256"]
+                .as_str()
+                .expect("runtime evidence hash must exist"),
+        ));
+    }
+
+    let warnings = if runtime_json.is_none() {
+        vec!["runtime_result_not_provided"]
+    } else {
+        Vec::new()
+    };
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v5",
+        "schema": "ketline.evidence-report.v6",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -255,7 +291,10 @@ pub fn generate(
         },
         "model": model_json,
         "estimator": estimator_json,
-        "estimated_resource_policy": policy_json
+        "estimated_resource_policy": policy_json,
+        "runtime_result": runtime_json,
+        "execution": execution,
+        "warnings": warnings
     });
     serde_json::to_string_pretty(&evidence)
         .map(|value| value + "\n")
@@ -272,7 +311,7 @@ fn pass(name: &str, input: &str, input_sha256: &str, output: &str, output_sha256
     })
 }
 
-fn parse_external_json(evidence: &ExternalEvidence) -> Result<Value, Diagnostic> {
+fn parse_external_file_json(evidence: &ExternalEvidence) -> Result<Value, Diagnostic> {
     let value: Value = serde_json::from_str(&evidence.contents).map_err(|error| {
         Diagnostic::new(
             "A002",
@@ -291,17 +330,49 @@ fn parse_external_json(evidence: &ExternalEvidence) -> Result<Value, Diagnostic>
     }))
 }
 
+fn parse_embedded_json(evidence: &ExternalEvidence) -> Result<Value, Diagnostic> {
+    let value: Value = serde_json::from_str(&evidence.contents).map_err(|error| {
+        Diagnostic::new(
+            "A002",
+            format!(
+                "external evidence `{}` is not valid JSON: {error}",
+                evidence.path
+            ),
+            1,
+            1,
+        )
+    })?;
+    let canonical = canonical_json(&value)?;
+    Ok(json!({
+        "path": evidence.path,
+        "sha256": sha256(canonical.as_bytes()),
+        "report": value
+    }))
+}
+
 fn validate_estimator(
     estimator: Option<&Value>,
     model: Option<&Value>,
     source_hash: &str,
+    kir_hash: &str,
     qir_hash: &str,
 ) -> Result<(), Diagnostic> {
     let Some(estimator) = estimator else {
         return Ok(());
     };
+    if estimator.pointer("/report/schema").and_then(Value::as_str)
+        != Some("ketline.qdk-estimate.v1")
+    {
+        return Err(Diagnostic::new(
+            "A003",
+            "the estimator report schema is unsupported",
+            1,
+            1,
+        ));
+    }
     for (pointer, expected, label) in [
         ("/report/source/sha256", source_hash, "source"),
+        ("/report/kir/sha256", kir_hash, "KIR"),
         ("/report/qir/sha256", qir_hash, "QIR"),
     ] {
         let actual = estimator.pointer(pointer).and_then(Value::as_str);
@@ -323,6 +394,16 @@ fn validate_estimator(
         ));
     }
     if let Some(model) = model {
+        if model.pointer("/report/schema").and_then(Value::as_str)
+            != Some("ketline.qdk-resource-model.v1")
+        {
+            return Err(Diagnostic::new(
+                "A003",
+                "the estimator model schema is unsupported",
+                1,
+                1,
+            ));
+        }
         let expected = model.pointer("/sha256").and_then(Value::as_str);
         let actual = estimator
             .pointer("/report/model/sha256")
@@ -337,6 +418,82 @@ fn validate_estimator(
         }
     }
     Ok(())
+}
+
+fn validate_runtime_result(
+    runtime: Option<&Value>,
+    source_path: &str,
+    source_hash: &str,
+    openqasm3_hash: Option<&str>,
+    qir_hash: &str,
+) -> Result<Option<Value>, Diagnostic> {
+    let Some(runtime) = runtime else {
+        return Ok(None);
+    };
+    let report = &runtime["report"];
+    if report["schema"] != "ketline.cross-backend-conformance.v2" || report["status"] != "passed" {
+        return Err(Diagnostic::new(
+            "A004",
+            "the runtime-result report schema or status is invalid",
+            1,
+            1,
+        ));
+    }
+    let source_name = std::path::Path::new(source_path)
+        .file_name()
+        .and_then(|value| value.to_str())
+        .ok_or_else(|| Diagnostic::new("A004", "the evidence source path is invalid", 1, 1))?;
+    let program = report["programs"]
+        .as_array()
+        .and_then(|programs| {
+            programs
+                .iter()
+                .find(|program| program["source"].as_str() == Some(source_name))
+        })
+        .ok_or_else(|| {
+            Diagnostic::new(
+                "A004",
+                format!("the runtime-result report has no entry for `{source_name}`"),
+                1,
+                1,
+            )
+        })?;
+    for (field, expected) in [
+        ("source_sha256", Some(source_hash)),
+        ("openqasm3_sha256", openqasm3_hash),
+        ("qir_sha256", Some(qir_hash)),
+    ] {
+        if program[field].as_str() != expected {
+            return Err(Diagnostic::new(
+                "A004",
+                format!("the runtime-result {field} does not match the compiler artifact"),
+                1,
+                1,
+            ));
+        }
+    }
+    if program["status"] != "passed" {
+        return Err(Diagnostic::new(
+            "A004",
+            "the runtime-result program status is not passed",
+            1,
+            1,
+        ));
+    }
+    Ok(Some(json!({
+        "status": "passed",
+        "report_sha256": runtime["sha256"],
+        "source": source_name,
+        "seed": report["seed"],
+        "shots": program["shots"],
+        "backends": report["backends"]
+    })))
+}
+
+pub fn canonical_json(value: &Value) -> Result<String, Diagnostic> {
+    serde_json::to_string_pretty(value)
+        .map(|value| value + "\n")
+        .map_err(|error| Diagnostic::new("A001", format!("cannot encode JSON: {error}"), 1, 1))
 }
 
 pub fn sha256(bytes: &[u8]) -> String {

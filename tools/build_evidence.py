@@ -28,6 +28,7 @@ def main() -> None:
         default=ROOT / "profiles" / "qir-runner-adaptive-v1.json",
     )
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--runtime-result", type=Path)
     args = parser.parse_args()
     source = args.source.resolve()
     model = args.model.resolve()
@@ -40,8 +41,7 @@ def main() -> None:
         estimate_path = Path(directory) / "qdk-estimate.json"
         estimate_path.write_text(json.dumps(estimate, indent=2, sort_keys=True) + "\n")
         output.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            [
+        command = [
                 "cargo",
                 "run",
                 "-q",
@@ -62,7 +62,11 @@ def main() -> None:
                 str(policy),
                 "--output",
                 str(output),
-            ],
+            ]
+        if args.runtime_result:
+            command.extend(["--runtime-result", str(args.runtime_result.resolve())])
+        subprocess.run(
+            command,
             check=True,
         )
     print(output)

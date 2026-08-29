@@ -313,8 +313,32 @@ Status: complete on 2026-08-29.
 
 Gate 11 passed locally.
 
+## Phase 12: Version 0.7 evidence verification
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Define evidence-report v6.
+- Add canonical hashes for embedded estimator and runtime JSON.
+- Link runtime source, OpenQASM 3, and QIR hashes.
+- Record backends, seed, shots, and runtime-result hashes.
+- Add an independent report-reconstruction verifier.
+- Add stable verifier diagnostics and tamper tests.
+
+### Gate 12
+
+- Complete Bell evidence verifies with all external data present.
+- Logical evidence verifies with an explicit missing-runtime warning.
+- Ten repeated complete reports are byte-identical.
+- Nine changed artifact classes fail with their intended diagnostic codes.
+- Unknown evidence and estimator schemas fail closed.
+- Existing compiler and cross-backend gates pass.
+
+Gate 12 passed locally.
+
 ## Immediate backlog
 
-1. Add evidence-report verification and runtime-result hashes.
-2. Expand semantic-model comparison to the full negative conformance suite.
-3. Add the remaining 1.0 structural resource kinds and scale tests.
+1. Expand semantic-model comparison to the full negative conformance suite.
+2. Add the remaining 1.0 structural resource kinds and scale tests.
+3. Add clean-environment reproduction and a signed release evidence index.

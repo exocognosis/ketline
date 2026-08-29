@@ -14,6 +14,7 @@
 | D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
 | D-009 | Backend capability source | Versioned JSON profiles | Fail-closed conformance tests | Completed in 0.3 |
 | D-010 | Estimated-resource policy | Versioned JSON bound to model hash | Boundary and determinism tests | Completed in 0.6 |
+| D-011 | Evidence verification | Independent reconstruction path | Artifact tamper tests | Completed in 0.7 |
 
 ## Risk register
 
@@ -96,3 +97,14 @@ Reason: A model change can change every estimated value. The compiler must not
 apply an approval limit to an unapproved model.
 
 Review condition: A future policy schema supports an approved set of models.
+
+### A-008: Reconstruct evidence independently
+
+Decision: Verify evidence through separate reconstruction logic. Do not call
+the evidence generator during verification.
+
+Reason: A verifier must detect changed compiler decisions and pass hashes. A
+second construction path reduces shared-failure risk.
+
+Review condition: A machine-checked or separately distributed verifier replaces
+the current implementation.

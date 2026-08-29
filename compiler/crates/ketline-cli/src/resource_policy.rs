@@ -73,6 +73,9 @@ impl LoadedResourcePolicy {
                 1,
             )
         })?;
+        let canonical_estimator = serde_json::to_string_pretty(&report)
+            .expect("estimator report JSON must serialize")
+            + "\n";
         validate_estimator_identity(&self.policy, &report)?;
 
         let estimates = report
@@ -146,7 +149,7 @@ impl LoadedResourcePolicy {
             },
             "estimator_report": {
                 "path": estimator_path,
-                "sha256": sha256(estimator_contents.as_bytes())
+                "sha256": sha256(canonical_estimator.as_bytes())
             },
             "selected_estimate": {
                 "index": 0,

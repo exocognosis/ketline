@@ -1,0 +1,75 @@
+{
+  "reports": [
+    {
+      "path": "reports/0.7.0/complete-bell-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/0.7.0/complete-bell-evidence.json",
+          "sha256": "d2072f67b4709dcb12649ac778232669d72770fe07058025e9f70258ebfa75b0"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/0.7.0/logical-x-reference-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/0.7.0/logical-x-reference-evidence.json",
+          "sha256": "e6493a0eff7e814e4cad34c8bed2c1852341763b83913133ebfba83380554d74"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/0.7.0/logical-x-conservative-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/0.7.0/logical-x-conservative-evidence.json",
+          "sha256": "190ba4d18cebc2f815b88fb5d227d8a7d9784fcef20c301f7c2c49f344723e1e"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    }
+  ],
+  "schema": "ketline.evidence-verification-suite.v1",
+  "status": "passed"
+}

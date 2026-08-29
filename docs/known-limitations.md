@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.8 research prototype.
+This document applies to the Ketline 1.0 research demonstration.
 
 ## Language limits
 
@@ -69,12 +69,13 @@ This document applies to the Ketline 0.8 research prototype.
 - Module and expanded-AST hashes use compiler-version-specific canonical forms.
   They are deterministic within one recorded compiler version.
 - Evidence verification uses the recorded compiler version's reconstruction
-  rules. Version 0.8 does not verify older evidence schemas.
-- Evidence reports are not signed. Detecting a self-consistent report
-  replacement requires an externally published or signed report hash.
+  rules. Version 1.0 verifies evidence-report v7 only.
+- Individual evidence reports are not signed. The Ed25519-signed release index
+  authenticates their exact hashes within the tagged repository state.
 - The verifier checks recorded runtime data and artifact links. It does not
   rerun a quantum backend during verification.
-- The project license remains unresolved.
+- The project uses an all-rights-reserved evaluation license. It is not an
+  open-source license.
 
 ## Claim boundary
 

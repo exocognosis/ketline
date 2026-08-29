@@ -12,6 +12,7 @@ pub struct Resources {
     pub logical_gate_count: u64,
     pub measurements: u64,
     pub resets: u64,
+    pub branches: u64,
     pub depth: u64,
     pub gate_counts: BTreeMap<String, u64>,
 }
@@ -136,9 +137,19 @@ pub fn analyze(program: &Program) -> Result<Analysis, Vec<Diagnostic>> {
             ResourceKey::Qubits | ResourceKey::TempQubits => {
                 analyzer.resources.max_concurrent_qubits
             }
+            ResourceKey::PhysicalQubits => analyzer.resources.physical_allocations,
+            ResourceKey::LogicalQubits => analyzer.resources.logical_allocations,
             ResourceKey::Depth => analyzer.resources.depth,
             ResourceKey::Gates => analyzer.resources.gate_count,
             ResourceKey::Measurements => analyzer.resources.measurements,
+            ResourceKey::Resets => analyzer.resources.resets,
+            ResourceKey::Branches => analyzer.resources.branches,
+            key => analyzer
+                .resources
+                .gate_counts
+                .get(key.gate_name().expect("gate resource key"))
+                .copied()
+                .unwrap_or(0),
         };
         let passed = actual <= contract.max;
         contract_decisions.push(ContractDecision {
@@ -474,6 +485,7 @@ impl Analyzer {
                 then_branch,
                 else_branch,
             } => {
+                self.resources.branches += 1;
                 match self.values.get(condition) {
                     Some(Value::Bit) => {}
                     Some(Value::Qubit { .. }) => {
@@ -600,6 +612,9 @@ impl Analyzer {
         self.resources.resets = base.resources.resets
             + (then_analyzer.resources.resets - base.resources.resets)
             + (else_analyzer.resources.resets - base.resources.resets);
+        self.resources.branches = base.resources.branches
+            + (then_analyzer.resources.branches - base.resources.branches)
+            + (else_analyzer.resources.branches - base.resources.branches);
         self.resources.max_concurrent_qubits = then_analyzer
             .resources
             .max_concurrent_qubits

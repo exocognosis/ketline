@@ -8,7 +8,7 @@ use crate::evidence::{self, ExternalEvidence};
 use crate::profile::LoadedProfile;
 use crate::resource_policy::LoadedResourcePolicy;
 
-const EVIDENCE_SCHEMA: &str = "ketline.evidence-report.v6";
+const EVIDENCE_SCHEMA: &str = "ketline.evidence-report.v7";
 
 pub fn verify(
     evidence_path: &str,
@@ -341,6 +341,7 @@ fn rebuild_report(
         "logical_gate_count": analysis.resources.logical_gate_count,
         "measurements": analysis.resources.measurements,
         "resets": analysis.resources.resets,
+        "branches": analysis.resources.branches,
         "depth_upper_bound": analysis.resources.depth,
         "gate_counts": analysis.resources.gate_counts,
     });
@@ -473,7 +474,7 @@ fn rebuild_report(
     };
 
     Ok(json!({
-        "schema": "ketline.evidence-report.v6",
+        "schema": "ketline.evidence-report.v7",
         "status": "passed",
         "compiler": {"name": "ketline", "version": env!("CARGO_PKG_VERSION")},
         "source": {"path": source_path, "sha256": source_hash},
@@ -503,6 +504,7 @@ fn rebuild_report(
             "logical_gate_count": analysis.resources.logical_gate_count,
             "measurements": analysis.resources.measurements,
             "resets": analysis.resources.resets,
+            "branches": analysis.resources.branches,
             "depth_upper_bound": analysis.resources.depth,
             "gate_counts": analysis.resources.gate_counts
         },

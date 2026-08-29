@@ -1,6 +1,6 @@
 # Ketline intermediate representation 1.0
 
-Status: frozen for Ketline 0.4
+Status: frozen normative specification for Ketline 1.0
 
 ## Format
 

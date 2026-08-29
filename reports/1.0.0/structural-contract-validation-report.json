@@ -1,0 +1,444 @@
+{
+  "boundary_count": 48,
+  "resource_count": 16,
+  "resources": [
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "branches",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "cx_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "cz_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 2,
+          "diagnostic": null,
+          "limit": 3,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 2,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 2,
+          "diagnostic": "R001",
+          "limit": 1,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "depth",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "h_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "logical_qubits",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "measurements",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "physical_qubits",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "qubits",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "resets",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "s_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "t_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "temp_qubits",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "x_gates",
+      "status": "passed"
+    },
+    {
+      "boundaries": [
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 2,
+          "relation": "below_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": null,
+          "limit": 1,
+          "relation": "at_limit",
+          "status": "passed"
+        },
+        {
+          "actual": 1,
+          "diagnostic": "R001",
+          "limit": 0,
+          "relation": "above_limit",
+          "status": "passed"
+        }
+      ],
+      "resource": "z_gates",
+      "status": "passed"
+    }
+  ],
+  "schema": "ketline.structural-contract-validation.v1",
+  "status": "passed",
+  "unknown_resource": {
+    "diagnostic": "P005",
+    "status": "passed"
+  }
+}

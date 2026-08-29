@@ -64,27 +64,39 @@ Status date: 2026-08-29
   scale floors.
 - Added a complete pinned Python validation lock and environment report.
 - Added one command that reproduces all version 0.8 local proof reports.
+- Froze the Ketline 1.0 language, KIR, profile, policy, evidence, conformance,
+  and release-index specifications.
+- Added 16 structural resource contracts and passed 48 boundary checks.
+- Added approved backend capacity limits and capacity decisions.
+- Added machine-readable version and conformance commands.
+- Added the 25-program reference manifest with inputs, semantics, resources,
+  profiles, and acceptance criteria.
+- Added a full 50-program comparison with the direct Qiskit workflow.
+- Added an Ed25519-signed release evidence index and fail-closed verifier.
+- Selected an all-rights-reserved evaluation license for source and artifacts.
 
 ## Current state
 
-- Planning: complete through version 0.8
+- Planning: complete through version 1.0
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.8 prototype implemented
+- Compiler: version 1.0 release candidate implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
-- Audit evidence: v6 report verification and runtime-result hashes passed
+- Audit evidence: v7 report verification, signed release index, and tamper checks passed
 - Estimated-resource enforcement: three limits pass with fail-closed behavior
-- Hardware validation: not started and not required for version 0.8
+- Clean proof campaign: all 18 local gates passed
+- Hardware validation: not started and not required for version 1.0
 
 ## Next action
 
-Freeze the version 1.0 specifications and create the signed release evidence index.
+Run the complete gate in hosted continuous integration. Create tag `v1.0.0`
+only if the exact release commit passes.
 
 ## Proof state
 
-Ketline is a tested research compiler prototype. The tests support the listed
+Ketline is a tested research compiler demonstration. The tests support the listed
 compiler checks, backend behavior, report integrity checks, and QDK integration.
 They do not prove formal soundness, hardware fault tolerance, or production
 readiness.

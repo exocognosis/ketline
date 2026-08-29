@@ -134,3 +134,18 @@ measured benefit.
 
 The result does not establish general usability or productivity. That claim
 requires a study with multiple users and programs.
+
+## Version 1.0 frozen proof campaign
+
+The clean version 1.0 command passed 18 gates. Fifty Rust tests passed. The
+frozen manifest contains 25 valid programs. The negative suite contains 50
+programs. Sixteen structural resource kinds passed 48 below-limit, at-limit,
+and above-limit boundary checks.
+
+The 100,355-instruction stress build completed in `0.347819` seconds and used
+47,153,152 bytes of peak resident memory on the recorded reference Mac. The 24
+physical programs passed Qiskit Aer and QIR Runner. The maximum TVD remained
+`0.052001953125`.
+
+The signed release index links proof obligations P1 through P6 to exact report
+hashes. Its verifier rejects changed index, signature, or linked artifact bytes.

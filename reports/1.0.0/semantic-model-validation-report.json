@@ -1,0 +1,422 @@
+{
+  "cases": [
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "Q001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "01-copy-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "Q001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "02-copy-logical-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_structural_validation",
+      "compiler_code": "Q003",
+      "compiler_status": "passed",
+      "kir_comparison_code": "K004",
+      "source": "03-duplicate-gate-argument.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q002",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S001",
+      "source": "04-use-after-measure.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q002",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S001",
+      "source": "05-use-after-release.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q004",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S001",
+      "source": "06-leaked-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q004",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S001",
+      "source": "07-leaked-logical-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q005",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S002",
+      "source": "08-unsafe-release.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q006",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S003",
+      "source": "09-branch-consume-mismatch.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q006",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S003",
+      "source": "10-branch-declaration-mismatch.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "11-missing-unitary-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "12-missing-measure-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "13-missing-classical-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "14-missing-reset-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "R001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "15-qubit-contract.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "R001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "16-depth-contract.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "R001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "17-gate-contract.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "R001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "18-measurement-contract.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "R002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "19-logical-target-missing.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "20-duplicate-declaration.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "21-output-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "22-unknown-value.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T003",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "23-wrong-gate-arity.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P004",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "24-unknown-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P005",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "25-unknown-resource.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "B001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "26-logical-openqasm.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "27-recursive-call.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "28-unknown-call.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C003",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "29-call-arity.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C004",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "30-missing-return.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C005",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "31-entry-parameter.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C006",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "32-helper-contract.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "33-call-type.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P008",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "34-collection-bound.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P009",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "35-loop-bound.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P010",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "36-unknown-type.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "37-helper-effect.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C007",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "38-duplicate-parameter.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C008",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "39-unreachable-operation.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C007",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "40-parameter-shadow.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "41-indirect-recursion.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "Q001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "42-copy-qubit-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q002",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S001",
+      "source": "43-use-after-measure-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "Q005",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S002",
+      "source": "44-unsafe-release-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "kir_semantic_model",
+      "compiler_code": "E001",
+      "compiler_status": "passed",
+      "kir_comparison_code": "S004",
+      "source": "45-missing-unitary-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "46-output-qubit-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T002",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "47-unknown-value-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "T003",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "48-wrong-gate-arity-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "C001",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "49-unknown-call-again.ket",
+      "status": "passed"
+    },
+    {
+      "classification": "compiler_frontend_only",
+      "compiler_code": "P008",
+      "compiler_status": "passed",
+      "kir_comparison_code": null,
+      "source": "50-collection-bound-again.ket",
+      "status": "passed"
+    }
+  ],
+  "classification_counts": {
+    "compiler_frontend_only": 34,
+    "kir_semantic_model": 15,
+    "kir_structural_validation": 1
+  },
+  "classified_programs": 50,
+  "negative_programs": 50,
+  "schema": "ketline.semantic-model-validation.v1",
+  "scope": "KIR comparisons apply only when the source error has an equivalent KIR state. Parser, name, type, contract, profile, and linear-copy errors remain compiler-front-end checks.",
+  "status": "passed",
+  "tested_kir_state_classes": [
+    "E001",
+    "Q002",
+    "Q003",
+    "Q004",
+    "Q005",
+    "Q006"
+  ]
+}

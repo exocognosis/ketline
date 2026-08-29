@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "actual_code": "V012",
+      "artifact_class": "source",
+      "expected_code": "V012",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V013",
+      "artifact_class": "kir",
+      "expected_code": "V013",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V014",
+      "artifact_class": "output",
+      "expected_code": "V014",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V015",
+      "artifact_class": "profile",
+      "expected_code": "V015",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V016",
+      "artifact_class": "model",
+      "expected_code": "V016",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V017",
+      "artifact_class": "estimator",
+      "expected_code": "V017",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V018",
+      "artifact_class": "policy",
+      "expected_code": "V018",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V019",
+      "artifact_class": "runtime_result",
+      "expected_code": "V019",
+      "status": "passed"
+    },
+    {
+      "actual_code": "V020",
+      "artifact_class": "compiler_pass",
+      "expected_code": "V020",
+      "status": "passed"
+    }
+  ],
+  "evidence": {
+    "path": "reports/1.0.0/bell-evidence.json",
+    "sha256": "e053701ce902ff780584c31ad86640cb552f9a6bebd84d441a51f56c3c19452c"
+  },
+  "schema": "ketline.evidence-tamper-validation.v1",
+  "status": "passed"
+}

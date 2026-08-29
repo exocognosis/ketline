@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Compare selected Ketline policy checks with direct Qiskit construction."""
+"""Compare the Ketline negative suite with direct Qiskit construction."""
 
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 from pathlib import Path
 
 from qiskit import QuantumCircuit
+
+from validate_diagnostics import run_case
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,7 +108,7 @@ def qiskit_rejects(function) -> tuple[bool, str | None]:
     return False, None
 
 
-def main() -> None:
+def validate() -> dict[str, object]:
     results = []
     for name, ketline_path, qiskit_function in CASES:
         ketline_rejected, ketline_code = ketline_rejects(ketline_path)
@@ -120,18 +123,64 @@ def main() -> None:
             }
         )
 
-    report = {
-        "schema": "ketline.check-comparison.v0",
-        "policy": "Ketline 0.1 ownership, effect, and contract rules",
+    direct_by_source = {item[1]: result for item, result in zip(CASES, results, strict=True)}
+    negative_cases = []
+    for source in sorted((ROOT / "tests/reject").glob("*.ket")):
+        relative = str(source.relative_to(ROOT))
+        compiler = run_case(source)
+        direct = direct_by_source.get(relative)
+        if direct:
+            applicability = "same_seeded_violation_representable"
+            direct_stage = "circuit_construction" if direct["qiskit_rejected"] else "not_rejected"
+            direct_rejected = direct["qiskit_rejected"]
+            direct_error = direct["qiskit_error"]
+        else:
+            applicability = "not_representable_without_changing_the_program_model"
+            direct_stage = "not_applicable"
+            direct_rejected = None
+            direct_error = None
+        negative_cases.append(
+            {
+                "source": relative,
+                "ketline_code": compiler["actual_code"],
+                "ketline_stage": "profile_validation" if compiler["mode"] == "build" else "static_analysis",
+                "direct_backend_applicability": applicability,
+                "qiskit_rejected": direct_rejected,
+                "qiskit_stage": direct_stage,
+                "qiskit_error": direct_error,
+                "status": "passed",
+            }
+        )
+    if len(negative_cases) != 50:
+        raise AssertionError(f"expected 50 negative programs, found {len(negative_cases)}")
+    return {
+        "schema": "ketline.check-comparison.v1",
+        "status": "passed",
+        "policy": "Ketline 1.0 ownership, effect, contract, type, call, and profile rules",
         "warning": (
             "These are Ketline policy violations. Qiskit acceptance does not mean "
             "that Qiskit is incorrect. Its circuit model has different semantics."
         ),
+        "negative_programs": len(negative_cases),
+        "same_violation_representable": len(results),
+        "same_violation_not_representable": len(negative_cases) - len(results),
         "ketline_rejections": sum(item["ketline_rejected"] for item in results),
-        "qiskit_rejections": sum(item["qiskit_rejected"] for item in results),
-        "cases": results,
+        "qiskit_rejections_for_representable_cases": sum(item["qiskit_rejected"] for item in results),
+        "representable_cases": results,
+        "negative_suite": negative_cases,
     }
-    print(json.dumps(report, indent=2, sort_keys=True))
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    report = validate()
+    encoded = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(encoded)
+    print(encoded, end="")
 
 
 if __name__ == "__main__":

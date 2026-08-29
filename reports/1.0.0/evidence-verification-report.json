@@ -1,0 +1,52 @@
+{
+  "reports": [
+    {
+      "path": "reports/1.0.0/bell-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.0.0/bell-evidence.json",
+          "sha256": "e053701ce902ff780584c31ad86640cb552f9a6bebd84d441a51f56c3c19452c"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/1.0.0/logical-x-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.0.0/logical-x-evidence.json",
+          "sha256": "c8ed483f94236ddae748fc84e605e1dfb3ba230e95325d576e9c665ad8ffd3c3"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    }
+  ],
+  "schema": "ketline.evidence-verification-suite.v1",
+  "status": "passed"
+}

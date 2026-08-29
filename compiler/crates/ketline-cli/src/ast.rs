@@ -32,20 +32,42 @@ impl Effect {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ResourceKey {
     Qubits,
+    PhysicalQubits,
+    LogicalQubits,
     TempQubits,
     Depth,
     Gates,
     Measurements,
+    Resets,
+    Branches,
+    HGate,
+    XGate,
+    ZGate,
+    SGate,
+    TGate,
+    CxGate,
+    CzGate,
 }
 
 impl ResourceKey {
     pub fn parse(value: &str) -> Option<Self> {
         match value {
             "qubits" => Some(Self::Qubits),
+            "physical_qubits" => Some(Self::PhysicalQubits),
+            "logical_qubits" => Some(Self::LogicalQubits),
             "temp_qubits" => Some(Self::TempQubits),
             "depth" => Some(Self::Depth),
             "gates" => Some(Self::Gates),
             "measurements" => Some(Self::Measurements),
+            "resets" => Some(Self::Resets),
+            "branches" => Some(Self::Branches),
+            "h_gates" => Some(Self::HGate),
+            "x_gates" => Some(Self::XGate),
+            "z_gates" => Some(Self::ZGate),
+            "s_gates" => Some(Self::SGate),
+            "t_gates" => Some(Self::TGate),
+            "cx_gates" => Some(Self::CxGate),
+            "cz_gates" => Some(Self::CzGate),
             _ => None,
         }
     }
@@ -53,10 +75,34 @@ impl ResourceKey {
     pub fn as_str(self) -> &'static str {
         match self {
             Self::Qubits => "qubits",
+            Self::PhysicalQubits => "physical_qubits",
+            Self::LogicalQubits => "logical_qubits",
             Self::TempQubits => "temp_qubits",
             Self::Depth => "depth",
             Self::Gates => "gates",
             Self::Measurements => "measurements",
+            Self::Resets => "resets",
+            Self::Branches => "branches",
+            Self::HGate => "h_gates",
+            Self::XGate => "x_gates",
+            Self::ZGate => "z_gates",
+            Self::SGate => "s_gates",
+            Self::TGate => "t_gates",
+            Self::CxGate => "cx_gates",
+            Self::CzGate => "cz_gates",
+        }
+    }
+
+    pub fn gate_name(self) -> Option<&'static str> {
+        match self {
+            Self::HGate => Some("h"),
+            Self::XGate => Some("x"),
+            Self::ZGate => Some("z"),
+            Self::SGate => Some("s"),
+            Self::TGate => Some("t"),
+            Self::CxGate => Some("cx"),
+            Self::CzGate => Some("cz"),
+            _ => None,
         }
     }
 }

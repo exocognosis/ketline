@@ -80,6 +80,7 @@ pub fn generate(
         "logical_gate_count": analysis.resources.logical_gate_count,
         "measurements": analysis.resources.measurements,
         "resets": analysis.resources.resets,
+        "branches": analysis.resources.branches,
         "depth_upper_bound": analysis.resources.depth,
         "gate_counts": analysis.resources.gate_counts,
     }))
@@ -236,7 +237,7 @@ pub fn generate(
     };
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v6",
+        "schema": "ketline.evidence-report.v7",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -272,6 +273,7 @@ pub fn generate(
             "logical_gate_count": analysis.resources.logical_gate_count,
             "measurements": analysis.resources.measurements,
             "resets": analysis.resources.resets,
+            "branches": analysis.resources.branches,
             "depth_upper_bound": analysis.resources.depth,
             "gate_counts": analysis.resources.gate_counts
         },

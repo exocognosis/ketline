@@ -1,0 +1,50 @@
+{
+  "profile_sets": {
+    "logical_estimator": [
+      "profiles/qdk-qre-qir-v1.json"
+    ],
+    "physical_dual_runtime": [
+      "profiles/qiskit-aer-openqasm3-v1.json",
+      "profiles/qir-runner-adaptive-v1.json"
+    ]
+  },
+  "programs": [
+    {"source":"01-bell-pair.ket","inputs":"none","expected_semantics":"Only 00 and 11 occur, with each probability near one half.","resources":[2,0,2,2,2,0,3,0],"profile_set":"physical_dual_runtime","acceptance":"4096 seeded shots; Bell balance in 0.45 through 0.55; cross-backend TVD at most 0.08.","tags":["bell","entanglement","probabilistic"]},
+    {"source":"02-teleportation.ket","inputs":"none; source qubit is prepared as one","expected_semantics":"Adaptive corrections preserve the prepared one state in the final output.","resources":[3,0,3,7,3,0,5,2],"profile_set":"physical_dual_runtime","acceptance":"Final output is one in all 4096 seeded shots; cross-backend TVD at most 0.08.","tags":["teleportation","adaptive_control"]},
+    {"source":"03-logical-x.ket","inputs":"none","expected_semantics":"One modeled logical X operation is measured under two estimator models.","resources":[0,1,1,1,1,0,2,0],"profile_set":"logical_estimator","acceptance":"Both pinned QDK profiles pass ten deterministic estimates and their approved policies.","tags":["logical","estimator"]},
+    {"source":"04-reset-release.ket","inputs":"none","expected_semantics":"Reset restores a changed qubit to known zero before release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without output or lifecycle failure.","tags":["reset","release"]},
+    {"source":"05-single-measure.ket","inputs":"none","expected_semantics":"Measuring a new qubit returns zero.","resources":[1,0,1,0,1,0,1,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return zero.","tags":["measurement","deterministic"]},
+    {"source":"06-conditional-x.ket","inputs":"none","expected_semantics":"A measured selector controls one bounded X correction.","resources":[2,0,2,2,2,0,2,1],"profile_set":"physical_dual_runtime","acceptance":"Seeded output distributions have cross-backend TVD at most 0.08.","tags":["adaptive_control"]},
+    {"source":"07-zero-release.ket","inputs":"none","expected_semantics":"A new known-zero qubit can be released without reset.","resources":[1,0,1,0,0,0,0,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without output or lifecycle failure.","tags":["release"]},
+    {"source":"08-independent-qubits.ket","inputs":"none","expected_semantics":"Two independent one-qubit states are measured without entanglement.","resources":[2,0,2,2,2,0,2,0],"profile_set":"physical_dual_runtime","acceptance":"Seeded output distributions have cross-backend TVD at most 0.08.","tags":["probabilistic"]},
+    {"source":"09-phase-chain.ket","inputs":"none","expected_semantics":"A phase-sensitive one-qubit gate chain preserves the defined distribution.","resources":[1,0,1,4,1,0,5,0],"profile_set":"physical_dual_runtime","acceptance":"Seeded output distributions have cross-backend TVD at most 0.08.","tags":["phase"]},
+    {"source":"10-conditional-else.ket","inputs":"none","expected_semantics":"Both measured-control branches preserve compatible ownership.","resources":[2,0,2,4,2,0,3,1],"profile_set":"physical_dual_runtime","acceptance":"Seeded output distributions have cross-backend TVD at most 0.08.","tags":["adaptive_control","branch_join"]},
+    {"source":"11-operation-calls.ket","inputs":"none","expected_semantics":"Typed helper calls flip and then measure one qubit.","resources":[1,0,1,1,1,0,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return one.","tags":["calls","typed_parameters"]},
+    {"source":"12-qubit-return.ket","inputs":"none","expected_semantics":"A returned qubit transfers ownership and is safely released.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without output or ownership failure.","tags":["move","return"]},
+    {"source":"13-array-loop.ket","inputs":"none","expected_semantics":"A fixed four-qubit collection is processed by bounded loops.","resources":[4,0,4,4,4,0,2,0],"profile_set":"physical_dual_runtime","acceptance":"4096 seeded shots have cross-backend TVD at most 0.08.","tags":["fixed_collection","bounded_loop","iterative"]},
+    {"source":"14-x-reset.ket","inputs":"none","expected_semantics":"X followed by reset permits safe release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without lifecycle failure.","tags":["reset"]},
+    {"source":"15-h-reset.ket","inputs":"none","expected_semantics":"H followed by reset permits safe release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without lifecycle failure.","tags":["reset"]},
+    {"source":"16-z-reset.ket","inputs":"none","expected_semantics":"Z followed by reset permits safe release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without lifecycle failure.","tags":["reset"]},
+    {"source":"17-s-reset.ket","inputs":"none","expected_semantics":"S followed by reset permits safe release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without lifecycle failure.","tags":["phase","reset"]},
+    {"source":"18-t-reset.ket","inputs":"none","expected_semantics":"T followed by reset permits safe release.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without lifecycle failure.","tags":["phase","reset"]},
+    {"source":"19-cx-reset.ket","inputs":"none","expected_semantics":"CX borrows two distinct qubits and reset permits release.","resources":[2,0,2,1,0,2,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["two_qubit_gate","borrow"]},
+    {"source":"20-cz-reset.ket","inputs":"none","expected_semantics":"CZ borrows two distinct qubits and reset permits release.","resources":[2,0,2,1,0,2,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["two_qubit_gate","borrow","phase"]},
+    {"source":"21-single-one.ket","inputs":"none","expected_semantics":"X prepares one and measurement returns one.","resources":[1,0,1,1,1,0,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return one.","tags":["deterministic"]},
+    {"source":"22-two-zeroes.ket","inputs":"none","expected_semantics":"Two new qubits measure as 00.","resources":[2,0,2,0,2,0,1,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return 00.","tags":["deterministic"]},
+    {"source":"23-helper-h.ket","inputs":"none","expected_semantics":"A typed helper borrows a qubit for H and returns ownership to the caller.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["calls","borrow"]},
+    {"source":"24-nested-helper.ket","inputs":"none","expected_semantics":"Two non-recursive call levels inline deterministically.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete and repeated KIR hashes match.","tags":["calls","nested_calls"]},
+    {"source":"25-pair-loop.ket","inputs":"none","expected_semantics":"A two-element collection is processed by a bounded loop and released.","resources":[2,0,2,2,0,2,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["fixed_collection","bounded_loop"]}
+  ],
+  "resource_fields": [
+    "physical_allocations",
+    "logical_allocations",
+    "max_concurrent_qubits",
+    "gate_count",
+    "measurements",
+    "resets",
+    "depth_upper_bound",
+    "branches"
+  ],
+  "schema": "ketline.conformance-manifest.v1",
+  "version": "1.0.0"
+}

@@ -31,6 +31,12 @@ jobs:
         run: python tools/validate_diagnostics.py --output build/diagnostic-validation-report.json
       - name: Validate semantic model classification
         run: python tools/validate_semantic_model.py --output build/semantic-model-validation-report.json
+      - name: Validate structural resource contracts
+        run: python tools/validate_resource_contracts.py --output build/structural-contract-validation-report.json
+      - name: Validate frozen reference suite
+        run: python tools/validate_reference_suite.py --output build/reference-suite-validation-report.json
+      - name: Compare negative checks with direct Qiskit construction
+        run: python tools/compare_checks.py --output build/check-comparison-report.json
       - name: Validate KIR 1.0
         run: python tools/validate_kir.py --output build/kir-validation-report.json
       - name: Validate cross-backend semantics
@@ -47,3 +53,17 @@ jobs:
         run: python tools/validate_evidence_determinism.py --runtime-result build/cross-backend-report.json --output build/evidence-determinism-report.json
       - name: Validate evidence tamper detection
         run: python tools/validate_evidence_tampering.py build/bell-evidence.json --output build/evidence-tamper-validation-report.json
+      - name: Verify signed release evidence index
+        run: |
+          python tools/validate_release_index.py \
+            --index release/ketline-1.0.0-evidence-index.json \
+            --signature release/ketline-1.0.0-evidence-index.sig.json \
+            --public-key release/ketline-release-v1-public.pem \
+            --output build/release-index-verification-report.json
+      - name: Validate release index tamper rejection
+        run: |
+          python tools/validate_release_index_tampering.py \
+            --index release/ketline-1.0.0-evidence-index.json \
+            --signature release/ketline-1.0.0-evidence-index.sig.json \
+            --public-key release/ketline-release-v1-public.pem \
+            --output build/release-index-tamper-validation-report.json

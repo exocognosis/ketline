@@ -1,0 +1,196 @@
+{
+  "artifacts": [
+    {
+      "path": "reports/1.0.0/bell-evidence.json",
+      "schema": "ketline.evidence-report.v7",
+      "sha256": "e053701ce902ff780584c31ad86640cb552f9a6bebd84d441a51f56c3c19452c"
+    },
+    {
+      "path": "reports/1.0.0/check-comparison-report.json",
+      "schema": "ketline.check-comparison.v1",
+      "sha256": "04b7a1541d44f6cd194d7ab87551eba75aab239be6c40fed5dd29f367ec7c3b0"
+    },
+    {
+      "path": "reports/1.0.0/cross-backend-report.json",
+      "schema": "ketline.cross-backend-conformance.v2",
+      "sha256": "ff26409ae0867828e305252a8499efd6128b4cf2f2e265449ea8052959817ae9"
+    },
+    {
+      "path": "reports/1.0.0/diagnostic-validation-report.json",
+      "schema": "ketline.diagnostic-validation.v1",
+      "sha256": "a6bafc81f3888acb22c0a668006e414bf762b8f56ee0d00525ff900808ed18c6"
+    },
+    {
+      "path": "reports/1.0.0/environment-validation-report.json",
+      "schema": "ketline.environment-validation.v1",
+      "sha256": "50b5b73be2fbb7952ad98e6f6a133888c07a44c0ae6fd445e1da0ef21b4a3895"
+    },
+    {
+      "path": "reports/1.0.0/estimate-validation-report.json",
+      "schema": "ketline.estimate-validation.v1",
+      "sha256": "9834b2ccf3d84292a1ab6c66e128b65b623ede0034cecb67d0c1ebd70beca9ea"
+    },
+    {
+      "path": "reports/1.0.0/evidence-determinism-report.json",
+      "schema": "ketline.evidence-determinism.v1",
+      "sha256": "dd761562d879fc30e8274d0bc7bddc5eb9743cf4d5ed69026ef4eb2e046a940c"
+    },
+    {
+      "path": "reports/1.0.0/evidence-tamper-validation-report.json",
+      "schema": "ketline.evidence-tamper-validation.v1",
+      "sha256": "682270e550d449b4a240c797acb950e0dde17cfd3e04ec2aff622849fc848812"
+    },
+    {
+      "path": "reports/1.0.0/evidence-verification-report.json",
+      "schema": "ketline.evidence-verification-suite.v1",
+      "sha256": "e9234bbbc3a7776257178c8f1c50ff33018840955599344c659fe313e0bd21e3"
+    },
+    {
+      "path": "reports/1.0.0/kir-validation-report.json",
+      "schema": "ketline.kir-validation.v1",
+      "sha256": "da2eff10c50d9b0fbd3f37a6d162794019f97a3c2c497eb3c832e8dc5759bbf3"
+    },
+    {
+      "path": "reports/1.0.0/logical-x-evidence.json",
+      "schema": "ketline.evidence-report.v7",
+      "sha256": "c8ed483f94236ddae748fc84e605e1dfb3ba230e95325d576e9c665ad8ffd3c3"
+    },
+    {
+      "path": "reports/1.0.0/reference-suite-validation-report.json",
+      "schema": "ketline.reference-suite-validation.v1",
+      "sha256": "298508976535aa66d0bd2878cfa1e670d8ab202e8f151a884a3a57282f826287"
+    },
+    {
+      "path": "reports/1.0.0/scale-validation-report.json",
+      "schema": "ketline.scale-validation.v1",
+      "sha256": "2da5f7699da12fdca8df97a01c00bad29138575b5def70cd787fa97cac850e5c"
+    },
+    {
+      "path": "reports/1.0.0/semantic-model-validation-report.json",
+      "schema": "ketline.semantic-model-validation.v1",
+      "sha256": "99b9cadfd6539c702be65ccea372d81205dd0b2f01102802fa782fdae86b51bd"
+    },
+    {
+      "path": "reports/1.0.0/structural-contract-validation-report.json",
+      "schema": "ketline.structural-contract-validation.v1",
+      "sha256": "5a75cc8983953938e2a815573a4342bac6ce641671fcb5297d8e69c9e7ec8430"
+    }
+  ],
+  "claim_boundary": "The index proves artifact integrity and links tested claims to evidence. It does not prove hardware fault tolerance, formal soundness, quantum advantage, or unrestricted portability.",
+  "claims": [
+    {
+      "claim": "Ketline rejects the frozen negative suite before output generation with stable diagnostics.",
+      "id": "P1",
+      "reports": [
+        "check-comparison-report.json",
+        "diagnostic-validation-report.json",
+        "reference-suite-validation-report.json"
+      ]
+    },
+    {
+      "claim": "Two pinned QDK models produce reproducible estimates and policy decisions.",
+      "id": "P2",
+      "reports": [
+        "environment-validation-report.json",
+        "estimate-validation-report.json"
+      ]
+    },
+    {
+      "claim": "All supported structural and estimated resource limits pass boundary and fail-closed tests.",
+      "id": "P3",
+      "reports": [
+        "estimate-validation-report.json",
+        "structural-contract-validation-report.json"
+      ]
+    },
+    {
+      "claim": "The frozen physical reference programs preserve tested semantics across two runtime paths.",
+      "id": "P4",
+      "reports": [
+        "cross-backend-report.json",
+        "reference-suite-validation-report.json"
+      ]
+    },
+    {
+      "claim": "The independent verifier accepts valid evidence and rejects changed artifact classes.",
+      "id": "P5",
+      "reports": [
+        "bell-evidence.json",
+        "logical-x-evidence.json",
+        "evidence-verification-report.json",
+        "evidence-tamper-validation-report.json"
+      ]
+    },
+    {
+      "claim": "The executable KIR model covers the tested ownership, lifecycle, effect, and branch-join states.",
+      "id": "P6",
+      "reports": [
+        "kir-validation-report.json",
+        "semantic-model-validation-report.json"
+      ]
+    }
+  ],
+  "normative_files": [
+    {
+      "path": "LICENSE.md",
+      "sha256": "2c27fe7ebd4b3fa8db06192a125e8c2cfc82d6ecd4e2d12bbaf65a9e7a874cdc"
+    },
+    {
+      "path": "SOT.md",
+      "sha256": "59a29425b70bde828c40ef898bef2b778189c20e4b9032a72648f13b182d0813"
+    },
+    {
+      "path": "compiler/Cargo.lock",
+      "sha256": "4aee9b98c701875a8c141dcc8fbca4a45510183423824dd633bb7bb8e73e6481"
+    },
+    {
+      "path": "requirements-validation.lock",
+      "sha256": "9669eda220fac960aafafa9ecb1c1dcf745a0137bd24c83d4eb60a0d9c3be493"
+    },
+    {
+      "path": "spec/backend-profile-v1.md",
+      "sha256": "e6345f92ae5207bb298b751ac14e910e8c42c520af43ee837c63af03cbcd06ac"
+    },
+    {
+      "path": "spec/estimated-resource-policy-v1.md",
+      "sha256": "fa1bb896f745d07bb7e3f2b81592e9318699fcb6ad00b96842d31744ac10e153"
+    },
+    {
+      "path": "spec/evidence-report-v7.md",
+      "sha256": "875a2830095a4f7e0fcd04ae516c518d2497eb15662906ea38164f6a7d4a8bd4"
+    },
+    {
+      "path": "spec/ketline-1.0.md",
+      "sha256": "9eb62f6dd24d5fb3d2aa7c16caec8382bd2a90f268c9e6af0ef4d1fc6aa5d0d1"
+    },
+    {
+      "path": "spec/kir-1.0.md",
+      "sha256": "1e57f6f769111778f841183ca53213415063db7241e337b1a5f2247845b478f6"
+    },
+    {
+      "path": "spec/release-evidence-index-v1.md",
+      "sha256": "265d8a638737f62e34e96128d22b97900c47e4e745914a43b0ba720d7776adeb"
+    },
+    {
+      "path": "tests/conformance-manifest-v1.json",
+      "sha256": "ebe9bebce1781a6a9551275d3ad52b089d41539d718d826b314672784213e979"
+    }
+  ],
+  "release": {
+    "compiler": {
+      "evidence_schema": "ketline.evidence-report.v7",
+      "kir": {
+        "major": 1,
+        "minor": 0
+      },
+      "name": "ketline",
+      "schema": "ketline.version.v1",
+      "version": "1.0.0"
+    },
+    "date": "2026-08-29",
+    "id": "ketline-1.0.0",
+    "version": "1.0.0"
+  },
+  "schema": "ketline.release-evidence-index.v1",
+  "status": "passed"
+}

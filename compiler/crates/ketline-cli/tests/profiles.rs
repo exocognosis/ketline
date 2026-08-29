@@ -39,10 +39,15 @@ fn test_profile(
         "output": {"format": format, "profile": "test"},
         "capabilities": {
             "gates": gates,
+            "decomposable_gates": [],
             "measurement": measurement,
             "reset": reset,
             "adaptive_control": adaptive_control,
-            "logical_qubits": logical_qubits
+            "logical_qubits": logical_qubits,
+            "qubit_management": "static",
+            "max_result_bits": 1024,
+            "limits": {"qubits": 1024, "operations": 1000000, "depth": 1000000, "shots": 4096},
+            "unsupported_features": []
         }
     })
     .to_string();
@@ -226,6 +231,23 @@ fn unsupported_program_fails_before_output_generation() {
     assert!(!result.status.success());
     assert!(String::from_utf8_lossy(&result.stderr).contains("B017"));
     assert!(!output.exists());
+}
+
+#[test]
+fn profile_capacity_limits_fail_closed() {
+    let mut profile = test_profile("qir", &["h", "cx"], true, true, true, "unsupported");
+    profile.profile.capabilities.limits.qubits = 1;
+    assert_eq!(
+        code(profile.validate(&program("01-bell-pair.ket"), "qir")),
+        "B019"
+    );
+
+    let mut profile = test_profile("qir", &["h", "cx"], true, true, true, "unsupported");
+    profile.profile.capabilities.limits.operations = 1;
+    assert_eq!(
+        code(profile.validate(&program("01-bell-pair.ket"), "qir")),
+        "B019"
+    );
 }
 
 #[test]

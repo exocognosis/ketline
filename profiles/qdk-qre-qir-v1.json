@@ -1,5 +1,6 @@
 {
   "capabilities": {
+    "decomposable_gates": [],
     "adaptive_control": true,
     "gates": [
       "cx",
@@ -11,8 +12,21 @@
       "z"
     ],
     "logical_qubits": "estimator_only",
+    "qubit_management": "static",
+    "max_result_bits": 1024,
+    "limits": {
+      "depth": 1000000,
+      "operations": 1000000,
+      "qubits": 1024,
+      "shots": 4096
+    },
     "measurement": true,
-    "reset": true
+    "reset": true,
+    "unsupported_features": [
+      "dynamic_qubit_management",
+      "hardware_execution",
+      "parameterized_rotations"
+    ]
   },
   "id": "qdk-qre-qir",
   "kir": {

@@ -82,6 +82,14 @@ def total_variation(left: dict[str, int], right: dict[str, int], shots: int) -> 
 
 
 def validate() -> dict[str, object]:
+    qiskit_profile = json.loads(QISKIT_PROFILE.read_text())
+    qir_profile = json.loads(QIR_PROFILE.read_text())
+    for name, profile in [("qiskit", qiskit_profile), ("qirrunner", qir_profile)]:
+        approved_shots = profile["capabilities"]["limits"]["shots"]
+        if SHOTS > approved_shots:
+            raise AssertionError(
+                f"{name} profile approves {approved_shots} shots, but the suite requires {SHOTS}"
+            )
     physical_sources = sorted(
         path for path in EXAMPLES.glob("*.ket") if path.name != LOGICAL_EXAMPLE
     )
@@ -141,12 +149,16 @@ def validate() -> dict[str, object]:
                 "version": importlib.metadata.version("qiskit"),
                 "profile": str(QISKIT_PROFILE.relative_to(ROOT)),
                 "profile_sha256": hashlib.sha256(QISKIT_PROFILE.read_bytes()).hexdigest(),
+                "approved_limits": qiskit_profile["capabilities"]["limits"],
+                "shot_decision": {"required": SHOTS, "limit": qiskit_profile["capabilities"]["limits"]["shots"], "status": "passed"},
             },
             "qiskit-aer": {"version": importlib.metadata.version("qiskit-aer")},
             "qirrunner": {
                 "version": importlib.metadata.version("qirrunner"),
                 "profile": str(QIR_PROFILE.relative_to(ROOT)),
                 "profile_sha256": hashlib.sha256(QIR_PROFILE.read_bytes()).hexdigest(),
+                "approved_limits": qir_profile["capabilities"]["limits"],
+                "shot_decision": {"required": SHOTS, "limit": qir_profile["capabilities"]["limits"]["shots"], "status": "passed"},
             },
         },
         "programs": programs,

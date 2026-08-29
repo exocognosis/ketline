@@ -47,10 +47,24 @@ pub struct Output {
 #[serde(deny_unknown_fields)]
 pub struct Capabilities {
     pub gates: Vec<String>,
+    pub decomposable_gates: Vec<String>,
     pub measurement: bool,
     pub reset: bool,
     pub adaptive_control: bool,
     pub logical_qubits: LogicalQubitRule,
+    pub qubit_management: String,
+    pub max_result_bits: u64,
+    pub limits: CapacityLimits,
+    pub unsupported_features: Vec<String>,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct CapacityLimits {
+    pub qubits: u64,
+    pub operations: u64,
+    pub depth: u64,
+    pub shots: u64,
 }
 
 #[derive(Debug, Clone, Copy, Deserialize, Serialize, PartialEq, Eq)]
@@ -149,6 +163,33 @@ impl LoadedProfile {
             &self.profile.output.format,
             requested_format == self.profile.output.format,
             true,
+        ));
+        decisions.push(decision(
+            "qubit_management",
+            "static",
+            &self.profile.capabilities.qubit_management,
+            self.profile.capabilities.qubit_management == "static",
+            true,
+        ));
+        decisions.push(numeric_decision(
+            "qubits",
+            program.qubit_count as u64,
+            self.profile.capabilities.limits.qubits,
+        ));
+        decisions.push(numeric_decision(
+            "operations",
+            operation_count(&program.operations),
+            self.profile.capabilities.limits.operations,
+        ));
+        decisions.push(numeric_decision(
+            "depth_upper_bound",
+            quantum_depth_upper_bound(&program.operations),
+            self.profile.capabilities.limits.depth,
+        ));
+        decisions.push(numeric_decision(
+            "result_bits",
+            program.bit_count as u64,
+            self.profile.capabilities.max_result_bits,
         ));
         for gate in &requirements.gates {
             decisions.push(decision(
@@ -270,8 +311,29 @@ fn validate_shape(profile: &BackendProfile) -> Result<(), Diagnostic> {
         ));
     }
     let gates = profile.capabilities.gates.iter().collect::<BTreeSet<_>>();
+    let decomposable = profile
+        .capabilities
+        .decomposable_gates
+        .iter()
+        .collect::<BTreeSet<_>>();
     if gates.len() != profile.capabilities.gates.len()
         || profile.capabilities.gates.iter().any(String::is_empty)
+        || decomposable.len() != profile.capabilities.decomposable_gates.len()
+        || profile
+            .capabilities
+            .decomposable_gates
+            .iter()
+            .any(String::is_empty)
+        || gates.iter().any(|gate| decomposable.contains(gate))
+        || !matches!(
+            profile.capabilities.qubit_management.as_str(),
+            "static" | "dynamic"
+        )
+        || profile.capabilities.max_result_bits == 0
+        || profile.capabilities.limits.qubits == 0
+        || profile.capabilities.limits.operations == 0
+        || profile.capabilities.limits.depth == 0
+        || profile.capabilities.limits.shots == 0
     {
         return Err(Diagnostic::new(
             "B011",
@@ -281,6 +343,47 @@ fn validate_shape(profile: &BackendProfile) -> Result<(), Diagnostic> {
         ));
     }
     Ok(())
+}
+
+fn numeric_decision(capability: &str, required: u64, supported: u64) -> CapabilityDecision {
+    decision(
+        capability,
+        &required.to_string(),
+        &supported.to_string(),
+        required <= supported,
+        true,
+    )
+}
+
+fn operation_count(operations: &[KirOperation]) -> u64 {
+    operations
+        .iter()
+        .map(|operation| match operation {
+            KirOperation::If {
+                then_branch,
+                else_branch,
+                ..
+            } => 1 + operation_count(then_branch) + operation_count(else_branch),
+            _ => 1,
+        })
+        .sum()
+}
+
+fn quantum_depth_upper_bound(operations: &[KirOperation]) -> u64 {
+    operations
+        .iter()
+        .map(|operation| match operation {
+            KirOperation::Gate { .. }
+            | KirOperation::Measure { .. }
+            | KirOperation::Reset { .. } => 1,
+            KirOperation::If {
+                then_branch,
+                else_branch,
+                ..
+            } => quantum_depth_upper_bound(then_branch).max(quantum_depth_upper_bound(else_branch)),
+            _ => 0,
+        })
+        .sum()
 }
 
 fn boolean_decision(capability: &str, required: bool, supported: bool) -> CapabilityDecision {
@@ -341,6 +444,17 @@ fn failed_diagnostic(decision: &CapabilityDecision) -> Diagnostic {
             "B013",
             format!("backend profile does not support required gate `{gate}`"),
         )
+    } else if matches!(
+        decision.capability.as_str(),
+        "qubits" | "operations" | "depth_upper_bound" | "result_bits"
+    ) {
+        (
+            "B019",
+            format!(
+                "program requires {} {}, which exceeds the profile limit {}",
+                decision.requirement, decision.capability, decision.profile_value
+            ),
+        )
     } else {
         match decision.capability.as_str() {
             "reset" => ("B014", "backend profile does not support reset".to_string()),
@@ -355,6 +469,10 @@ fn failed_diagnostic(decision: &CapabilityDecision) -> Diagnostic {
             "logical_qubits" => (
                 "B017",
                 "backend profile does not support modeled logical qubits".to_string(),
+            ),
+            "qubit_management" => (
+                "B020",
+                "backend profile does not support static qubit management".to_string(),
             ),
             _ => (
                 "B011",

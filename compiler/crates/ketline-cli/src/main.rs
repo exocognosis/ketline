@@ -16,9 +16,31 @@ fn run() -> Result<(), String> {
         print_help();
         return Ok(());
     }
-    if matches!(args[0].as_str(), "-V" | "--version") {
-        println!("ketline {}", env!("CARGO_PKG_VERSION"));
+    if matches!(args[0].as_str(), "-V" | "--version" | "version") {
+        if args.get(1).is_some_and(|value| value == "--json") {
+            println!(
+                "{}",
+                serde_json::json!({
+                    "schema": "ketline.version.v1",
+                    "name": "ketline",
+                    "version": env!("CARGO_PKG_VERSION"),
+                    "kir": {"major": 1, "minor": 0},
+                    "evidence_schema": "ketline.evidence-report.v7"
+                })
+            );
+        } else {
+            println!("ketline {}", env!("CARGO_PKG_VERSION"));
+        }
         return Ok(());
+    }
+    if args[0] == "conformance" {
+        return conformance(&args[1..]);
+    }
+    if args[0] == "run" {
+        return Err(
+            "runtime execution is provided by `tools/validate_backends.py`; the compiler does not embed provider runtimes"
+                .to_string(),
+        );
     }
     let command = args[0].as_str();
     let source_path = args
@@ -29,14 +51,32 @@ fn run() -> Result<(), String> {
 
     match command {
         "check" => {
+            if !matches!(args.get(2).map(String::as_str), None | Some("--json")) || args.len() > 3 {
+                return Err("check accepts only the `--json` flag".to_string());
+            }
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
             let effects = analysis
                 .inferred_effects
                 .iter()
                 .map(|effect| effect.as_str())
-                .collect::<Vec<_>>()
-                .join(",");
-            println!("check passed: {} effects=[{}]", program.name, effects);
+                .collect::<Vec<_>>();
+            if args.get(2).is_some_and(|value| value == "--json") {
+                println!(
+                    "{}",
+                    serde_json::json!({
+                        "schema": "ketline.check-result.v1",
+                        "status": "passed",
+                        "operation": program.name,
+                        "effects": effects
+                    })
+                );
+            } else {
+                println!(
+                    "check passed: {} effects=[{}]",
+                    program.name,
+                    effects.join(",")
+                );
+            }
         }
         "build" => {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
@@ -213,6 +253,58 @@ fn run() -> Result<(), String> {
     Ok(())
 }
 
+fn conformance(args: &[String]) -> Result<(), String> {
+    let suite = option_value(args, "--suite")
+        .map(PathBuf::from)
+        .ok_or_else(|| "conformance requires `--suite <directory>`".to_string())?;
+    reject_unknown_options(args, &["--suite"])?;
+    let mut paths = fs::read_dir(&suite)
+        .map_err(|error| format!("cannot read `{}`: {error}", suite.display()))?
+        .map(|entry| entry.map(|value| value.path()))
+        .collect::<Result<Vec<_>, _>>()
+        .map_err(|error| format!("cannot read suite entry: {error}"))?;
+    paths.retain(|path| path.extension().and_then(|value| value.to_str()) == Some("ket"));
+    paths.sort();
+    let mut cases = Vec::new();
+    for path in paths {
+        let source = fs::read_to_string(&path)
+            .map_err(|error| format!("cannot read `{}`: {error}", path.display()))?;
+        let first = source.lines().next().unwrap_or_default();
+        let check_expected = first.strip_prefix("// expect: ").map(str::trim);
+        let build_expected = first.strip_prefix("// expect-build: ").map(str::trim);
+        let expected = check_expected.or(build_expected);
+        let passed = match (check_expected, build_expected) {
+            (Some(code), None) => ketline::check_source(&source)
+                .as_ref()
+                .is_err_and(|errors| errors.iter().any(|error| error.code == code)),
+            (None, Some(code)) => ketline::build_openqasm3(&source)
+                .as_ref()
+                .is_err_and(|errors| errors.iter().any(|error| error.code == code)),
+            (None, None) => ketline::check_source(&source).is_ok(),
+            _ => false,
+        };
+        if !passed {
+            return Err(format!("conformance failed: {}", path.display()));
+        }
+        cases.push(serde_json::json!({
+            "source": path.file_name().and_then(|value| value.to_str()),
+            "expected": expected.unwrap_or("passed"),
+            "status": "passed"
+        }));
+    }
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&serde_json::json!({
+            "schema": "ketline.conformance-result.v1",
+            "status": "passed",
+            "case_count": cases.len(),
+            "cases": cases
+        }))
+        .map_err(|error| format!("cannot encode conformance report: {error}"))?
+    );
+    Ok(())
+}
+
 fn option_value(args: &[String], name: &str) -> Option<String> {
     args.windows(2)
         .find(|pair| pair[0] == name)
@@ -293,6 +385,8 @@ ketline validate-kir <file>\n  \
 ketline resources <file>\n  \
 ketline enforce-estimate <estimate-report> --policy <file> [--output <file>]\n  \
 ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--policy <file>] [--runtime-result <file>] [--output <file>]\n  \
-ketline verify-evidence <report>\n"
+ketline verify-evidence <report>\n  \
+ketline conformance --suite <directory>\n  \
+ketline version --json\n"
     );
 }

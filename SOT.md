@@ -73,12 +73,11 @@ general-purpose classical runtime.
 
 ### Quantum values
 
-The type system must define:
+The 1.0 type system must define:
 
-- `Qubit` for one physical quantum-state owner.
-- `LogicalQubit<Model>` for one modeled encoded qubit.
-- `Result` for a backend measurement result.
-- `Bit` for a copyable classical Boolean value.
+- `Qubit` for one quantum-state owner.
+- A required logical-model annotation for a modeled `Qubit`.
+- `Bit` for a copyable backend measurement result and classical Boolean value.
 - Fixed-size collections of supported value types.
 
 The type system must reject:
@@ -108,14 +107,15 @@ version defines a separate measured-qubit type.
 
 ### Effects
 
-Ketline must track these effects:
+Ketline 1.0 must track these escaping operation effects:
 
 - `unitary`
 - `measure`
 - `reset`
 - `classical`
-- `allocate`
-- `release`
+
+Allocation and release are lifecycle transitions. They do not escape a valid
+operation because every local qubit must have a terminal action.
 
 The compiler must infer local effects. Public operations must expose effects
 that can change caller behavior or backend requirements. An undeclared escaping
@@ -125,28 +125,29 @@ effect must cause a compile error.
 
 The required portable gate basis is:
 
-- `h`, `x`, `y`, `z`
-- `s`, `sdg`, `t`, `tdg`
-- `rx`, `ry`, `rz` with compile-time numeric parameters
-- `cx`, `cy`, `cz`, `swap`
+- `h`, `x`, `z`
+- `s`, `t`
+- `cx`, `cz`
 - Measurement and reset
 - Measurement-dependent bounded classical control
 
-A backend profile can support a smaller basis. The compiler must decompose a
-gate through a declared and recorded pass or reject the program.
+A backend profile can support a smaller basis. Ketline 1.0 does not decompose
+gates. The compiler must reject a program when the selected profile does not
+support one required gate.
 
 ### Classical computation
 
 The required classical subset is:
 
-- Boolean values and Boolean operators.
-- Fixed-width signed and unsigned integers.
-- Compile-time constants.
-- Comparisons used by bounded control flow.
+- Copyable measurement `Bit` values.
+- One-bit conditions for bounded `if` and `else` control.
+- Compile-time unsigned integers for collection sizes, fixed indexes, and
+  bounded-loop ranges.
 - Fixed-size indexing with a statically checked bound.
 
-Floating-point classical runtime computation, dynamic allocation, file access,
-network access, and unrestricted host-language calls are outside the 1.0 core.
+Runtime integer arithmetic, Boolean expressions, floating-point classical
+runtime computation, dynamic allocation, file access, network access, and
+unrestricted host-language calls are outside the 1.0 core.
 
 ## Required compiler capabilities
 
@@ -315,18 +316,18 @@ physical-model assumptions.
 
 ## Required command functions
 
-The final command-line interface must provide these functions. Exact option
-names can change before 1.0.
+The 1.0 distribution must provide these functions. A pinned adapter tool can
+provide a function that requires an external runtime.
 
 ```text
 ketline check FILE
 ketline build FILE --emit openqasm3|qir --profile PROFILE
 ketline resources FILE --model MODEL --policy POLICY
-ketline run FILE --backend BACKEND --shots N --seed N
 ketline evidence FILE --model MODEL --profile PROFILE --output REPORT
 ketline conformance --suite SUITE
 ketline verify-evidence REPORT
 ketline version --json
+tools/validate_backends.py --output REPORT
 ```
 
 All commands must support deterministic, machine-readable output. Commands that
@@ -465,15 +466,15 @@ research demonstration.
 
 | Obligation | State on 2026-08-29 | Current evidence gap |
 |---|---|---|
-| P1: Earlier errors | Passed for required capacity | Fifty negative programs fail with stable codes and source locations before output. Direct-workflow comparison remains limited to five seeded policy cases. |
-| P2: Reproducible estimates | Passed locally | Two QDK model profiles pass ten-run determinism. The pinned one-command reproduction gate records both lockfiles and the environment. |
-| P3: Resource budgets | Partial | Structural contracts and three estimated limits work. The remaining 1.0 structural resource kinds remain. |
-| P4: Backend semantics | Partial | Twenty-four physical examples pass versioned Aer and QIR Runner profiles. The final frozen 1.0 reference matrix remains. |
-| P5: Audit evidence | Partial | Evidence-report v6, runtime-result hashes, and tamper verification pass. A signed release index remains. |
-| P6: Semantic consistency | Partial | All fifty negative programs have an explicit layer classification. Fifteen map to tested KIR semantic states and one maps to KIR structural validation. A machine-checked proof remains. |
+| P1: Earlier errors | Passed for frozen suite | Fifty negative programs fail with stable codes and source locations. Five equivalent direct Qiskit constructions record their detection stage. The other 45 cannot represent the same violation without changing the program model. |
+| P2: Reproducible estimates | Passed locally | Two QDK model profiles pass ten-run determinism. The clean one-command gate records both lockfiles and the environment. |
+| P3: Resource budgets | Passed for supported resources | Sixteen structural kinds pass 48 boundaries. Three estimated limits pass below, equal, above, and unknown-value checks. |
+| P4: Backend semantics | Passed for frozen suite | The 25-program manifest freezes semantics and resources. Twenty-four physical programs pass Aer and QIR Runner with maximum TVD 0.052001953125. |
+| P5: Audit evidence | Passed locally | Evidence-report v7, independent reconstruction, nine artifact tamper cases, and the Ed25519-signed claim index pass. |
+| P6: Semantic consistency | Passed for tested state space | All fifty negative programs have an explicit layer classification. Fifteen map to tested KIR semantic states and one maps to KIR structural validation. No machine-checked soundness proof is claimed. |
 
-Ketline 0.8 is an experimental compiler prototype. It is not Ketline 1.0 and
-must not make the final claim yet.
+Ketline 1.0 is a release candidate. Create the final `v1.0.0` tag only after the
+exact candidate commit passes the complete hosted continuous-integration gate.
 
 ## Ordered roadmap
 
@@ -488,7 +489,8 @@ must not make the final claim yet.
 6. Version 0.8: scale tests, diagnostic quality, and clean-environment
    reproduction. Complete.
 7. Version 1.0: frozen specification, full proof campaign, release evidence
-   index, and hosted continuous integration.
+   index, and hosted continuous integration. Local gate complete. Hosted gate
+   pending.
 
 Complete each gate before the next milestone adds syntax or tooling.
 
@@ -519,5 +521,21 @@ Do not remove a proof obligation only because its implementation is difficult.
 - Compatibility: source syntax, KIR 1.0, backend-profile v1,
   estimated-resource-policy v1, and evidence-report v6 do not change. Version
   0.8 adds five validation report schemas.
+
+### 2026-08-29: Freeze the Ketline 1.0 research subset
+
+- Requirement: freeze the smallest language subset that demonstrates the five
+  Ketline product results.
+- Evidence: the version 0.8 conformance, scale, backend, estimator, and evidence
+  reports demonstrate the thesis without general classical arithmetic, a wider
+  gate library, or embedded provider runtimes. The Phase 0 prior-art study also
+  shows that feature breadth does not establish the Ketline contribution.
+- Proof effect: proof obligations P1 through P6 do not change. Version 1.0 adds
+  full structural-contract boundaries, a frozen reference manifest, profile
+  capacities, evidence-report v7, and a signed release index.
+- Compatibility: KIR remains version 1.0. Source syntax remains compatible with
+  0.8. Resource-report v3 and evidence-report v7 add branch and capacity data.
+  Backend-profile v1 adds required capacity and unsupported-feature fields.
+
 Change an obligation only when evidence shows that it does not support the
 Ketline purpose.

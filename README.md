@@ -1,12 +1,12 @@
 # Ketline
 
-Ketline is an executable quantum-language research prototype. It tests a
+Ketline 1.0 is an executable quantum-language research demonstration. It tests a
 specific design thesis:
 
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.8 implements a Rust compiler, linear qubit checks, declared effects,
+Version 1.0 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
 estimation. KIR 1.0 has deterministic JSON, compatibility rules, source spans,
@@ -15,11 +15,12 @@ calls, fixed collections, and bounded loops expand before analysis. Versioned
 backend profiles reject unsupported KIR requirements before output generation.
 Versioned resource policies reject estimates above approved physical-qubit,
 runtime, and error limits before execution.
-Evidence-report v6 records runtime results and supports deterministic
+Evidence-report v7 records runtime results and supports deterministic
 verification against local artifacts.
-Version 0.8 adds the final minimum scale capacities, 25 valid programs, 50
-negative programs, diagnostic-quality checks, semantic-layer classification,
-and a pinned one-command reproduction gate.
+Version 1.0 freezes 25 valid programs, 50 negative programs, 16 structural
+resource contracts, two backend profiles, two estimator models, the language
+specification, and the report schemas. A signed release index links claims P1
+through P6 to their checked evidence.
 
 ## Proposed language properties
 
@@ -53,8 +54,10 @@ them.
 - [Version 0.6 specification](spec/ketline-0.6.md): estimated-resource enforcement
 - [Version 0.7 specification](spec/ketline-0.7.md): evidence verification and runtime results
 - [Version 0.8 specification](spec/ketline-0.8.md): scale, diagnostics, and reproduction
+- [Version 1.0 specification](spec/ketline-1.0.md): frozen language and compiler subset
 - [Reproduction command](REPRODUCING.md): pinned local proof procedure
-- [Evidence report v6](spec/evidence-report-v6.md): report schema, hashing, and diagnostics
+- [Evidence report v7](spec/evidence-report-v7.md): frozen report schema, hashing, and diagnostics
+- [Release evidence index v1](spec/release-evidence-index-v1.md): claim links and Ed25519 signature
 - [Estimated resource policy v1](spec/estimated-resource-policy-v1.md): policy schema and diagnostics
 - [KIR 1.0 specification](spec/kir-1.0.md): schema, compatibility, and semantics
 - [Backend profile v1](spec/backend-profile-v1.md): capability schema and diagnostics
@@ -68,6 +71,10 @@ them.
 - [Version 0.8 diagnostic report](reports/0.8.0/diagnostic-validation-report.json): fifty stable-code checks
 - [Version 0.8 semantic report](reports/0.8.0/semantic-model-validation-report.json): full negative-suite classification
 - [Version 0.8 cross-backend report](reports/0.8.0/cross-backend-report.json): twenty-four physical programs
+- [Version 1.0 reproduction](reports/1.0.0/reproduction-report.json): complete clean-environment proof command
+- [Version 1.0 release-index verification](reports/1.0.0/release-index-verification-report.json): signature and linked hashes
+- [Version 1.0 release-index tamper validation](reports/1.0.0/release-index-tamper-validation-report.json): changed index, signature, and artifact checks
+- [Version 1.0 release verification](release/README.md): signed index verification
 
 ## Quick start
 
@@ -181,7 +188,7 @@ Verify the report:
 ./compiler/target/release/ketline verify-evidence build/bell-evidence.json
 ```
 
-Run all version 0.8 proof gates with one command:
+Run all version 1.0 proof gates with one command:
 
 ```sh
 .venv/bin/python tools/reproduce_release.py --output-dir build/reproduction
@@ -189,7 +196,7 @@ Run all version 0.8 proof gates with one command:
 
 ## Initial success condition
 
-The version 0.8 prototype:
+The version 1.0 research demonstration:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
 2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
@@ -212,6 +219,10 @@ The version 0.8 prototype:
 18. Classifies all fifty negative programs by compiler or KIR validation layer.
 19. Reproduces all local proof reports from two pinned dependency locks with one
     command.
+20. Enforces 16 structural resource contracts across 48 boundary checks.
+21. Freezes the 25-program semantic and resource manifest.
+22. Signs the release evidence index with Ed25519 and rejects changed index,
+    signature, or artifact bytes.
 
 The checked-in reports record the exact validation results.
 
@@ -221,4 +232,5 @@ The project does not claim formal soundness, research novelty, or
 fault-tolerant hardware execution. QDK results are estimates under the recorded
 model parameters. The Phase 0 study found that several proposed
 features already exist in Guppy, Silq, Q#, CUDA-Q, OpenQASM 3, and QIR. Ketline
-tests their integration with source resource contracts.
+tests their integration with source resource contracts. The repository uses an
+all-rights-reserved evaluation license. See [LICENSE.md](LICENSE.md).

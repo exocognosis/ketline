@@ -1,5 +1,6 @@
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::process::Command;
 
 fn repository_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
@@ -12,7 +13,7 @@ fn repository_root() -> PathBuf {
 fn all_examples_pass_static_checks() {
     let examples = repository_root().join("examples");
     let mut paths = files_with_extension(&examples, "ket");
-    assert_eq!(paths.len(), 25, "version 0.8 requires twenty-five examples");
+    assert_eq!(paths.len(), 25, "version 1.0 requires twenty-five examples");
     paths.sort();
     for path in paths {
         let source = fs::read_to_string(&path).expect("read example");
@@ -68,7 +69,7 @@ fn rejection_suite_returns_expected_codes() {
     assert_eq!(
         paths.len(),
         50,
-        "version 0.8 requires fifty rejection tests"
+        "version 1.0 requires fifty rejection tests"
     );
     paths.sort();
     for path in paths {
@@ -179,7 +180,7 @@ fn calls_collections_and_loops_expand_before_analysis() {
     assert_eq!(analysis.resources.measurements, 4);
     let report = ketline::report::json(&program, &analysis);
     let value: serde_json::Value = serde_json::from_str(&report).expect("parse report");
-    assert_eq!(value["schema"], "ketline.resource-report.v2");
+    assert_eq!(value["schema"], "ketline.resource-report.v3");
     assert_eq!(value["source_expansion"]["expanded_loop_iterations"], 8);
 }
 
@@ -194,6 +195,35 @@ fn zero_iteration_loop_is_valid_and_emits_no_operations() {
     let (program, analysis) = ketline::check_source(source).expect("check zero loop");
     assert!(program.statements.is_empty());
     assert_eq!(analysis.resources.gate_count, 0);
+}
+
+#[test]
+fn version_and_conformance_commands_are_machine_readable() {
+    let root = repository_root();
+    let version = Command::new(env!("CARGO_BIN_EXE_ketline"))
+        .args(["version", "--json"])
+        .output()
+        .expect("run version command");
+    assert!(version.status.success());
+    let value: serde_json::Value =
+        serde_json::from_slice(&version.stdout).expect("parse version JSON");
+    assert_eq!(value["schema"], "ketline.version.v1");
+    assert_eq!(value["version"], "1.0.0");
+
+    for suite in ["examples", "tests/reject"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_ketline"))
+            .args(["conformance", "--suite", root.join(suite).to_str().unwrap()])
+            .output()
+            .expect("run conformance command");
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let value: serde_json::Value =
+            serde_json::from_slice(&output.stdout).expect("parse conformance JSON");
+        assert_eq!(value["status"], "passed");
+    }
 }
 
 #[test]
@@ -347,7 +377,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         );
     }
     assert_eq!(value["passes"].as_array().unwrap().len(), 8);
-    assert_eq!(value["schema"], "ketline.evidence-report.v6");
+    assert_eq!(value["schema"], "ketline.evidence-report.v7");
     assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
         pass["input"]["sha256"]
             .as_str()
@@ -361,7 +391,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         value["backend_profile"]["sha256"].as_str().unwrap().len(),
         64
     );
-    assert_eq!(value["capability_decisions"].as_array().unwrap().len(), 8);
+    assert_eq!(value["capability_decisions"].as_array().unwrap().len(), 13);
     assert!(value["resource_contracts"]
         .as_array()
         .unwrap()

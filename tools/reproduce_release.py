@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the Ketline 0.8 release proof command in one pinned environment."""
+"""Run the Ketline 1.0 release proof command in one pinned environment."""
 
 from __future__ import annotations
 
@@ -42,6 +42,9 @@ def validate(output_dir: Path) -> dict[str, object]:
     scale = output_dir / "scale-validation-report.json"
     diagnostics = output_dir / "diagnostic-validation-report.json"
     semantics = output_dir / "semantic-model-validation-report.json"
+    contracts = output_dir / "structural-contract-validation-report.json"
+    reference_suite = output_dir / "reference-suite-validation-report.json"
+    check_comparison = output_dir / "check-comparison-report.json"
     kir = output_dir / "kir-validation-report.json"
     backends = output_dir / "cross-backend-report.json"
     estimates = output_dir / "estimate-validation-report.json"
@@ -59,6 +62,9 @@ def validate(output_dir: Path) -> dict[str, object]:
         ("scale", "tools/validate_scale.py", scale),
         ("diagnostics", "tools/validate_diagnostics.py", diagnostics),
         ("semantic-model", "tools/validate_semantic_model.py", semantics),
+        ("structural-contracts", "tools/validate_resource_contracts.py", contracts),
+        ("reference-suite", "tools/validate_reference_suite.py", reference_suite),
+        ("check-comparison", "tools/compare_checks.py", check_comparison),
         ("kir", "tools/validate_kir.py", kir),
         ("cross-backend", "tools/validate_backends.py", backends),
         ("estimates", "tools/validate_estimates.py", estimates),
@@ -72,7 +78,7 @@ def validate(output_dir: Path) -> dict[str, object]:
     return {
         "schema": "ketline.release-reproduction.v1",
         "status": "passed",
-        "milestone": "0.8.0",
+        "milestone": "1.0.0",
         "command_count": len(records),
         "commands": records,
     }

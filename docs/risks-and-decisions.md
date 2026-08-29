@@ -8,10 +8,10 @@
 | D-002 | Compiler implementation language | Rust | Parser and analysis spike | Start of Phase 2 |
 | D-003 | First execution format | OpenQASM 3 | Reference-program coverage | Gate 0 |
 | D-004 | First QIR support | QIR 1.0 adaptive profile | Cross-backend tests | Completed in 0.2 |
-| D-005 | Measurement type transition | Unresolved | Semantic examples | Gate 1 |
+| D-005 | Measurement type transition | Destructive `Qubit` to `Bit` | Semantic examples | Completed in 1.0 |
 | D-006 | Automatic uncomputation | Restricted | Soundness and cost analysis | Gate 1 |
 | D-007 | Error-correction model | Microsoft QDK `qdk.qre` | Pinned integration test | Completed in 0.2 |
-| D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
+| D-008 | Project license | All-rights-reserved evaluation license | Owner rights preserved | Completed in 1.0 |
 | D-009 | Backend capability source | Versioned JSON profiles | Fail-closed conformance tests | Completed in 0.3 |
 | D-010 | Estimated-resource policy | Versioned JSON bound to model hash | Boundary and determinism tests | Completed in 0.6 |
 | D-011 | Evidence verification | Independent reconstruction path | Artifact tamper tests | Completed in 0.7 |
@@ -108,3 +108,31 @@ second construction path reduces shared-failure risk.
 
 Review condition: A machine-checked or separately distributed verifier replaces
 the current implementation.
+# Version 1.0 release decisions
+
+## Frozen research subset
+
+Decision date: 2026-08-29.
+
+Ketline 1.0 freezes the tested seven-gate, `Qubit` and `Bit`, compile-time
+bounded subset. General classical arithmetic, parameterized rotations, dynamic
+allocation, and embedded provider runtimes do not support the five release
+proof obligations. They remain outside 1.0.
+
+This decision narrows feature breadth. It does not remove a proof obligation.
+
+## License
+
+Decision date: 2026-08-29.
+
+Version 1.0 uses an all-rights-reserved evaluation license. This decision does
+not grant redistribution or modification rights. The owner can select an
+open-source license in a later explicit decision.
+
+## Release authentication
+
+Decision date: 2026-08-29.
+
+Version 1.0 signs the deterministic release evidence index with Ed25519. The
+private key remains outside the repository. The tagged source tree contains the
+public key. The verifier checks the signature and every linked hash.

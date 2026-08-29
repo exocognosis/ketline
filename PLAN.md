@@ -364,8 +364,33 @@ Status: complete on 2026-08-29.
 
 Gate 13 passed locally.
 
+## Phase 14: Version 1.0 frozen release
+
+Status: local gate complete on 2026-08-29. Hosted gate pending.
+
+### Tasks
+
+- Freeze the 1.0 language and compiler subset.
+- Add every remaining structural resource boundary.
+- Freeze the 25-program reference manifest.
+- Compare the full negative suite with the direct backend workflow.
+- Add backend capacity declarations and decisions.
+- Define evidence-report v7 and the release-index schema.
+- Create an Ed25519 release key outside the repository.
+- Sign and verify the claim-linked release evidence index.
+- Run the complete proof command in a new pinned environment.
+- Require hosted continuous integration on the exact release commit.
+
+### Gate 14
+
+- All local release reports have `passed` status.
+- The signed index covers P1 through P6 and all normative files.
+- Changed index, signature, and artifact bytes fail verification.
+- The exact release commit passes hosted continuous integration.
+- Tag `v1.0.0` points to that exact commit.
+
 ## Immediate backlog
 
-1. Freeze the Ketline 1.0 source and report specifications.
-2. Run the full 1.0 proof campaign from a clean release environment.
-3. Create and sign the release evidence index.
+1. Push the exact release candidate commit.
+2. Require the hosted continuous-integration gate to pass.
+3. Create and push tag `v1.0.0` for that exact commit.

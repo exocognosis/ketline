@@ -1,6 +1,6 @@
 # Estimated resource policy v1
 
-Status: normative for Ketline 0.6
+Status: frozen normative specification for Ketline 1.0
 
 ## Purpose
 

@@ -9,6 +9,7 @@ pub mod parser;
 pub mod profile;
 pub mod qir;
 pub mod report;
+pub mod semantics;
 
 use analyze::{analyze, Analysis};
 use ast::Program;
@@ -28,4 +29,10 @@ pub fn build_openqasm3(source: &str) -> Result<String, Vec<Diagnostic>> {
 pub fn build_qir(source: &str) -> Result<String, Vec<Diagnostic>> {
     let (program, _) = check_source(source)?;
     qir::emit(&program).map_err(|diagnostic| vec![diagnostic])
+}
+
+pub fn build_kir(source: &str) -> Result<String, Vec<Diagnostic>> {
+    let (program, _) = check_source(source)?;
+    let lowered = kir::lower_qir(&program).map_err(|diagnostic| vec![diagnostic])?;
+    kir::serialize(&lowered).map_err(|diagnostic| vec![diagnostic])
 }

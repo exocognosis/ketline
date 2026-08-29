@@ -45,10 +45,10 @@ The acceptance limit is 0.08.
 Both backends produced only `00` and `11` for the Bell program. Both backends
 produced final result `1` for every teleportation shot.
 
-Version 0.3 repeats this suite after KIR capability validation. The Qiskit Aer
-profile hash is `c7b2a4f94f16a23e45c2cc2b763a91545d4e3830523797deb232fa7ee99ef4a5`.
+Version 0.4 repeats this suite after KIR 1.0 capability validation. The Qiskit
+Aer profile hash is `b0d132d565fe65f78ea50f208689bbbe5f89b8f45f9a2ac6a922b81de781a61a`.
 The QIR Runner profile hash is
-`d2bde023afc3f67d74d56d241b0b67cbd8203a8f30394ea72f613ce2eb1ef969`.
+`e0c80552bb84bbc6f56ff7ea713c05cc0fd9e1522dcca1f4c6003299f9041dd7`.
 All nine physical programs passed both profile checks before execution. The
 statistical results and maximum TVD did not change.
 

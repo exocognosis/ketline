@@ -15,6 +15,10 @@
     "reset": true
   },
   "id": "qdk-qre-qir",
+  "kir": {
+    "major": 1,
+    "max_minor": 0
+  },
   "output": {
     "format": "qir",
     "profile": "1.0-adaptive"

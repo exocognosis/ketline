@@ -62,6 +62,22 @@ KIR must preserve:
 
 KIR must not contain Python objects or provider-specific job objects.
 
+KIR 1.0 uses deterministic JSON. It records allocation, release, output,
+effects, contracts, logical models, structured branches, and source spans. The
+reader rejects unknown major versions and unsupported record shapes.
+
+### Reference semantic model
+
+Responsibilities:
+
+- Execute KIR ownership and known-zero transitions.
+- Check measurement, reset, and release behavior.
+- Join structured branch states.
+- Infer effects and compare them with declarations.
+- Return stable semantic diagnostic codes.
+
+The model does not simulate quantum amplitudes.
+
 ### Resource analyzer
 
 Responsibilities:
@@ -97,6 +113,7 @@ Responsibilities:
 
 - Hash source, canonical KIR, OpenQASM 3, QIR, model, and estimator data.
 - Record each compiler pass in execution order.
+- Record each pass input hash and output hash.
 - Record each resource-contract value, limit, source location, and decision.
 - Reject an estimator report when its source, QIR, or model hash differs.
 

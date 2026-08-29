@@ -2,7 +2,7 @@
 
 ## Execution status
 
-Phases 0 through 8 completed through the version 0.3 research prototype on
+Phases 0 through 9 completed through the version 0.4 research prototype on
 2026-08-28. The release remains a research release. It does not make formal
 soundness or fault-tolerant hardware claims.
 
@@ -198,8 +198,7 @@ Status: complete on 2026-08-28.
 - Evidence tests cover all required hashes and decisions.
 - QDK consumes Ketline QIR and returns a reproducible estimate.
 
-Gate 7 passed locally. Hosted GitHub Actions remains blocked by the account
-billing state.
+Gate 7 passed locally.
 
 ## Phase 8: Version 0.3 backend capability profiles
 
@@ -223,10 +222,9 @@ Status: complete on 2026-08-29.
 - Repeated validations produce identical hashes and ordered decisions.
 - The cross-backend suite passes with the selected profiles.
 
-Gate 8 passed locally. Hosted GitHub Actions remains blocked by the account
-billing state.
+Gate 8 passed locally.
 
-## Work after version 0.3
+## Long-term work after version 0.4
 
 Consider these items only after the release gate:
 
@@ -239,12 +237,36 @@ Consider these items only after the release gate:
 - Distributed quantum operations
 - Pulse-level control
 
-The post-0.3 work list is not authorized release scope. Each item requires a new
+The post-0.4 work list is not authorized release scope. Each item requires a new
 design decision and test gate.
+
+## Phase 9: Version 0.4 KIR and semantic model
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Freeze deterministic JSON serialization for KIR 1.0.
+- Define major and minor compatibility rules.
+- Preserve lifecycle operations, effects, contracts, logical models, and source
+  spans in KIR.
+- Add KIR parsing and fail-closed validation.
+- Add an executable ownership, effect, release, and branch-join model.
+- Record compiler-pass input and output hashes.
+
+### Gate 9
+
+- All ten examples round trip through KIR 1.0.
+- The reference model accepts all ten examples.
+- Unknown major versions and invalid references fail with stable codes.
+- A compatible minor version loads.
+- Ten repeated KIR builds are byte-identical.
+- The existing compiler and backend-profile tests pass.
+
+Gate 9 passed locally.
 
 ## Immediate backlog
 
-1. Define the KIR versioning and compatibility policy.
-2. Define an executable semantic model for ownership and effects.
-3. Add operation parameters, returns, and non-recursive calls.
-4. Add fixed collections and bounded loops.
+1. Add operation parameters, returns, and non-recursive calls.
+2. Add fixed collections and bounded loops.
+3. Expand semantic-model comparison to the full negative conformance suite.

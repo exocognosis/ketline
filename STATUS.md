@@ -24,31 +24,35 @@ Status date: 2026-08-29
 - Added ordered compiler-pass records and resource-contract decisions.
 - Added versioned Qiskit Aer, QIR Runner, and QDK estimator profiles.
 - Added fail-closed KIR capability validation before output generation.
-- Added stable backend diagnostics `B010` through `B017`.
+- Added stable backend diagnostics `B010` through `B018`.
 - Added profile hashes and ordered capability decisions to evidence reports.
 - Replaced the toy model with Microsoft QDK `qdk.qre` 1.31.0 integration.
 - Applied the source logical-error target to QDK estimates.
 - Added a continuous-integration workflow for formatting, linting, tests, and
   simulation.
+- Froze deterministic JSON serialization and compatibility rules for KIR 1.0.
+- Added KIR source spans, effects, contracts, logical models, and lifecycle
+  operations.
+- Added an executable KIR ownership and effect model.
+- Added KIR parse, round-trip, version, validation, and determinism tests.
+- Added input and output SHA-256 hashes to every compiler-pass record.
 
 ## Current state
 
-- Planning: complete through version 0.3
+- Planning: complete through version 0.4
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.3 prototype implemented
+- Compiler: version 0.4 prototype implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
-- Audit evidence: profile hash and capability decisions implemented
-- Hardware validation: not started and not required for version 0.3
-- Hosted continuous integration: blocked before job start by the GitHub account
-  billing state
+- Audit evidence: pass hashes, profile hash, and capability decisions implemented
+- Hardware validation: not started and not required for version 0.4
 
 ## Next action
 
-Define KIR 1.0 versioning and compatibility rules. Then define an executable
-semantic model for ownership and effects.
+Add typed operation parameters, return values, and non-recursive operation
+calls for version 0.5.
 
 ## Proof state
 
@@ -56,7 +60,3 @@ Ketline is a tested research compiler prototype. The tests support the listed
 compiler checks, backend behavior, report integrity checks, and QDK integration.
 They do not prove formal soundness, hardware fault tolerance, or production
 readiness.
-
-The first GitHub Actions run, `33197265450`, started no steps. GitHub reported
-that the account was locked because of a billing issue. The same commands passed
-locally before publication.

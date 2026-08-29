@@ -42,23 +42,31 @@ fn run() -> Result<(), String> {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
             let emit =
                 option_value(&args[2..], "--emit").unwrap_or_else(|| "openqasm3".to_string());
-            let profile_path = required_profile(&args[2..])?;
             reject_unknown_options(&args[2..], &["--output", "--emit", "--profile"])?;
-            if !matches!(emit.as_str(), "openqasm3" | "qir") {
+            if !matches!(emit.as_str(), "kir" | "openqasm3" | "qir") {
                 return Err(format!("unknown emission format `{emit}`"));
             }
-            let profile = load_profile(&profile_path)?;
-            let (program, _) = ketline::check_source(&source).map_err(format_diagnostics)?;
-            let kir = ketline::kir::lower_qir(&program).map_err(|error| error.to_string())?;
-            profile
-                .validate(&kir, &emit)
-                .map_err(|error| error.to_string())?;
             let artifact = match emit.as_str() {
-                "openqasm3" => ketline::build_openqasm3(&source),
-                "qir" => ketline::build_qir(&source),
+                "kir" => ketline::build_kir(&source).map_err(format_diagnostics)?,
+                "openqasm3" | "qir" => {
+                    let profile_path = required_profile(&args[2..])?;
+                    let profile = load_profile(&profile_path)?;
+                    let (program, _) =
+                        ketline::check_source(&source).map_err(format_diagnostics)?;
+                    let lowered =
+                        ketline::kir::lower_qir(&program).map_err(|error| error.to_string())?;
+                    profile
+                        .validate(&lowered, &emit)
+                        .map_err(|error| error.to_string())?;
+                    match emit.as_str() {
+                        "openqasm3" => ketline::build_openqasm3(&source),
+                        "qir" => ketline::build_qir(&source),
+                        _ => unreachable!(),
+                    }
+                    .map_err(format_diagnostics)?
+                }
                 _ => unreachable!(),
-            }
-            .map_err(format_diagnostics)?;
+            };
             if let Some(path) = output {
                 fs::write(&path, artifact)
                     .map_err(|error| format!("cannot write `{}`: {error}", path.display()))?;
@@ -71,6 +79,15 @@ fn run() -> Result<(), String> {
             reject_unknown_options(&args[2..], &[])?;
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
             print!("{}", ketline::report::json(&program, &analysis));
+        }
+        "validate-kir" => {
+            reject_unknown_options(&args[2..], &[])?;
+            let program = ketline::kir::parse(&source).map_err(|error| error.to_string())?;
+            ketline::semantics::execute(&program).map_err(|error| error.to_string())?;
+            println!(
+                "KIR validation passed: {} version={}.{}",
+                program.name, program.version.major, program.version.minor
+            );
         }
         "evidence" => {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
@@ -191,7 +208,9 @@ fn print_help() {
         "Ketline research compiler\n\n\
 Usage:\n  \
 ketline check <file>\n  \
-ketline build <file> --profile <file> [--emit openqasm3|qir] [--output <file>]\n  \
+ketline build <file> [--emit kir] [--output <file>]\n  \
+ketline build <file> --profile <file> --emit openqasm3|qir [--output <file>]\n  \
+ketline validate-kir <file>\n  \
 ketline resources <file>\n  \
 ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--output <file>]\n"
     );

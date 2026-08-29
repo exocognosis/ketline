@@ -470,15 +470,15 @@ research demonstration.
 | P3: Resource budgets | Partial | Structural source contracts work. Estimated budgets and unknown-value fail-closed behavior remain. |
 | P4: Backend semantics | Partial | Nine physical examples pass versioned Aer and QIR Runner profiles. The full 1.0 reference suite remains. |
 | P5: Audit evidence | Partial | Reports include profile hashes and decisions. Result hashes and an independent verifier remain. |
-| P6: Semantic consistency | Not started | The core has tests but no executable or mechanized formal model. |
+| P6: Semantic consistency | Partial | KIR 1.0 has an executable ownership and effect model. Full negative-suite comparison and machine-checked proof remain. |
 
-Ketline 0.2 is an experimental compiler prototype. It is not Ketline 1.0 and
+Ketline 0.4 is an experimental compiler prototype. It is not Ketline 1.0 and
 must not make the final claim yet.
 
 ## Ordered roadmap
 
 1. Version 0.3: backend capability profiles and fail-closed validation. Complete.
-2. Version 0.4: KIR 1.0, compatibility rules, and core semantic model.
+2. Version 0.4: KIR 1.0, compatibility rules, and core semantic model. Complete.
 3. Version 0.5: operations, parameters, returns, calls, fixed collections, and
    bounded loops.
 4. Version 0.6: full resource policies, two estimator models, and estimate

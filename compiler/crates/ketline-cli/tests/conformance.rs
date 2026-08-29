@@ -118,6 +118,33 @@ fn structural_resource_report_is_reproducible() {
 }
 
 #[test]
+fn measurement_decrements_one_live_qubit() {
+    let source = r#"operation live_qubits
+effects(measure, classical)
+requires(qubits <= 3)
+{
+    let a = allocate();
+    let b = allocate();
+    let ma = measure(a);
+    let c = allocate();
+    let d = allocate();
+    let e = allocate();
+    let mb = measure(b);
+    let mc = measure(c);
+    let md = measure(d);
+    let me = measure(e);
+    output(ma);
+    output(mb);
+    output(mc);
+    output(md);
+    output(me);
+}
+"#;
+    let errors = ketline::check_source(source).expect_err("four live qubits must exceed the limit");
+    assert!(errors.iter().any(|error| error.code == "R001"));
+}
+
+#[test]
 fn bell_pair_lowers_to_expected_kir() {
     let path = repository_root().join("examples/01-bell-pair.ket");
     let source = fs::read_to_string(path).expect("read example");
@@ -125,7 +152,7 @@ fn bell_pair_lowers_to_expected_kir() {
     let kir = ketline::kir::lower_physical(&program).expect("lower KIR");
     assert_eq!(kir.qubit_count, 2);
     assert_eq!(kir.bit_count, 2);
-    assert_eq!(kir.operations.len(), 4);
+    assert_eq!(kir.operations.len(), 8);
     assert_eq!(kir.outputs.len(), 2);
 }
 
@@ -198,12 +225,21 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         );
     }
     assert_eq!(value["passes"].as_array().unwrap().len(), 7);
+    assert_eq!(value["schema"], "ketline.evidence-report.v3");
+    assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
+        pass["input"]["sha256"]
+            .as_str()
+            .is_some_and(|hash| hash.len() == 64)
+            && pass["output"]["sha256"]
+                .as_str()
+                .is_some_and(|hash| hash.len() == 64)
+    }));
     assert_eq!(value["resource_contracts"].as_array().unwrap().len(), 4);
     assert_eq!(
         value["backend_profile"]["sha256"].as_str().unwrap().len(),
         64
     );
-    assert_eq!(value["capability_decisions"].as_array().unwrap().len(), 7);
+    assert_eq!(value["capability_decisions"].as_array().unwrap().len(), 8);
     assert!(value["resource_contracts"]
         .as_array()
         .unwrap()

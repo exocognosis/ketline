@@ -15,6 +15,10 @@
     "reset": true
   },
   "id": "qiskit-aer-openqasm3",
+  "kir": {
+    "major": 1,
+    "max_minor": 0
+  },
   "output": {
     "format": "openqasm3",
     "profile": "3.0"

@@ -25,7 +25,7 @@ fn output_names(program: &KirProgram) -> String {
     program
         .outputs
         .iter()
-        .map(|(name, bit)| format!("{name}=c[{bit}]"))
+        .map(|item| format!("{}=c[{}]", item.name, item.bit))
         .collect::<Vec<_>>()
         .join(", ")
 }
@@ -34,7 +34,10 @@ fn statements(operations: &[KirOperation], indent: usize, output: &mut String) {
     let prefix = "    ".repeat(indent);
     for operation in operations {
         match operation {
-            KirOperation::Gate { gate, qubits } => {
+            KirOperation::Allocate { .. }
+            | KirOperation::Release { .. }
+            | KirOperation::Output { .. } => {}
+            KirOperation::Gate { gate, qubits, .. } => {
                 let args = qubits
                     .iter()
                     .map(|qubit| format!("q[{qubit}]"))
@@ -42,16 +45,17 @@ fn statements(operations: &[KirOperation], indent: usize, output: &mut String) {
                     .join(", ");
                 output.push_str(&format!("{prefix}{gate} {args};\n"));
             }
-            KirOperation::Measure { qubit, bit } => {
+            KirOperation::Measure { qubit, bit, .. } => {
                 output.push_str(&format!("{prefix}c[{bit}] = measure q[{qubit}];\n"));
             }
-            KirOperation::Reset { qubit } => {
+            KirOperation::Reset { qubit, .. } => {
                 output.push_str(&format!("{prefix}reset q[{qubit}];\n"));
             }
             KirOperation::If {
                 condition,
                 then_branch,
                 else_branch,
+                ..
             } => {
                 output.push_str(&format!("{prefix}if (c[{condition}] == true) {{\n"));
                 statements(then_branch, indent + 1, output);

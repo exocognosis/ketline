@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.3 research prototype.
+This document applies to the Ketline 0.4 research prototype.
 
 ## Language limits
 
@@ -23,6 +23,8 @@ This document applies to the Ketline 0.3 research prototype.
 - The compiler does not prove that a general unitary returns a qubit to zero.
 - Branch analysis supports compatible value sets and ownership states only.
 - The implementation has not received a formal soundness proof.
+- The executable model covers KIR ownership and effects. It does not simulate
+  quantum amplitudes or replace a machine-checked proof.
 
 ## Resource limits
 
@@ -51,12 +53,9 @@ This document applies to the Ketline 0.3 research prototype.
 - Diagnostics have stable codes but limited source context.
 - The compiler has no formatter or language server.
 - The project has no package manager.
-- The command-line interface emits JSON through a fixed schema without a
-  compatibility commitment beyond version 0.3.
+- KIR 1.0 has a compatibility policy. Other command JSON schemas do not yet
+  have a complete compatibility policy.
 - The project license remains unresolved.
-- The first hosted GitHub Actions job did not start because GitHub reported an
-  account billing lock. Local formatting, lint, release tests, OpenQASM parsing,
-  and simulation passed.
 
 ## Claim boundary
 

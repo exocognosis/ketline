@@ -23,6 +23,8 @@ jobs:
         run: cargo clippy --manifest-path compiler/Cargo.toml --workspace --all-targets -- -D warnings
       - name: Run compiler tests
         run: cargo test --manifest-path compiler/Cargo.toml --workspace
+      - name: Validate KIR 1.0
+        run: python tools/validate_kir.py --output build/kir-validation-report.json
       - name: Validate cross-backend semantics
         run: python tools/validate_backends.py --output build/cross-backend-report.json
       - name: Validate QDK resource estimate

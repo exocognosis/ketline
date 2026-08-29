@@ -48,6 +48,29 @@ pub fn generate(
         .collect::<Vec<_>>();
 
     let source_hash = sha256(source.as_bytes());
+    let ast_hash = sha256(format!("{program:#?}").as_bytes());
+    let analysis_text = serde_json::to_string(&json!({
+        "effects": effects,
+        "physical_allocations": analysis.resources.physical_allocations,
+        "logical_allocations": analysis.resources.logical_allocations,
+        "max_concurrent_qubits": analysis.resources.max_concurrent_qubits,
+        "gate_count": analysis.resources.gate_count,
+        "logical_gate_count": analysis.resources.logical_gate_count,
+        "measurements": analysis.resources.measurements,
+        "resets": analysis.resources.resets,
+        "depth_upper_bound": analysis.resources.depth,
+        "gate_counts": analysis.resources.gate_counts,
+    }))
+    .expect("analysis evidence must serialize");
+    let analysis_hash = sha256(analysis_text.as_bytes());
+    let contracts_text =
+        serde_json::to_string(&contracts).expect("contract decisions must serialize");
+    let contracts_hash = sha256(contracts_text.as_bytes());
+    let capability_text =
+        serde_json::to_string(&capability_decisions).expect("capability decisions must serialize");
+    let capability_hash = sha256(capability_text.as_bytes());
+    let kir_hash = sha256(canonical_kir.as_bytes());
+    let openqasm3_hash = sha256(openqasm3.as_bytes());
     let qir_hash = sha256(qir.as_bytes());
     let model_json = model.map(parse_external_json).transpose()?;
     let estimator_json = estimator_report.map(parse_external_json).transpose()?;
@@ -59,32 +82,53 @@ pub fn generate(
     )?;
 
     let passes = vec![
-        pass("parse", "source", "ast", "passed"),
-        pass("static_analysis", "ast", "typed_ast", "passed"),
+        pass("parse", "source", &source_hash, "ast", &ast_hash),
+        pass(
+            "static_analysis",
+            "ast",
+            &ast_hash,
+            "typed_ast",
+            &analysis_hash,
+        ),
         pass(
             "resource_contracts",
             "typed_ast",
+            &analysis_hash,
             "contract_decisions",
-            "passed",
+            &contracts_hash,
         ),
-        pass("kir_lowering", "typed_ast", "ketline-kir-v0", "passed"),
+        pass(
+            "kir_lowering",
+            "typed_ast",
+            &analysis_hash,
+            "ketline-kir-1.0",
+            &kir_hash,
+        ),
         pass(
             "backend_capability_validation",
-            "ketline-kir-v0",
+            "ketline-kir-1.0",
+            &kir_hash,
             "capability_decisions",
-            "passed",
+            &capability_hash,
         ),
         pass(
             "openqasm3_emission",
-            "ketline-kir-v0",
+            "ketline-kir-1.0",
+            &kir_hash,
             "openqasm3",
-            "passed",
+            &openqasm3_hash,
         ),
-        pass("qir_emission", "ketline-kir-v0", "qir-1.0", "passed"),
+        pass(
+            "qir_emission",
+            "ketline-kir-1.0",
+            &kir_hash,
+            "qir-1.0",
+            &qir_hash,
+        ),
     ];
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v2",
+        "schema": "ketline.evidence-report.v3",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -118,12 +162,12 @@ pub fn generate(
         },
         "artifacts": {
             "kir": {
-                "format": "ketline-kir-v0",
-                "sha256": sha256(canonical_kir.as_bytes())
+                "format": "ketline-kir-1.0",
+                "sha256": kir_hash
             },
             "openqasm3": {
                 "format": "OpenQASM 3.0",
-                "sha256": sha256(openqasm3.as_bytes())
+                "sha256": openqasm3_hash
             },
             "qir": {
                 "format": "QIR 1.0 adaptive_profile textual LLVM IR",
@@ -138,12 +182,13 @@ pub fn generate(
         .map_err(|error| Diagnostic::new("A001", format!("cannot encode evidence: {error}"), 1, 1))
 }
 
-fn pass(name: &str, input: &str, output: &str, status: &str) -> Value {
+fn pass(name: &str, input: &str, input_sha256: &str, output: &str, output_sha256: &str) -> Value {
     json!({
         "name": name,
-        "input": input,
-        "output": output,
-        "status": status
+        "version": "1",
+        "input": {"artifact": input, "sha256": input_sha256},
+        "output": {"artifact": output, "sha256": output_sha256},
+        "status": "passed"
     })
 }
 

@@ -1,6 +1,6 @@
 # Ketline backend profile version 1
 
-Status: executable Ketline 0.3 specification
+Status: executable Ketline 0.4 specification
 
 ## Purpose
 
@@ -17,6 +17,7 @@ Each profile contains:
 - `id`: stable profile identifier.
 - `version`: profile-data version.
 - `runtime.name` and `runtime.version`: intended consumer.
+- `kir.major` and `kir.max_minor`: supported KIR version range.
 - `output.format` and `output.profile`: required output format.
 - `capabilities.gates`: supported KIR gates.
 - `capabilities.measurement`: measurement support.
@@ -30,7 +31,7 @@ The logical-qubit rule has these values:
 - `estimator_only`: permit a logical qubit only as estimator input.
 - `native`: permit a logical qubit as a native runtime capability.
 
-Ketline 0.3 defines `native` for schema completeness. The checked-in profiles
+Ketline 0.4 defines `native` for schema completeness. The checked-in profiles
 do not claim native logical-qubit execution.
 
 ## Validation
@@ -39,6 +40,7 @@ The compiler derives KIR requirements before output generation. It records a
 decision for:
 
 - Output format.
+- KIR version.
 - Each required gate.
 - Measurement.
 - Reset.
@@ -60,6 +62,7 @@ mismatch, or an unsupported capability. Unknown values fail closed.
 | `B015` | Profile does not support measurement. |
 | `B016` | Profile does not support adaptive control. |
 | `B017` | Profile does not support the program logical-qubit requirement. |
+| `B018` | Profile does not support the KIR version. |
 
 ## Evidence
 

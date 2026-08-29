@@ -34,6 +34,7 @@ fn test_profile(
         "schema": "ketline.backend-profile.v1",
         "id": "test-profile",
         "version": "1.0.0",
+        "kir": {"major": 1, "max_minor": 0},
         "runtime": {"name": "test", "version": "1.0.0"},
         "output": {"format": format, "profile": "test"},
         "capabilities": {
@@ -110,6 +111,7 @@ fn absent_and_unknown_profiles_fail_closed() {
             "schema": "ketline.backend-profile.v2",
             "id": "unknown",
             "version": "1.0.0",
+            "kir": {"major": 1, "max_minor": 0},
             "runtime": {"name": "unknown", "version": "1"},
             "output": {"format": "qir", "profile": "test"},
             "capabilities": {
@@ -133,6 +135,14 @@ fn output_format_mismatch_has_stable_code() {
         code(profile.validate(&program("01-bell-pair.ket"), "openqasm3")),
         "B012"
     );
+}
+
+#[test]
+fn unsupported_kir_version_has_stable_code() {
+    let profile = test_profile("qir", &["h", "cx"], true, true, true, "unsupported");
+    let mut kir = program("01-bell-pair.ket");
+    kir.version.major = 2;
+    assert_eq!(code(profile.validate(&kir, "qir")), "B018");
 }
 
 #[test]

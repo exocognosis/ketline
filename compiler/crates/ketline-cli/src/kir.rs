@@ -1,35 +1,96 @@
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::{Deserialize, Serialize};
 
 use crate::ast::{Program, Statement, StatementKind};
 use crate::diagnostic::Diagnostic;
 
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct KirProgram {
+pub const KIR_SCHEMA: &str = "ketline.kir.v1";
+pub const KIR_MAJOR: u32 = 1;
+pub const KIR_MINOR: u32 = 0;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KirVersion {
+    pub major: u32,
+    pub minor: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct SourceSpan {
+    pub line: usize,
+    pub column: usize,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KirContract {
+    pub resource: String,
+    pub max: u64,
+    pub source: SourceSpan,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KirOutput {
     pub name: String,
+    pub bit: usize,
+    pub source: SourceSpan,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KirProgram {
+    pub schema: String,
+    pub version: KirVersion,
+    pub name: String,
+    pub declared_effects: Vec<String>,
+    pub resource_contracts: Vec<KirContract>,
+    pub logical_error_target: Option<String>,
     pub qubit_count: usize,
     pub bit_count: usize,
     pub logical_models: BTreeMap<usize, String>,
     pub operations: Vec<KirOperation>,
-    pub outputs: Vec<(String, usize)>,
+    pub outputs: Vec<KirOutput>,
 }
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
 pub enum KirOperation {
+    Allocate {
+        qubit: usize,
+        logical_model: Option<String>,
+        source: SourceSpan,
+    },
     Gate {
         gate: String,
         qubits: Vec<usize>,
+        source: SourceSpan,
     },
     Measure {
         qubit: usize,
         bit: usize,
+        source: SourceSpan,
     },
     Reset {
         qubit: usize,
+        source: SourceSpan,
+    },
+    Release {
+        qubit: usize,
+        source: SourceSpan,
+    },
+    Output {
+        name: String,
+        bit: usize,
+        source: SourceSpan,
     },
     If {
         condition: usize,
         then_branch: Vec<KirOperation>,
         else_branch: Vec<KirOperation>,
+        source: SourceSpan,
     },
 }
 
@@ -53,8 +114,33 @@ fn lower(program: &Program, allow_logical: bool) -> Result<KirProgram, Diagnosti
     };
     lowerer.index(&program.statements)?;
     let operations = lowerer.statements(&program.statements)?;
+    let declared_effects = program
+        .effects
+        .iter()
+        .map(|effect| effect.as_str().to_string())
+        .collect();
+    let resource_contracts = program
+        .contracts
+        .iter()
+        .map(|contract| KirContract {
+            resource: contract.key.as_str().to_string(),
+            max: contract.max,
+            source: SourceSpan {
+                line: contract.line,
+                column: contract.column,
+            },
+        })
+        .collect();
     Ok(KirProgram {
+        schema: KIR_SCHEMA.to_string(),
+        version: KirVersion {
+            major: KIR_MAJOR,
+            minor: KIR_MINOR,
+        },
         name: program.name.clone(),
+        declared_effects,
+        resource_contracts,
+        logical_error_target: program.logical_error_target.map(|value| value.to_string()),
         qubit_count: lowerer.next_qubit,
         bit_count: lowerer.next_bit,
         logical_models: lowerer.logical_models,
@@ -67,7 +153,7 @@ struct Lowerer {
     qubits: BTreeMap<String, usize>,
     bits: BTreeMap<String, usize>,
     logical_models: BTreeMap<usize, String>,
-    outputs: Vec<(String, usize)>,
+    outputs: Vec<KirOutput>,
     next_qubit: usize,
     next_bit: usize,
     allow_logical: bool,
@@ -117,29 +203,52 @@ impl Lowerer {
     fn statements(&mut self, statements: &[Statement]) -> Result<Vec<KirOperation>, Diagnostic> {
         let mut operations = Vec::new();
         for statement in statements {
+            let source = SourceSpan {
+                line: statement.line,
+                column: statement.column,
+            };
             match &statement.kind {
-                StatementKind::Allocate { .. }
-                | StatementKind::Copy { .. }
-                | StatementKind::Release { .. } => {}
-                StatementKind::Gate { gate, qubits } => {
-                    operations.push(KirOperation::Gate {
-                        gate: gate.clone(),
-                        qubits: qubits.iter().map(|name| self.qubits[name]).collect(),
-                    });
-                }
+                StatementKind::Allocate {
+                    name,
+                    logical_model,
+                } => operations.push(KirOperation::Allocate {
+                    qubit: self.qubits[name],
+                    logical_model: logical_model.clone(),
+                    source,
+                }),
+                StatementKind::Copy { .. } => {}
+                StatementKind::Gate { gate, qubits } => operations.push(KirOperation::Gate {
+                    gate: gate.clone(),
+                    qubits: qubits.iter().map(|name| self.qubits[name]).collect(),
+                    source,
+                }),
                 StatementKind::Measure { result, qubit } => {
                     operations.push(KirOperation::Measure {
                         qubit: self.qubits[qubit],
                         bit: self.bits[result],
+                        source,
                     });
                 }
-                StatementKind::Reset { qubit } => {
-                    operations.push(KirOperation::Reset {
-                        qubit: self.qubits[qubit],
-                    });
-                }
+                StatementKind::Reset { qubit } => operations.push(KirOperation::Reset {
+                    qubit: self.qubits[qubit],
+                    source,
+                }),
+                StatementKind::Release { qubit } => operations.push(KirOperation::Release {
+                    qubit: self.qubits[qubit],
+                    source,
+                }),
                 StatementKind::Output { bit } => {
-                    self.outputs.push((bit.clone(), self.bits[bit]));
+                    let output = KirOutput {
+                        name: bit.clone(),
+                        bit: self.bits[bit],
+                        source,
+                    };
+                    operations.push(KirOperation::Output {
+                        name: output.name.clone(),
+                        bit: output.bit,
+                        source,
+                    });
+                    self.outputs.push(output);
                 }
                 StatementKind::If {
                     condition,
@@ -152,6 +261,7 @@ impl Lowerer {
                         condition: self.bits[condition],
                         then_branch,
                         else_branch,
+                        source,
                     });
                 }
             }
@@ -160,52 +270,142 @@ impl Lowerer {
     }
 }
 
-pub fn canonical_text(program: &KirProgram) -> String {
-    let mut output = format!(
-        "kir ketline-kir-v0\noperation {}\nqubits {}\nbits {}\n",
-        program.name, program.qubit_count, program.bit_count
-    );
-    for (qubit, model) in &program.logical_models {
-        output.push_str(&format!("logical q{qubit} model={model}\n"));
-    }
-    canonical_operations(&program.operations, 0, &mut output);
-    for (name, bit) in &program.outputs {
-        output.push_str(&format!("output {name}=c{bit}\n"));
-    }
-    output
+pub fn serialize(program: &KirProgram) -> Result<String, Diagnostic> {
+    validate(program)?;
+    serde_json::to_string_pretty(program)
+        .map(|text| text + "\n")
+        .map_err(|error| kir_error("K002", format!("cannot serialize KIR: {error}")))
 }
 
-fn canonical_operations(operations: &[KirOperation], indent: usize, output: &mut String) {
-    let prefix = "  ".repeat(indent);
+pub fn parse(text: &str) -> Result<KirProgram, Diagnostic> {
+    let program: KirProgram = serde_json::from_str(text)
+        .map_err(|error| kir_error("K002", format!("cannot parse KIR: {error}")))?;
+    validate(&program)?;
+    Ok(program)
+}
+
+pub fn validate(program: &KirProgram) -> Result<(), Diagnostic> {
+    if program.schema != KIR_SCHEMA {
+        return Err(kir_error(
+            "K002",
+            format!("unknown KIR schema `{}`", program.schema),
+        ));
+    }
+    if program.version.major != KIR_MAJOR {
+        return Err(kir_error(
+            "K001",
+            format!(
+                "unsupported KIR major version {}; expected {}",
+                program.version.major, KIR_MAJOR
+            ),
+        ));
+    }
+    let mut effects = BTreeSet::new();
+    for effect in &program.declared_effects {
+        if !matches!(
+            effect.as_str(),
+            "unitary" | "measure" | "reset" | "classical"
+        ) {
+            return Err(kir_error("K004", format!("unknown KIR effect `{effect}`")));
+        }
+        if !effects.insert(effect) {
+            return Err(kir_error(
+                "K004",
+                format!("duplicate KIR effect `{effect}`"),
+            ));
+        }
+    }
+    for qubit in program.logical_models.keys() {
+        check_qubit(*qubit, program.qubit_count)?;
+    }
+    validate_operations(&program.operations, program.qubit_count, program.bit_count)?;
+    let mut output_names = BTreeSet::new();
+    for output in &program.outputs {
+        check_bit(output.bit, program.bit_count)?;
+        if !output_names.insert(&output.name) {
+            return Err(kir_error(
+                "K004",
+                format!("duplicate KIR output `{}`", output.name),
+            ));
+        }
+    }
+    Ok(())
+}
+
+fn validate_operations(
+    operations: &[KirOperation],
+    qubit_count: usize,
+    bit_count: usize,
+) -> Result<(), Diagnostic> {
     for operation in operations {
         match operation {
-            KirOperation::Gate { gate, qubits } => {
-                let values = qubits
-                    .iter()
-                    .map(|qubit| format!("q{qubit}"))
-                    .collect::<Vec<_>>()
-                    .join(",");
-                output.push_str(&format!("{prefix}gate {gate} {values}\n"));
+            KirOperation::Allocate { qubit, .. }
+            | KirOperation::Reset { qubit, .. }
+            | KirOperation::Release { qubit, .. } => check_qubit(*qubit, qubit_count)?,
+            KirOperation::Gate { gate, qubits, .. } => {
+                let expected = match gate.as_str() {
+                    "h" | "x" | "y" | "z" | "s" | "sdg" | "t" | "tdg" => 1,
+                    "cx" | "cy" | "cz" | "swap" => 2,
+                    _ => return Err(kir_error("K004", format!("unknown KIR gate `{gate}`"))),
+                };
+                if qubits.len() != expected {
+                    return Err(kir_error(
+                        "K004",
+                        format!("KIR gate `{gate}` requires {expected} qubit(s)"),
+                    ));
+                }
+                let mut unique = BTreeSet::new();
+                for qubit in qubits {
+                    check_qubit(*qubit, qubit_count)?;
+                    if !unique.insert(qubit) {
+                        return Err(kir_error("K004", "duplicate KIR gate argument"));
+                    }
+                }
             }
-            KirOperation::Measure { qubit, bit } => {
-                output.push_str(&format!("{prefix}measure q{qubit} -> c{bit}\n"));
+            KirOperation::Measure { qubit, bit, .. } => {
+                check_qubit(*qubit, qubit_count)?;
+                check_bit(*bit, bit_count)?;
             }
-            KirOperation::Reset { qubit } => {
-                output.push_str(&format!("{prefix}reset q{qubit}\n"));
-            }
+            KirOperation::Output { bit, .. } => check_bit(*bit, bit_count)?,
             KirOperation::If {
                 condition,
                 then_branch,
                 else_branch,
+                ..
             } => {
-                output.push_str(&format!("{prefix}if c{condition}\n"));
-                canonical_operations(then_branch, indent + 1, output);
-                if !else_branch.is_empty() {
-                    output.push_str(&format!("{prefix}else\n"));
-                    canonical_operations(else_branch, indent + 1, output);
-                }
-                output.push_str(&format!("{prefix}end\n"));
+                check_bit(*condition, bit_count)?;
+                validate_operations(then_branch, qubit_count, bit_count)?;
+                validate_operations(else_branch, qubit_count, bit_count)?;
             }
         }
     }
+    Ok(())
+}
+
+fn check_qubit(qubit: usize, count: usize) -> Result<(), Diagnostic> {
+    if qubit >= count {
+        return Err(kir_error(
+            "K003",
+            format!("KIR qubit index {qubit} is outside 0..{count}"),
+        ));
+    }
+    Ok(())
+}
+
+fn check_bit(bit: usize, count: usize) -> Result<(), Diagnostic> {
+    if bit >= count {
+        return Err(kir_error(
+            "K003",
+            format!("KIR bit index {bit} is outside 0..{count}"),
+        ));
+    }
+    Ok(())
+}
+
+fn kir_error(code: &'static str, message: impl Into<String>) -> Diagnostic {
+    Diagnostic::new(code, message, 1, 1)
+}
+
+pub fn canonical_text(program: &KirProgram) -> String {
+    serialize(program).expect("compiler-generated KIR must be valid")
 }

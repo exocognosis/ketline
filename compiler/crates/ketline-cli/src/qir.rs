@@ -123,7 +123,10 @@ impl BodyEmitter {
     fn operations(&mut self, operations: &[KirOperation], output: &mut String) {
         for operation in operations {
             match operation {
-                KirOperation::Gate { gate, qubits } => {
+                KirOperation::Allocate { .. }
+                | KirOperation::Release { .. }
+                | KirOperation::Output { .. } => {}
+                KirOperation::Gate { gate, qubits, .. } => {
                     let arguments = qubits
                         .iter()
                         .map(|qubit| format!("%Qubit* inttoptr (i64 {qubit} to %Qubit*)"))
@@ -135,14 +138,14 @@ impl BodyEmitter {
                     )
                     .unwrap();
                 }
-                KirOperation::Measure { qubit, bit } => {
+                KirOperation::Measure { qubit, bit, .. } => {
                     writeln!(
                         output,
                         "  call void @__quantum__qis__m__body(%Qubit* inttoptr (i64 {qubit} to %Qubit*), %Result* inttoptr (i64 {bit} to %Result*))"
                     )
                     .unwrap();
                 }
-                KirOperation::Reset { qubit } => {
+                KirOperation::Reset { qubit, .. } => {
                     writeln!(
                         output,
                         "  call void @__quantum__qis__reset__body(%Qubit* inttoptr (i64 {qubit} to %Qubit*))"
@@ -153,6 +156,7 @@ impl BodyEmitter {
                     condition,
                     then_branch,
                     else_branch,
+                    ..
                 } => self.if_operation(*condition, then_branch, else_branch, output),
             }
         }
@@ -235,6 +239,9 @@ impl Features {
                     self.collect(then_branch);
                     self.collect(else_branch);
                 }
+                KirOperation::Allocate { .. }
+                | KirOperation::Release { .. }
+                | KirOperation::Output { .. } => {}
             }
         }
     }

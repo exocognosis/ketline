@@ -16,9 +16,17 @@ pub struct BackendProfile {
     pub schema: String,
     pub id: String,
     pub version: String,
+    pub kir: KirSupport,
     pub runtime: Runtime,
     pub output: Output,
     pub capabilities: Capabilities,
+}
+
+#[derive(Debug, Clone, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct KirSupport {
+    pub major: u32,
+    pub max_minor: u32,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -124,6 +132,18 @@ impl LoadedProfile {
         let mut decisions = Vec::new();
 
         decisions.push(decision(
+            "kir_version",
+            &format!("{}.{}", program.version.major, program.version.minor),
+            &format!(
+                "major={},max_minor={}",
+                self.profile.kir.major, self.profile.kir.max_minor
+            ),
+            program.version.major == self.profile.kir.major
+                && program.version.minor <= self.profile.kir.max_minor,
+            true,
+        ));
+
+        decisions.push(decision(
             "output_format",
             requested_format,
             &self.profile.output.format,
@@ -215,6 +235,9 @@ impl Requirements {
                     self.collect(then_branch);
                     self.collect(else_branch);
                 }
+                KirOperation::Allocate { .. }
+                | KirOperation::Release { .. }
+                | KirOperation::Output { .. } => {}
             }
         }
     }
@@ -297,7 +320,15 @@ fn decision(
 }
 
 fn failed_diagnostic(decision: &CapabilityDecision) -> Diagnostic {
-    let (code, message) = if decision.capability == "output_format" {
+    let (code, message) = if decision.capability == "kir_version" {
+        (
+            "B018",
+            format!(
+                "backend profile KIR range `{}` does not support KIR `{}`",
+                decision.profile_value, decision.requirement
+            ),
+        )
+    } else if decision.capability == "output_format" {
         (
             "B012",
             format!(

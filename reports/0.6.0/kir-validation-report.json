@@ -1,0 +1,133 @@
+{
+  "compatibility": {
+    "compatible_minor": {
+      "status": "passed",
+      "version": "1.1"
+    },
+    "invalid_reference": {
+      "expected_code": "K003",
+      "status": "passed"
+    },
+    "unknown_major": {
+      "expected_code": "K001",
+      "status": "passed"
+    },
+    "unsafe_release": {
+      "expected_code": "S002",
+      "status": "passed"
+    }
+  },
+  "compiler_version": "ketline 0.6.0",
+  "determinism": {
+    "programs": [
+      {
+        "kir_sha256": "8b98d7e7bcd7957eb59fb55c38fa8239cf2bdc174c6170264b23df04228a2866",
+        "repetitions": 10,
+        "source": "01-bell-pair.ket",
+        "status": "passed"
+      },
+      {
+        "kir_sha256": "fe96a772b3bb022f8d1dcdff24008c2bb86cebf9e90dbada87b25436f2fabff0",
+        "repetitions": 10,
+        "source": "11-operation-calls.ket",
+        "status": "passed"
+      },
+      {
+        "kir_sha256": "ad52fceecf99f2caa465a485f9c737e48b7a0e70324dabeaeef8bdab8bef5b59",
+        "repetitions": 10,
+        "source": "12-qubit-return.ket",
+        "status": "passed"
+      },
+      {
+        "kir_sha256": "4b1f4f9b0c93752be39d25a3f28b592b95a0fe894f3af34f7fee586b25bd40be",
+        "repetitions": 10,
+        "source": "13-array-loop.ket",
+        "status": "passed"
+      }
+    ],
+    "status": "passed"
+  },
+  "kir_version": "1.0",
+  "programs": [
+    {
+      "kir_sha256": "8b98d7e7bcd7957eb59fb55c38fa8239cf2bdc174c6170264b23df04228a2866",
+      "source": "01-bell-pair.ket",
+      "source_sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "08fcff4c6c29ae395d8d4af4ab5c9e8b94a70cdc7ad04c2ea6c9c62d00148392",
+      "source": "02-teleportation.ket",
+      "source_sha256": "380986b76c8838a06eedaaa5ae7fbc2703bcedcced58c0b4a3bc45d5f5ae62c2",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "dcccdbec74676009866a288d9372abb1357ca62c4b278ebc00f1fb051045ffa0",
+      "source": "03-logical-x.ket",
+      "source_sha256": "7fef62cfeed26a88f1d963a6dd406a9146fd847ebec297e17ca6a08cded30fa9",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "9938ab56922709dcc035ff1db6c71530d254e892e5c22624ae11dcf9401e16bb",
+      "source": "04-reset-release.ket",
+      "source_sha256": "c2537885c6633fa37aff55153065f8b66f6ee0827ce974b00d9aab52eeca34ff",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "5e7aa0991be0fddd242d1c97d3e38114511fbf61decd663d936639ec825e103b",
+      "source": "05-single-measure.ket",
+      "source_sha256": "b23d1a38664309210567e021f5ccf9e098a347df9f7d5f94341b36f0ade13763",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "235f92b037ce3f02d415a16337779cc0a688ce12af246bdb4151a95a93d79007",
+      "source": "06-conditional-x.ket",
+      "source_sha256": "e45c9799d2f51c146c88c06a8dcad8ebf4db33f79186f1849df02d5e9801eeb9",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "41b9a05259c65f446e877952702ff4f8d8477cbddae627636a09ae7b62bae4e1",
+      "source": "07-zero-release.ket",
+      "source_sha256": "e6c5c075c6ccef9de6b7da72609ac5a30a90736060dab3fce04be7c4f4ecfb4c",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "089ddb2de1dac1b43ff7ed3626b938373adb8249452adaa07b6d177147675b5c",
+      "source": "08-independent-qubits.ket",
+      "source_sha256": "964a6874c03e356d1ca9c4fb083cf03505f6ba4fb0deb6769b7cdd781391597e",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "269e5555af3f4013b7887523e78bf03a97915e32e6244301d245ad501fdb5ddb",
+      "source": "09-phase-chain.ket",
+      "source_sha256": "8c2e4e70b56e27b974cdbd2a2bc9c226f00c8d90c2503e0dc7b1708ac0f0a742",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "4b1da486e92fd0d98f45be93730195a7fcbab890378d6e366eabb1d9a7ea5186",
+      "source": "10-conditional-else.ket",
+      "source_sha256": "d280f2180aeb9df5d19c698884771ee343b65659fc5986c38f6b640d59ff2a2b",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "fe96a772b3bb022f8d1dcdff24008c2bb86cebf9e90dbada87b25436f2fabff0",
+      "source": "11-operation-calls.ket",
+      "source_sha256": "4310ad57073f3d1e6702a0a0bcddb6b831ebfa7d039ad9620965dd82de26a1d8",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "ad52fceecf99f2caa465a485f9c737e48b7a0e70324dabeaeef8bdab8bef5b59",
+      "source": "12-qubit-return.ket",
+      "source_sha256": "70ac16aff472fa5c9cdb660ae00bf4cc5ebe8ef730cc33c95218e531cedf735f",
+      "status": "passed"
+    },
+    {
+      "kir_sha256": "4b1f4f9b0c93752be39d25a3f28b592b95a0fe894f3af34f7fee586b25bd40be",
+      "source": "13-array-loop.ket",
+      "source_sha256": "0b9a77cfc96b0fcc1bbcda1af5132427c307483bed70ce712978a30328e0c048",
+      "status": "passed"
+    }
+  ],
+  "schema": "ketline.kir-validation.v1",
+  "status": "passed"
+}

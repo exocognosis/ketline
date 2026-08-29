@@ -80,6 +80,35 @@ fn run() -> Result<(), String> {
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
             print!("{}", ketline::report::json(&program, &analysis));
         }
+        "enforce-estimate" => {
+            let output = option_value(&args[2..], "--output").map(PathBuf::from);
+            let policy_path = required_policy(&args[2..])?;
+            reject_unknown_options(&args[2..], &["--policy", "--output"])?;
+            let policy_contents = fs::read_to_string(&policy_path).map_err(|error| {
+                format!(
+                    "R010: cannot read `{}`: {error} at 1:1",
+                    policy_path.display()
+                )
+            })?;
+            let policy = ketline::resource_policy::LoadedResourcePolicy::from_json(
+                evidence_path(&policy_path),
+                &policy_contents,
+            )
+            .map_err(|diagnostic| diagnostic.to_string())?;
+            let report = policy
+                .evaluate(&evidence_path(Path::new(source_path)), &source)
+                .map_err(|diagnostic| diagnostic.to_string())?;
+            let encoded = serde_json::to_string_pretty(&report)
+                .map_err(|error| format!("cannot encode resource-policy report: {error}"))?
+                + "\n";
+            if let Some(path) = output {
+                fs::write(&path, encoded)
+                    .map_err(|error| format!("cannot write `{}`: {error}", path.display()))?;
+                println!("wrote {}", path.display());
+            } else {
+                print!("{encoded}");
+            }
+        }
         "validate-kir" => {
             reject_unknown_options(&args[2..], &[])?;
             let program = ketline::kir::parse(&source).map_err(|error| error.to_string())?;
@@ -93,15 +122,23 @@ fn run() -> Result<(), String> {
             let output = option_value(&args[2..], "--output").map(PathBuf::from);
             let model_path = option_value(&args[2..], "--model").map(PathBuf::from);
             let estimator_path = option_value(&args[2..], "--estimator-report").map(PathBuf::from);
+            let policy_path = option_value(&args[2..], "--policy").map(PathBuf::from);
             let profile_path = required_profile(&args[2..])?;
             reject_unknown_options(
                 &args[2..],
-                &["--output", "--model", "--estimator-report", "--profile"],
+                &[
+                    "--output",
+                    "--model",
+                    "--estimator-report",
+                    "--policy",
+                    "--profile",
+                ],
             )?;
             let profile = load_profile(&profile_path)?;
             let (program, analysis) = ketline::check_source(&source).map_err(format_diagnostics)?;
             let model_contents = read_optional(&model_path)?;
             let estimator_contents = read_optional(&estimator_path)?;
+            let policy_contents = read_optional(&policy_path)?;
             let model =
                 model_path
                     .as_ref()
@@ -117,14 +154,25 @@ fn run() -> Result<(), String> {
                     path: evidence_path(path),
                     contents: contents.to_string(),
                 });
+            let policy =
+                policy_path
+                    .as_ref()
+                    .zip(policy_contents.as_deref())
+                    .map(|(path, contents)| ketline::evidence::ExternalEvidence {
+                        path: evidence_path(path),
+                        contents: contents.to_string(),
+                    });
             let evidence = ketline::evidence::generate(
                 &evidence_path(Path::new(source_path)),
                 &source,
                 &program,
                 &analysis,
                 &profile,
-                model,
-                estimator,
+                ketline::evidence::ExternalInputs {
+                    model,
+                    estimator_report: estimator,
+                    resource_policy: policy,
+                },
             )
             .map_err(|diagnostic| diagnostic.to_string())?;
             if let Some(path) = output {
@@ -184,6 +232,12 @@ fn required_profile(args: &[String]) -> Result<PathBuf, String> {
         .ok_or_else(|| "B010: build requires `--profile <file>` at 1:1".to_string())
 }
 
+fn required_policy(args: &[String]) -> Result<PathBuf, String> {
+    option_value(args, "--policy")
+        .map(PathBuf::from)
+        .ok_or_else(|| "R010: enforce-estimate requires `--policy <file>` at 1:1".to_string())
+}
+
 fn load_profile(path: &Path) -> Result<ketline::profile::LoadedProfile, String> {
     let mut profile =
         ketline::profile::LoadedProfile::load(path).map_err(|error| error.to_string())?;
@@ -212,6 +266,7 @@ ketline build <file> [--emit kir] [--output <file>]\n  \
 ketline build <file> --profile <file> --emit openqasm3|qir [--output <file>]\n  \
 ketline validate-kir <file>\n  \
 ketline resources <file>\n  \
-ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--output <file>]\n"
+ketline enforce-estimate <estimate-report> --policy <file> [--output <file>]\n  \
+ketline evidence <file> --profile <file> [--model <file>] [--estimator-report <file>] [--policy <file>] [--output <file>]\n"
     );
 }

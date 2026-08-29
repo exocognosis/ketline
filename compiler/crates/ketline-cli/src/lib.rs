@@ -9,6 +9,7 @@ pub mod parser;
 pub mod profile;
 pub mod qir;
 pub mod report;
+pub mod resource_policy;
 pub mod semantics;
 
 use analyze::{analyze, Analysis};

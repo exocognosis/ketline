@@ -13,6 +13,7 @@
 | D-007 | Error-correction model | Microsoft QDK `qdk.qre` | Pinned integration test | Completed in 0.2 |
 | D-008 | Project license | Unresolved | Project intent and dependency review | After Gate 0 |
 | D-009 | Backend capability source | Versioned JSON profiles | Fail-closed conformance tests | Completed in 0.3 |
+| D-010 | Estimated-resource policy | Versioned JSON bound to model hash | Boundary and determinism tests | Completed in 0.6 |
 
 ## Risk register
 
@@ -86,3 +87,12 @@ gate, reset, measurement, adaptive-control, or logical-qubit semantics.
 
 Review condition: KIR 1.0 adds a requirement that profile version 1 cannot
 represent.
+
+### A-007: Bind estimate policies to model hashes
+
+Decision: Bind each estimated-resource policy to one exact model SHA-256 hash.
+
+Reason: A model change can change every estimated value. The compiler must not
+apply an approval limit to an unapproved model.
+
+Review condition: A future policy schema supports an approved set of models.

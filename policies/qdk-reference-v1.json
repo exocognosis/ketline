@@ -1,0 +1,17 @@
+{
+  "estimator": {
+    "interface": "qdk.qre",
+    "model_sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34",
+    "package": "qdk"
+  },
+  "id": "qdk-reference-budget",
+  "limits": {
+    "error": 1e-09,
+    "physical_qubits": 966,
+    "runtime_ns": 9000
+  },
+  "schema": "ketline.estimated-resource-policy.v1",
+  "selection": "first",
+  "unknown_value": "reject",
+  "version": "1.0.0"
+}

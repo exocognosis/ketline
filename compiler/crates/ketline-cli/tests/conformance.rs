@@ -290,14 +290,17 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         &program,
         &analysis,
         &profile,
-        Some(ketline::evidence::ExternalEvidence {
-            path: "models/test.json".to_string(),
-            contents: model_contents.to_string(),
-        }),
-        Some(ketline::evidence::ExternalEvidence {
-            path: "reports/test.json".to_string(),
-            contents: estimator_contents.clone(),
-        }),
+        ketline::evidence::ExternalInputs {
+            model: Some(ketline::evidence::ExternalEvidence {
+                path: "models/test.json".to_string(),
+                contents: model_contents.to_string(),
+            }),
+            estimator_report: Some(ketline::evidence::ExternalEvidence {
+                path: "reports/test.json".to_string(),
+                contents: estimator_contents.clone(),
+            }),
+            resource_policy: None,
+        },
     )
     .expect("generate evidence");
     let repeated = ketline::evidence::generate(
@@ -306,14 +309,17 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         &program,
         &analysis,
         &profile,
-        Some(ketline::evidence::ExternalEvidence {
-            path: "models/test.json".to_string(),
-            contents: model_contents.to_string(),
-        }),
-        Some(ketline::evidence::ExternalEvidence {
-            path: "reports/test.json".to_string(),
-            contents: estimator_contents,
-        }),
+        ketline::evidence::ExternalInputs {
+            model: Some(ketline::evidence::ExternalEvidence {
+                path: "models/test.json".to_string(),
+                contents: model_contents.to_string(),
+            }),
+            estimator_report: Some(ketline::evidence::ExternalEvidence {
+                path: "reports/test.json".to_string(),
+                contents: estimator_contents,
+            }),
+            resource_policy: None,
+        },
     )
     .expect("repeat evidence");
     assert_eq!(report, repeated);
@@ -336,7 +342,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         );
     }
     assert_eq!(value["passes"].as_array().unwrap().len(), 8);
-    assert_eq!(value["schema"], "ketline.evidence-report.v4");
+    assert_eq!(value["schema"], "ketline.evidence-report.v5");
     assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
         pass["input"]["sha256"]
             .as_str()
@@ -372,11 +378,14 @@ fn evidence_rejects_a_mismatched_estimator() {
         &program,
         &analysis,
         &profile,
-        None,
-        Some(ketline::evidence::ExternalEvidence {
-            path: "reports/mismatch.json".to_string(),
-            contents: "{\"status\":\"passed\",\"source\":{\"sha256\":\"wrong\"},\"qir\":{\"sha256\":\"wrong\"}}".to_string(),
-        }),
+        ketline::evidence::ExternalInputs {
+            model: None,
+            estimator_report: Some(ketline::evidence::ExternalEvidence {
+                path: "reports/mismatch.json".to_string(),
+                contents: "{\"status\":\"passed\",\"source\":{\"sha256\":\"wrong\"},\"qir\":{\"sha256\":\"wrong\"}}".to_string(),
+            }),
+            resource_policy: None,
+        },
     )
     .expect_err("mismatched evidence must fail");
     assert_eq!(error.code, "A003");

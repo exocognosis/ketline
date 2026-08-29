@@ -11,8 +11,10 @@
   "factory": {
     "kind": "RoundBasedFactory"
   },
+  "id": "qdk-gate-based-reference",
   "max_error": 0.01,
   "provider": "Microsoft QDK qdk.qre",
   "qdk_version": "1.31.0",
-  "schema": "ketline.qdk-resource-model.v1"
+  "schema": "ketline.qdk-resource-model.v1",
+  "version": "1.0.0"
 }

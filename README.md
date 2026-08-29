@@ -6,13 +6,15 @@ specific design thesis:
 > A quantum language can detect invalid qubit use and expose fault-tolerant
 > resource costs before it sends a program to a quantum backend.
 
-Version 0.5 implements a Rust compiler, linear qubit checks, declared effects,
+Version 0.6 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
 estimation. KIR 1.0 has deterministic JSON, compatibility rules, source spans,
 and an executable ownership and effect model. Typed operations, non-recursive
 calls, fixed collections, and bounded loops expand before analysis. Versioned
 backend profiles reject unsupported KIR requirements before output generation.
+Versioned resource policies reject estimates above approved physical-qubit,
+runtime, and error limits before execution.
 
 ## Proposed language properties
 
@@ -43,11 +45,13 @@ them.
 - [Version 0.3 specification](spec/ketline-0.3.md): profiled build and evidence rules
 - [Version 0.4 specification](spec/ketline-0.4.md): KIR and semantic-model rules
 - [Version 0.5 specification](spec/ketline-0.5.md): operations and source-expansion rules
+- [Version 0.6 specification](spec/ketline-0.6.md): estimated-resource enforcement
+- [Estimated resource policy v1](spec/estimated-resource-policy-v1.md): policy schema and diagnostics
 - [KIR 1.0 specification](spec/kir-1.0.md): schema, compatibility, and semantics
 - [Backend profile v1](spec/backend-profile-v1.md): capability schema and diagnostics
 - [Benchmark report](docs/benchmark-report.md): Qiskit comparison and simulation
 - [Known limitations](docs/known-limitations.md): unsupported features and proof boundaries
-- [KIR 1.0 validation report](reports/0.5.0/kir-validation-report.json): version and semantic checks
+- [Version 0.6 estimate validation](reports/0.6.0/estimate-validation-report.json): two-model determinism and policy results
 
 ## Quick start
 
@@ -114,6 +118,21 @@ the model limit and the source `logical_error` target.
 .venv/bin/python tools/estimate_qdk.py examples/03-logical-x.ket
 ```
 
+Enforce the reference estimated-resource policy:
+
+```sh
+.venv/bin/python tools/estimate_qdk.py examples/03-logical-x.ket \
+  --output build/logical-x-estimate.json
+./compiler/target/release/ketline enforce-estimate \
+  build/logical-x-estimate.json --policy policies/qdk-reference-v1.json
+```
+
+Run ten estimates for each checked-in model and compare their hashes:
+
+```sh
+.venv/bin/python tools/validate_estimates.py
+```
+
 Validate OpenQASM 3 on Qiskit Aer and QIR on QIR Runner:
 
 ```sh
@@ -123,13 +142,14 @@ Validate OpenQASM 3 on Qiskit Aer and QIR on QIR Runner:
 Build one hash-linked evidence report:
 
 ```sh
-.venv/bin/python tools/build_evidence.py examples/01-bell-pair.ket \
-  --output build/bell-evidence.json
+.venv/bin/python tools/build_evidence.py examples/03-logical-x.ket \
+  --profile profiles/qdk-qre-qir-v1.json \
+  --output build/logical-x-evidence.json
 ```
 
 ## Initial success condition
 
-The version 0.5 prototype:
+The version 0.6 prototype:
 
 1. Rejects invalid qubit ownership and effect use at compile time.
 2. Compiles valid programs to OpenQASM 3 and QIR 1.0.
@@ -142,6 +162,9 @@ The version 0.5 prototype:
 9. Records the input and output hash of each compiler pass.
 10. Checks typed non-recursive calls and qubit ownership transfers.
 11. Expands fixed collections and bounded loops before resource analysis.
+12. Enforces three estimated-resource limits with stable diagnostics.
+13. Reproduces QDK estimates under two versioned model profiles.
+14. Records policy hashes and all estimate decisions in evidence-report v5.
 
 The checked-in reports record the exact validation results.
 

@@ -5,11 +5,18 @@ use crate::analyze::Analysis;
 use crate::ast::Program;
 use crate::diagnostic::Diagnostic;
 use crate::profile::LoadedProfile;
+use crate::resource_policy::LoadedResourcePolicy;
 use crate::{emit, kir, qir};
 
 pub struct ExternalEvidence {
     pub path: String,
     pub contents: String,
+}
+
+pub struct ExternalInputs {
+    pub model: Option<ExternalEvidence>,
+    pub estimator_report: Option<ExternalEvidence>,
+    pub resource_policy: Option<ExternalEvidence>,
 }
 
 pub fn generate(
@@ -18,13 +25,21 @@ pub fn generate(
     program: &Program,
     analysis: &Analysis,
     profile: &LoadedProfile,
-    model: Option<ExternalEvidence>,
-    estimator_report: Option<ExternalEvidence>,
+    external: ExternalInputs,
 ) -> Result<String, Diagnostic> {
+    let ExternalInputs {
+        model,
+        estimator_report,
+        resource_policy,
+    } = external;
     let lowered = kir::lower_qir(program)?;
     let canonical_kir = kir::canonical_text(&lowered);
     let capability_decisions = profile.validate(&lowered, &profile.profile.output.format)?;
-    let openqasm3 = emit::openqasm3(program)?;
+    let openqasm3 = match emit::openqasm3(program) {
+        Ok(output) => Some(output),
+        Err(_) if profile.profile.output.format == "qir" => None,
+        Err(error) => return Err(error),
+    };
     let qir = qir::emit(program)?;
 
     let contracts = analysis
@@ -75,18 +90,36 @@ pub fn generate(
         serde_json::to_string(&capability_decisions).expect("capability decisions must serialize");
     let capability_hash = sha256(capability_text.as_bytes());
     let kir_hash = sha256(canonical_kir.as_bytes());
-    let openqasm3_hash = sha256(openqasm3.as_bytes());
+    let openqasm3_hash = openqasm3.as_ref().map(|output| sha256(output.as_bytes()));
     let qir_hash = sha256(qir.as_bytes());
-    let model_json = model.map(parse_external_json).transpose()?;
-    let estimator_json = estimator_report.map(parse_external_json).transpose()?;
+    let model_json = model.as_ref().map(parse_external_json).transpose()?;
+    let estimator_json = estimator_report
+        .as_ref()
+        .map(parse_external_json)
+        .transpose()?;
     validate_estimator(
         estimator_json.as_ref(),
         model_json.as_ref(),
         &source_hash,
         &qir_hash,
     )?;
+    let policy_json = match (resource_policy.as_ref(), estimator_report.as_ref()) {
+        (Some(policy), Some(estimator)) => {
+            let loaded = LoadedResourcePolicy::from_json(policy.path.clone(), &policy.contents)?;
+            Some(loaded.evaluate(&estimator.path, &estimator.contents)?)
+        }
+        (Some(_), None) => {
+            return Err(Diagnostic::new(
+                "R012",
+                "a resource policy requires an estimator report",
+                1,
+                1,
+            ));
+        }
+        (None, _) => None,
+    };
 
-    let passes = vec![
+    let mut passes = vec![
         pass(
             "parse",
             "source",
@@ -130,13 +163,6 @@ pub fn generate(
             &capability_hash,
         ),
         pass(
-            "openqasm3_emission",
-            "ketline-kir-1.0",
-            &kir_hash,
-            "openqasm3",
-            &openqasm3_hash,
-        ),
-        pass(
             "qir_emission",
             "ketline-kir-1.0",
             &kir_hash,
@@ -144,9 +170,37 @@ pub fn generate(
             &qir_hash,
         ),
     ];
+    if let Some(hash) = &openqasm3_hash {
+        passes.insert(
+            passes.len() - 1,
+            pass(
+                "openqasm3_emission",
+                "ketline-kir-1.0",
+                &kir_hash,
+                "openqasm3",
+                hash,
+            ),
+        );
+    }
+    if let Some(policy) = &policy_json {
+        let estimator_hash = estimator_json
+            .as_ref()
+            .and_then(|value| value.get("sha256"))
+            .and_then(Value::as_str)
+            .expect("policy evaluation requires estimator evidence");
+        let decisions_text = serde_json::to_string(&policy["decisions"])
+            .expect("estimated resource decisions must serialize");
+        passes.push(pass(
+            "estimated_resource_policy",
+            "estimator_report",
+            estimator_hash,
+            "estimated_resource_decisions",
+            &sha256(decisions_text.as_bytes()),
+        ));
+    }
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v4",
+        "schema": "ketline.evidence-report.v5",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -190,17 +244,18 @@ pub fn generate(
                 "format": "ketline-kir-1.0",
                 "sha256": kir_hash
             },
-            "openqasm3": {
+            "openqasm3": openqasm3_hash.map(|hash| json!({
                 "format": "OpenQASM 3.0",
-                "sha256": openqasm3_hash
-            },
+                "sha256": hash
+            })),
             "qir": {
                 "format": "QIR 1.0 adaptive_profile textual LLVM IR",
                 "sha256": qir_hash
             }
         },
         "model": model_json,
-        "estimator": estimator_json
+        "estimator": estimator_json,
+        "estimated_resource_policy": policy_json
     });
     serde_json::to_string_pretty(&evidence)
         .map(|value| value + "\n")
@@ -217,7 +272,7 @@ fn pass(name: &str, input: &str, input_sha256: &str, output: &str, output_sha256
     })
 }
 
-fn parse_external_json(evidence: ExternalEvidence) -> Result<Value, Diagnostic> {
+fn parse_external_json(evidence: &ExternalEvidence) -> Result<Value, Diagnostic> {
     let value: Value = serde_json::from_str(&evidence.contents).map_err(|error| {
         Diagnostic::new(
             "A002",

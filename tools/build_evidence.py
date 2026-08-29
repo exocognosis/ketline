@@ -20,6 +20,9 @@ def main() -> None:
     parser.add_argument("source", type=Path)
     parser.add_argument("--model", type=Path, default=ROOT / "models/qdk-gate-based-v1.json")
     parser.add_argument(
+        "--policy", type=Path, default=ROOT / "policies/qdk-reference-v1.json"
+    )
+    parser.add_argument(
         "--profile",
         type=Path,
         default=ROOT / "profiles" / "qir-runner-adaptive-v1.json",
@@ -29,6 +32,7 @@ def main() -> None:
     source = args.source.resolve()
     model = args.model.resolve()
     profile = args.profile.resolve()
+    policy = args.policy.resolve()
     output = args.output.resolve()
 
     estimate = run_estimate(source, model)
@@ -54,6 +58,8 @@ def main() -> None:
                 str(profile),
                 "--estimator-report",
                 str(estimate_path),
+                "--policy",
+                str(policy),
                 "--output",
                 str(output),
             ],

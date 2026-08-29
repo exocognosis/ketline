@@ -2,8 +2,8 @@
 
 ## Execution status
 
-Phases 0 through 10 completed through the version 0.5 research prototype on
-2026-08-28. The release remains a research release. It does not make formal
+Phases 0 through 11 completed through the version 0.6 research prototype on
+2026-08-29. The release remains a research release. It does not make formal
 soundness or fault-tolerant hardware claims.
 
 ## Objective
@@ -289,8 +289,32 @@ Status: complete on 2026-08-29.
 
 Gate 10 passed locally.
 
+## Phase 11: Version 0.6 estimated-resource policies
+
+Status: complete on 2026-08-29.
+
+### Tasks
+
+- Define estimated physical-qubit, runtime, and error limits.
+- Bind each policy to an exact estimator-model hash.
+- Reject missing estimate values and model mismatches.
+- Add a second versioned QDK model profile.
+- Record policy hashes and all decisions in evidence-report v5.
+- Validate ten repeated estimates for both models.
+
+### Gate 11
+
+- Values below and equal to each limit pass.
+- Values above each limit fail before execution output is created.
+- Unknown required values and unknown policy schemas fail closed.
+- Both models estimate the same unchanged logical-X program.
+- Ten runs per model produce identical report and decision hashes.
+- Existing compiler and cross-backend gates pass.
+
+Gate 11 passed locally.
+
 ## Immediate backlog
 
-1. Add estimated-resource policies and unknown-value fail-closed behavior.
-2. Add a second versioned estimator model.
-3. Expand semantic-model comparison to the full negative conformance suite.
+1. Add evidence-report verification and runtime-result hashes.
+2. Expand semantic-model comparison to the full negative conformance suite.
+3. Add the remaining 1.0 structural resource kinds and scale tests.

@@ -1,6 +1,6 @@
 # Known limitations
 
-This document applies to the Ketline 0.5 research prototype.
+This document applies to the Ketline 0.6 research prototype.
 
 ## Language limits
 
@@ -39,8 +39,12 @@ This document applies to the Ketline 0.5 research prototype.
 - Branch gate counts include the instructions in both branches.
 - Circuit depth is a conservative upper bound.
 - Fault-tolerance estimates use Microsoft QDK `qdk.qre` 1.31.0.
-- The checked-in model selects `GateBased`, `SurfaceCode`, and
+- The two checked-in models select `GateBased`, `SurfaceCode`, and
   `RoundBasedFactory` parameters.
+- The models are two parameter profiles for one QDK estimator. They are not
+  independent estimator engines.
+- Estimated-resource policies limit physical qubits, runtime, and error only.
+- A policy selects the first row after deterministic estimate sorting.
 - The QDK integration is tested. Its estimates are not hardware measurements.
 - Resource reports do not guarantee hardware availability or performance.
 
@@ -75,6 +79,8 @@ The test results support these claims:
 - The QDK estimator consumes Ketline QIR and honors the source error target.
 - Evidence reports reject mismatched source, QIR, and model hashes.
 - Unknown profiles and unsupported capabilities fail before output generation.
+- Estimated-resource policies reject unknown or over-limit values before
+  execution.
 
 The results do not support claims of formal correctness, fault tolerance,
 quantum advantage, research novelty, production readiness, or hardware

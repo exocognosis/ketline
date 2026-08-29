@@ -43,23 +43,33 @@ Status date: 2026-08-29
 - Added bounded loops with a 1,024-iteration limit and static unrolling.
 - Added source-expansion decisions and hashes to evidence-report v4.
 - Added call, qubit-return, and fixed-collection loop examples.
+- Added versioned estimated-resource policies for physical qubits, runtime, and
+  estimated error.
+- Added fail-closed diagnostics `R010` through `R016` for policy, estimate, and
+  model failures.
+- Added a conservative QDK model profile and bound both policies to exact model
+  hashes.
+- Added ten-run, two-model estimate and policy-decision validation.
+- Added policy hashes, selected estimates, and ordered decisions to
+  evidence-report v5.
 
 ## Current state
 
-- Planning: complete through version 0.5
+- Planning: complete through version 0.6
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 0.5 prototype implemented
+- Compiler: version 0.6 prototype implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
 - Audit evidence: pass hashes, profile hash, and capability decisions implemented
-- Hardware validation: not started and not required for version 0.5
+- Estimated-resource enforcement: three limits pass with fail-closed behavior
+- Hardware validation: not started and not required for version 0.6
 
 ## Next action
 
-Add estimated-resource policies and a second versioned estimator model for
-version 0.6.
+Add the independent evidence verifier and runtime-result hashes for version
+0.7.
 
 ## Proof state
 

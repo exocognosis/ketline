@@ -27,7 +27,7 @@ jobs:
         run: python tools/validate_kir.py --output build/kir-validation-report.json
       - name: Validate cross-backend semantics
         run: python tools/validate_backends.py --output build/cross-backend-report.json
-      - name: Validate QDK resource estimate
-        run: python tools/estimate_qdk.py examples/03-logical-x.ket --output build/qdk-estimate.json
+      - name: Validate QDK models and resource policies
+        run: python tools/validate_estimates.py --output build/estimate-validation-report.json
       - name: Validate evidence report
-        run: python tools/build_evidence.py examples/01-bell-pair.ket --output build/bell-evidence.json
+        run: python tools/build_evidence.py examples/03-logical-x.ket --profile profiles/qdk-qre-qir-v1.json --output build/logical-x-evidence.json

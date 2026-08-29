@@ -69,6 +69,15 @@ source target is `1e-9`. The selected model uses a gate error rate of `1e-4`, a
 The estimator returned 966 physical qubits, 9,000 ns runtime, and estimated
 error `1.8e-11`. These values are model outputs. They are not hardware results.
 
+Version 0.6 adds a conservative model with a gate error rate of `1e-3`, a 200
+ns gate time, and a 1,000 ns measurement time. It returned 3,462 physical
+qubits, 34,000 ns runtime, and estimated error `1.8e-10` for the same source.
+
+Both models ran ten times. Each model produced one identical estimate-report
+hash and one identical policy-decision hash across its ten runs. The checked-in
+policies passed at their inclusive physical-qubit and runtime limits. These are
+model comparisons, not hardware measurements.
+
 ## Policy-check comparison
 
 The comparison seeded five violations of Ketline 0.1 policy:

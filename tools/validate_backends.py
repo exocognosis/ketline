@@ -137,6 +137,16 @@ def validate() -> dict[str, object]:
         teleport = by_name["02-teleportation.ket"][backend]
         if sum(count for bits, count in teleport.items() if bits[2] != "1"):
             raise AssertionError(f"{backend} produced an incorrect teleportation output")
+        for source, expected in [
+            ("26-phase-estimation.ket", "11"),
+            ("27-grover-two-qubit.ket", "11"),
+        ]:
+            counts = by_name[source][backend]
+            if counts != {expected: SHOTS}:
+                raise AssertionError(f"{backend} produced an incorrect result for {source}")
+        correction = by_name["28-repetition-code-correction.ket"][backend]
+        if any(bits[-3:] != "111" for bits in correction):
+            raise AssertionError(f"{backend} did not restore the repetition-code data bits")
 
     return {
         "schema": "ketline.cross-backend-conformance.v2",

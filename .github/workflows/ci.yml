@@ -37,10 +37,14 @@ jobs:
         run: python tools/validate_reference_suite.py --output build/reference-suite-validation-report.json
       - name: Compare negative checks with direct Qiskit construction
         run: python tools/compare_checks.py --output build/check-comparison-report.json
-      - name: Validate KIR 1.0
+      - name: Validate KIR 1.1
         run: python tools/validate_kir.py --output build/kir-validation-report.json
       - name: Validate cross-backend semantics
         run: python tools/validate_backends.py --output build/cross-backend-report.json
+      - name: Validate community workflow comparison
+        run: python tools/validate_community_comparison.py --output build/community-comparison-report.json
+      - name: Validate published estimate baseline
+        run: python tools/validate_estimate_baseline.py --output build/estimate-baseline-validation-report.json
       - name: Validate QDK models and resource policies
         run: python tools/validate_estimates.py --output build/estimate-validation-report.json
       - name: Build evidence reports
@@ -56,14 +60,14 @@ jobs:
       - name: Verify signed release evidence index
         run: |
           python tools/validate_release_index.py \
-            --index release/ketline-1.0.0-evidence-index.json \
-            --signature release/ketline-1.0.0-evidence-index.sig.json \
+            --index release/ketline-1.1.0-candidate-evidence-index.json \
+            --signature release/ketline-1.1.0-candidate-evidence-index.sig.json \
             --public-key release/ketline-release-v1-public.pem \
             --output build/release-index-verification-report.json
       - name: Validate release index tamper rejection
         run: |
           python tools/validate_release_index_tampering.py \
-            --index release/ketline-1.0.0-evidence-index.json \
-            --signature release/ketline-1.0.0-evidence-index.sig.json \
+            --index release/ketline-1.1.0-candidate-evidence-index.json \
+            --signature release/ketline-1.1.0-candidate-evidence-index.sig.json \
             --public-key release/ketline-release-v1-public.pem \
             --output build/release-index-tamper-validation-report.json

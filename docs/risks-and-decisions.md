@@ -129,6 +129,15 @@ Version 1.0 uses an all-rights-reserved evaluation license. This decision does
 not grant redistribution or modification rights. The owner can select an
 open-source license in a later explicit decision.
 
+## Version 1.1 license change
+
+Decision date: 2026-08-29.
+
+Version 1.1 uses Apache License 2.0. The license permits community use,
+modification, and distribution under its conditions. It includes explicit
+patent-license terms. Version 1.0 evidence remains an historical artifact of
+the earlier license decision.
+
 ## Release authentication
 
 Decision date: 2026-08-29.

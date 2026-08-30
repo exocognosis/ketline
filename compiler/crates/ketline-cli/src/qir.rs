@@ -66,9 +66,24 @@ fn emit_kir(program: &KirProgram) -> String {
 
     let features = Features::from_operations(&program.operations);
     output.push_str("declare void @__quantum__rt__initialize(i8*)\n\n");
-    for gate in ["h", "x", "z", "s", "t", "cx", "cz"] {
+    for gate in [
+        "h", "x", "y", "z", "s", "sdg", "t", "tdg", "rx", "ry", "rz", "cx", "cy", "cz",
+    ] {
         if features.gates.contains(gate) {
-            if matches!(gate, "cx" | "cz") {
+            if matches!(gate, "sdg" | "tdg") {
+                let base = gate.trim_end_matches("dg");
+                writeln!(
+                    output,
+                    "declare void @__quantum__qis__{base}__adj(%Qubit*)\n"
+                )
+                .unwrap();
+            } else if matches!(gate, "rx" | "ry" | "rz") {
+                writeln!(
+                    output,
+                    "declare void @__quantum__qis__{gate}__body(double, %Qubit*)\n"
+                )
+                .unwrap();
+            } else if matches!(gate, "cx" | "cy" | "cz") {
                 writeln!(
                     output,
                     "declare void @__quantum__qis__{gate}__body(%Qubit*, %Qubit*)\n"
@@ -126,15 +141,30 @@ impl BodyEmitter {
                 KirOperation::Allocate { .. }
                 | KirOperation::Release { .. }
                 | KirOperation::Output { .. } => {}
-                KirOperation::Gate { gate, qubits, .. } => {
-                    let arguments = qubits
+                KirOperation::Gate {
+                    gate,
+                    parameters,
+                    qubits,
+                    ..
+                } => {
+                    let mut arguments = parameters
                         .iter()
-                        .map(|qubit| format!("%Qubit* inttoptr (i64 {qubit} to %Qubit*)"))
-                        .collect::<Vec<_>>()
-                        .join(", ");
+                        .map(|parameter| format!("double {parameter}"))
+                        .collect::<Vec<_>>();
+                    arguments.extend(
+                        qubits
+                            .iter()
+                            .map(|qubit| format!("%Qubit* inttoptr (i64 {qubit} to %Qubit*)")),
+                    );
+                    let arguments = arguments.join(", ");
+                    let (intrinsic, variant) = match gate.as_str() {
+                        "sdg" => ("s", "adj"),
+                        "tdg" => ("t", "adj"),
+                        _ => (gate.as_str(), "body"),
+                    };
                     writeln!(
                         output,
-                        "  call void @__quantum__qis__{gate}__body({arguments})"
+                        "  call void @__quantum__qis__{intrinsic}__{variant}({arguments})"
                     )
                     .unwrap();
                 }
@@ -154,10 +184,11 @@ impl BodyEmitter {
                 }
                 KirOperation::If {
                     condition,
+                    expected,
                     then_branch,
                     else_branch,
                     ..
-                } => self.if_operation(*condition, then_branch, else_branch, output),
+                } => self.if_operation(*condition, *expected, then_branch, else_branch, output),
             }
         }
     }
@@ -165,6 +196,7 @@ impl BodyEmitter {
     fn if_operation(
         &mut self,
         condition: usize,
+        expected: bool,
         then_branch: &[KirOperation],
         else_branch: &[KirOperation],
         output: &mut String,
@@ -183,10 +215,15 @@ impl BodyEmitter {
             "  %var_{variable} = call i1 @__quantum__rt__read_result(%Result* inttoptr (i64 {condition} to %Result*))"
         )
         .unwrap();
+        let else_target = else_block.unwrap_or(continue_block);
+        let (true_target, false_target) = if expected {
+            (then_block, else_target)
+        } else {
+            (else_target, then_block)
+        };
         writeln!(
             output,
-            "  br i1 %var_{variable}, label %block_{then_block}, label %block_{}",
-            else_block.unwrap_or(continue_block)
+            "  br i1 %var_{variable}, label %block_{true_target}, label %block_{false_target}"
         )
         .unwrap();
         writeln!(output, "block_{then_block}:").unwrap();

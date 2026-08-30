@@ -1,0 +1,63 @@
+{
+  "kir": {
+    "format": "ketline-kir-1.1",
+    "sha256": "e509086ce820558aa8d107248c529c0a9eb743c633a0dfc62f952946b5078df3"
+  },
+  "models": [
+    {
+      "all_decisions_identical": true,
+      "all_report_hashes_identical": true,
+      "decision_sha256": "901ba455c326e5ed907390c5aa79914fd3c69ad99d5aac21712d726e714dc97d",
+      "estimate_report_sha256": "02db085ec898671a4eeab1d349e5d95ea8894a4b0ab334183d96802bce3bc571",
+      "model": {
+        "path": "models/qdk-gate-based-v1.json",
+        "sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34"
+      },
+      "policy": {
+        "path": "policies/qdk-reference-v1.json",
+        "sha256": "1908d92c4322aa89f7f4fb28445689982210b7af4f4a53d78be72458184ca9c4"
+      },
+      "selected_estimate": {
+        "classification": "estimated",
+        "error": 1.8000000000000002e-11,
+        "index": 0,
+        "physical_qubits": 966,
+        "runtime_ns": 9000,
+        "selection": "first"
+      }
+    },
+    {
+      "all_decisions_identical": true,
+      "all_report_hashes_identical": true,
+      "decision_sha256": "b13eb88323752405b9d2f67bc3b3baf333d298b5c451d7bf5c3d191e03a466ee",
+      "estimate_report_sha256": "376179777ebd395ae56462850df88737ed228988e24072754c982fc69f3368ff",
+      "model": {
+        "path": "models/qdk-gate-based-conservative-v1.json",
+        "sha256": "e8b006d13121f4b86da5fbb6a0eb5803335d15799d47e5ce21690e50ab165b7f"
+      },
+      "policy": {
+        "path": "policies/qdk-conservative-v1.json",
+        "sha256": "13d5f2a30c620c7e775e22e6f246a9880a5d319fb93bac8aa7af68e15b02b3eb"
+      },
+      "selected_estimate": {
+        "classification": "estimated",
+        "error": 1.8000000000000008e-10,
+        "index": 0,
+        "physical_qubits": 3462,
+        "runtime_ns": 34000,
+        "selection": "first"
+      }
+    }
+  ],
+  "qir": {
+    "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+    "sha256": "32c1700d41a5cac4244fb3805c773304cccad525d12de73747f13df2325f8b6f"
+  },
+  "repetitions_per_model": 10,
+  "schema": "ketline.estimate-validation.v1",
+  "source": {
+    "path": "examples/03-logical-x.ket",
+    "sha256": "7fef62cfeed26a88f1d963a6dd406a9146fd847ebec297e17ca6a08cded30fa9"
+  },
+  "status": "passed"
+}

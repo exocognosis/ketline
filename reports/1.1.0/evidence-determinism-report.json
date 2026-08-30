@@ -1,0 +1,15 @@
+{
+  "all_hashes_identical": true,
+  "evidence_sha256": "863ff004c2866bef49a12bda22a878a0ff1207350e659ac97e358e3c4b129922",
+  "repetitions": 10,
+  "runtime_result": {
+    "path": "reports/1.1.0/cross-backend-report.json",
+    "sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886"
+  },
+  "schema": "ketline.evidence-determinism.v1",
+  "source": {
+    "path": "examples/01-bell-pair.ket",
+    "sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f"
+  },
+  "status": "passed"
+}

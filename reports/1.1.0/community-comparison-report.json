@@ -1,0 +1,139 @@
+{
+  "error_case": {
+    "case": "operation after destructive measurement",
+    "guppy": {
+      "rejected": true,
+      "stage": "type_and_linearity_check"
+    },
+    "interpretation": "Acceptance by another workflow does not identify a defect. The workflows enforce different source semantics.",
+    "ketline": {
+      "diagnostic": "Q003",
+      "rejected": true,
+      "stage": "static_analysis"
+    },
+    "openqasm3": {
+      "rejected": false,
+      "stage": "representation_only"
+    },
+    "qiskit": {
+      "rejected": false,
+      "stage": "not_rejected"
+    },
+    "qsharp": {
+      "rejected": false,
+      "stage": "not_rejected"
+    }
+  },
+  "programs": [
+    {
+      "deterministic_artifacts": {
+        "openqasm3_sha256": "3c20d699f63fea618ed7d51104775577205d1e3858b5bb83dc3ba998a214c2dc",
+        "qir_sha256": "a53fc1c9e38b9d4031aa21fe7b144298087355bbd83f25778d57567a23421d46",
+        "repeated_hashes_identical": true
+      },
+      "expected": "11",
+      "resource_contract_enforcement": {
+        "ketline": "source_contract_enforced_before_emission",
+        "other_workflows": "no_equivalent_source_contract_tested"
+      },
+      "results": {
+        "direct_guppy": {
+          "11": 64
+        },
+        "direct_qiskit": {
+          "11": 64
+        },
+        "direct_qsharp": {
+          "11": 64
+        },
+        "ketline_openqasm3_qiskit_aer": {
+          "11": 64
+        },
+        "ketline_qir_runner": {
+          "11": 64
+        }
+      },
+      "shots": 64,
+      "source": "26-phase-estimation.ket",
+      "source_sha256": "e825093fefa240345ee4cb08214552bae06cbbc0f78a599fa0264f2fe57335a6",
+      "status": "passed"
+    },
+    {
+      "deterministic_artifacts": {
+        "openqasm3_sha256": "6314a3b8452516d3ae0204d752e432d3214088c798e2f9c4c494b4db412704c0",
+        "qir_sha256": "62109e7f710e5ae835360913058dd2df9c12198caf2313eaa96664508737b84a",
+        "repeated_hashes_identical": true
+      },
+      "expected": "11",
+      "resource_contract_enforcement": {
+        "ketline": "source_contract_enforced_before_emission",
+        "other_workflows": "no_equivalent_source_contract_tested"
+      },
+      "results": {
+        "direct_guppy": {
+          "11": 64
+        },
+        "direct_qiskit": {
+          "11": 64
+        },
+        "direct_qsharp": {
+          "11": 64
+        },
+        "ketline_openqasm3_qiskit_aer": {
+          "11": 64
+        },
+        "ketline_qir_runner": {
+          "11": 64
+        }
+      },
+      "shots": 64,
+      "source": "27-grover-two-qubit.ket",
+      "source_sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e",
+      "status": "passed"
+    },
+    {
+      "deterministic_artifacts": {
+        "openqasm3_sha256": "ecc50cc6f336dc751be97182465da40a1ad8933a9b39878f3e9fd2c8210846fd",
+        "qir_sha256": "a709f25b06fa465943114fb23970a14d5c36431824e6d1c72f6b4c0d30343afe",
+        "repeated_hashes_identical": true
+      },
+      "expected": "111",
+      "resource_contract_enforcement": {
+        "ketline": "source_contract_enforced_before_emission",
+        "other_workflows": "no_equivalent_source_contract_tested"
+      },
+      "results": {
+        "direct_guppy": {
+          "111": 64
+        },
+        "direct_qiskit": {
+          "11111": 64
+        },
+        "direct_qsharp": {
+          "111": 64
+        },
+        "ketline_openqasm3_qiskit_aer": {
+          "11111": 64
+        },
+        "ketline_qir_runner": {
+          "11111": 64
+        }
+      },
+      "shots": 64,
+      "source": "28-repetition-code-correction.ket",
+      "source_sha256": "f241ed68bf6fd01f1ce43a6953904510d4218f071dfd087f7726dbc4a1ffd6fc",
+      "status": "passed"
+    }
+  ],
+  "schema": "ketline.community-comparison.v1",
+  "scope": "Three small deterministic demonstrations and one source-semantics error. This is not a performance comparison.",
+  "seed": 4271,
+  "status": "passed",
+  "test_date": "2026-08-29",
+  "versions": {
+    "guppylang": "1.0.1",
+    "qiskit": "2.5.2",
+    "qiskit-aer": "0.17.2",
+    "qsharp": "1.31.0"
+  }
+}

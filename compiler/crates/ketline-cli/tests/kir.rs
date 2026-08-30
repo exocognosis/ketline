@@ -21,14 +21,14 @@ fn examples() -> Vec<PathBuf> {
 }
 
 #[test]
-fn all_examples_round_trip_through_kir_1_0() {
+fn all_examples_round_trip_through_kir_1_1() {
     for path in examples() {
         let source = fs::read_to_string(&path).expect("read example");
         let text = ketline::build_kir(&source)
             .unwrap_or_else(|errors| panic!("{} failed: {errors:#?}", path.display()));
         let parsed = ketline::kir::parse(&text).expect("parse KIR");
         assert_eq!(parsed.version.major, 1);
-        assert_eq!(parsed.version.minor, 0);
+        assert_eq!(parsed.version.minor, 1);
         assert_eq!(
             ketline::kir::serialize(&parsed).expect("serialize KIR"),
             text
@@ -67,14 +67,25 @@ fn unknown_major_version_fails_closed() {
 }
 
 #[test]
-fn compatible_minor_version_loads() {
+fn earlier_minor_version_loads() {
     let source = fs::read_to_string(repository_root().join("examples/01-bell-pair.ket"))
         .expect("read example");
     let mut value: serde_json::Value =
         serde_json::from_str(&ketline::build_kir(&source).expect("build KIR")).expect("parse JSON");
-    value["version"]["minor"] = 1.into();
+    value["version"]["minor"] = 0.into();
     let parsed = ketline::kir::parse(&value.to_string()).expect("minor must load");
-    assert_eq!(parsed.version.minor, 1);
+    assert_eq!(parsed.version.minor, 0);
+}
+
+#[test]
+fn unknown_minor_version_fails_closed() {
+    let source = fs::read_to_string(repository_root().join("examples/01-bell-pair.ket"))
+        .expect("read example");
+    let mut value: serde_json::Value =
+        serde_json::from_str(&ketline::build_kir(&source).expect("build KIR")).expect("parse JSON");
+    value["version"]["minor"] = 2.into();
+    let error = ketline::kir::parse(&value.to_string()).expect_err("minor must fail");
+    assert_eq!(error.code, "K001");
 }
 
 #[test]

@@ -7,7 +7,7 @@ use crate::diagnostic::Diagnostic;
 
 pub const KIR_SCHEMA: &str = "ketline.kir.v1";
 pub const KIR_MAJOR: u32 = 1;
-pub const KIR_MINOR: u32 = 0;
+pub const KIR_MINOR: u32 = 1;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -65,6 +65,8 @@ pub enum KirOperation {
     },
     Gate {
         gate: String,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        parameters: Vec<String>,
         qubits: Vec<usize>,
         source: SourceSpan,
     },
@@ -88,10 +90,20 @@ pub enum KirOperation {
     },
     If {
         condition: usize,
+        #[serde(default = "default_true", skip_serializing_if = "is_true")]
+        expected: bool,
         then_branch: Vec<KirOperation>,
         else_branch: Vec<KirOperation>,
         source: SourceSpan,
     },
+}
+
+fn default_true() -> bool {
+    true
+}
+
+fn is_true(value: &bool) -> bool {
+    *value
 }
 
 pub fn lower_physical(program: &Program) -> Result<KirProgram, Diagnostic> {
@@ -229,8 +241,13 @@ impl Lowerer {
                 StatementKind::Copy { .. }
                 | StatementKind::Move { .. }
                 | StatementKind::AssertType { .. } => {}
-                StatementKind::Gate { gate, qubits } => operations.push(KirOperation::Gate {
+                StatementKind::Gate {
+                    gate,
+                    parameters,
+                    qubits,
+                } => operations.push(KirOperation::Gate {
                     gate: gate.clone(),
+                    parameters: parameters.clone(),
                     qubits: qubits.iter().map(|name| self.qubits[name]).collect(),
                     source,
                 }),
@@ -264,6 +281,7 @@ impl Lowerer {
                 }
                 StatementKind::If {
                     condition,
+                    expected,
                     then_branch,
                     else_branch,
                 } => {
@@ -271,6 +289,7 @@ impl Lowerer {
                     let else_branch = self.statements(else_branch)?;
                     operations.push(KirOperation::If {
                         condition: self.bits[condition],
+                        expected: *expected,
                         then_branch,
                         else_branch,
                         source,
@@ -309,6 +328,15 @@ pub fn validate(program: &KirProgram) -> Result<(), Diagnostic> {
             format!(
                 "unsupported KIR major version {}; expected {}",
                 program.version.major, KIR_MAJOR
+            ),
+        ));
+    }
+    if program.version.minor > KIR_MINOR {
+        return Err(kir_error(
+            "K001",
+            format!(
+                "unsupported KIR minor version {}; maximum supported minor version is {}",
+                program.version.minor, KIR_MINOR
             ),
         ));
     }
@@ -354,16 +382,40 @@ fn validate_operations(
             KirOperation::Allocate { qubit, .. }
             | KirOperation::Reset { qubit, .. }
             | KirOperation::Release { qubit, .. } => check_qubit(*qubit, qubit_count)?,
-            KirOperation::Gate { gate, qubits, .. } => {
+            KirOperation::Gate {
+                gate,
+                parameters,
+                qubits,
+                ..
+            } => {
                 let expected = match gate.as_str() {
-                    "h" | "x" | "y" | "z" | "s" | "sdg" | "t" | "tdg" => 1,
-                    "cx" | "cy" | "cz" | "swap" => 2,
+                    "h" | "x" | "y" | "z" | "s" | "sdg" | "t" | "tdg" | "rx" | "ry" | "rz" => 1,
+                    "cx" | "cy" | "cz" => 2,
                     _ => return Err(kir_error("K004", format!("unknown KIR gate `{gate}`"))),
                 };
                 if qubits.len() != expected {
                     return Err(kir_error(
                         "K004",
                         format!("KIR gate `{gate}` requires {expected} qubit(s)"),
+                    ));
+                }
+                let expected_parameters = if matches!(gate.as_str(), "rx" | "ry" | "rz") {
+                    1
+                } else {
+                    0
+                };
+                if parameters.len() != expected_parameters
+                    || parameters.iter().any(|value| {
+                        value
+                            .parse::<f64>()
+                            .map_or(true, |value| !value.is_finite())
+                    })
+                {
+                    return Err(kir_error(
+                        "K004",
+                        format!(
+                            "KIR gate `{gate}` requires {expected_parameters} finite numeric parameter(s)"
+                        ),
                     ));
                 }
                 let mut unique = BTreeSet::new();

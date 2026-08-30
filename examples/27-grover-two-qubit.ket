@@ -1,0 +1,23 @@
+entry operation grover_two_qubit
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 8, gates <= 12, measurements <= 2)
+{
+    let q0 = allocate();
+    let q1 = allocate();
+    h(q0);
+    h(q1);
+    cz(q0, q1);
+    h(q0);
+    h(q1);
+    x(q0);
+    x(q1);
+    cz(q0, q1);
+    x(q0);
+    x(q1);
+    h(q0);
+    h(q1);
+    let r0 = measure(q0);
+    let r1 = measure(q1);
+    output(r0);
+    output(r1);
+}

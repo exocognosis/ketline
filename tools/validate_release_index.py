@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Ketline 1.0 evidence index, signature, and linked files."""
+"""Verify a Ketline evidence index, signature, and linked files."""
 
 from __future__ import annotations
 
@@ -46,7 +46,8 @@ def verify(root: Path, index_path: Path, signature_path: Path, public_key_path: 
     if index.get("schema") != "ketline.release-evidence-index.v1" or index.get("status") != "passed":
         raise AssertionError("unsupported or failed release index")
     release = index.get("release", {})
-    if release.get("version") != "1.0.0" or release.get("compiler", {}).get("version") != "1.0.0":
+    release_version = release.get("version")
+    if release_version not in {"1.0.0", "1.1.0"} or release.get("compiler", {}).get("version") != release_version:
         raise AssertionError("release or compiler version mismatch")
     artifacts = index.get("artifacts", [])
     normative = index.get("normative_files", [])
@@ -66,7 +67,8 @@ def verify(root: Path, index_path: Path, signature_path: Path, public_key_path: 
             artifact_names.add(Path(relative).name)
         checked.append(relative)
     claims = index.get("claims", [])
-    if [claim.get("id") for claim in claims] != ["P1", "P2", "P3", "P4", "P5", "P6"]:
+    expected_claims = [f"P{index}" for index in range(1, len(claims) + 1)]
+    if len(claims) < 6 or [claim.get("id") for claim in claims] != expected_claims:
         raise AssertionError("release claims are incomplete or out of order")
     for claim in claims:
         if not set(claim.get("reports", [])).issubset(artifact_names):
@@ -74,7 +76,7 @@ def verify(root: Path, index_path: Path, signature_path: Path, public_key_path: 
     return {
         "schema": "ketline.release-index-verification.v1",
         "status": "passed",
-        "release": "1.0.0",
+        "release": release_version,
         "signature_algorithm": "Ed25519",
         "public_key_sha256": signature["public_key_sha256"],
         "index_sha256": signature["signed_sha256"],

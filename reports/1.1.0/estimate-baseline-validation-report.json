@@ -1,0 +1,181 @@
+{
+  "comparison": {
+    "equivalence_claimed": false,
+    "expected_difference": "QDK includes application tracing, fault-tolerant operations, and factory choices. The analytic baseline counts one rotated surface-code patch and is a lower bound.",
+    "physical_qubit_ratio_qdk_to_single_patch": 6.0
+  },
+  "independent_published_baseline": {
+    "formula": "p_L = 0.1 * (100 * p)^((d + 1) / 2)",
+    "patch_qubits": "2 * d^2 - 1",
+    "reference": {
+      "authors": "Fowler, Mariantoni, Martinis, and Cleland",
+      "doi": "10.1103/PhysRevA.86.032324",
+      "title": "Surface codes: Towards practical large-scale quantum computation",
+      "url": "https://arxiv.org/abs/1208.0928"
+    },
+    "result": {
+      "code_distance": 9,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000003e-11,
+      "logical_error_target": 1e-09,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 18000,
+      "physical_error_rate": 0.0001,
+      "physical_qubits_for_one_rotated_patch": 161
+    }
+  },
+  "limitations": [
+    "The analytic rule is a published approximation, not a second full-stack estimator.",
+    "The baseline omits routing, lattice surgery, magic-state factories, and decoder cost.",
+    "Only the SurfaceCode and GateBased model families are validated in Ketline 1.1."
+  ],
+  "qdk": {
+    "estimator": {
+      "adapter": "tools/estimate_qdk.py",
+      "adapter_version": "1.0.0",
+      "configured_max_error": 0.01,
+      "effective_max_error": 1e-09,
+      "interface": "qdk.qre",
+      "package": "qdk",
+      "source_logical_error_target": 1e-09,
+      "version": "1.31.0"
+    },
+    "model": {
+      "parameters": {
+        "architecture": {
+          "error_rate": 0.0001,
+          "gate_time_ns": 100,
+          "kind": "GateBased",
+          "measurement_time_ns": 500
+        },
+        "error_correction": {
+          "kind": "SurfaceCode"
+        },
+        "factory": {
+          "kind": "RoundBasedFactory"
+        },
+        "id": "qdk-gate-based-reference",
+        "max_error": 0.01,
+        "provider": "Microsoft QDK qdk.qre",
+        "qdk_version": "1.31.0",
+        "schema": "ketline.qdk-resource-model.v1",
+        "version": "1.0.0"
+      },
+      "path": "models/qdk-gate-based-v1.json",
+      "sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34"
+    },
+    "selected_estimate": {
+      "error": 1.8000000000000002e-11,
+      "physical_qubits": 966,
+      "runtime_ns": 9000
+    }
+  },
+  "qir": {
+    "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+    "sha256": "32c1700d41a5cac4244fb3805c773304cccad525d12de73747f13df2325f8b6f"
+  },
+  "schema": "ketline.estimate-baseline-validation.v1",
+  "sensitivity_dimensions": [
+    "physical_error_rate",
+    "logical_error_target",
+    "code_distance",
+    "cycle_time_ns"
+  ],
+  "sensitivity_matrix": [
+    {
+      "code_distance": 11,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000005e-07,
+      "logical_error_target": 1e-06,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 22000,
+      "physical_error_rate": 0.001,
+      "physical_qubits_for_one_rotated_patch": 241
+    },
+    {
+      "code_distance": 17,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000006e-10,
+      "logical_error_target": 1e-09,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 34000,
+      "physical_error_rate": 0.001,
+      "physical_qubits_for_one_rotated_patch": 577
+    },
+    {
+      "code_distance": 23,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000007e-13,
+      "logical_error_target": 1e-12,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 46000,
+      "physical_error_rate": 0.001,
+      "physical_qubits_for_one_rotated_patch": 1057
+    },
+    {
+      "code_distance": 5,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000002e-07,
+      "logical_error_target": 1e-06,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 10000,
+      "physical_error_rate": 0.0001,
+      "physical_qubits_for_one_rotated_patch": 49
+    },
+    {
+      "code_distance": 9,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000003e-11,
+      "logical_error_target": 1e-09,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 18000,
+      "physical_error_rate": 0.0001,
+      "physical_qubits_for_one_rotated_patch": 161
+    },
+    {
+      "code_distance": 11,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000003e-13,
+      "logical_error_target": 1e-12,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 22000,
+      "physical_error_rate": 0.0001,
+      "physical_qubits_for_one_rotated_patch": 241
+    },
+    {
+      "code_distance": 3,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1e-07,
+      "logical_error_target": 1e-06,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 6000,
+      "physical_error_rate": 1e-05,
+      "physical_qubits_for_one_rotated_patch": 17
+    },
+    {
+      "code_distance": 5,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000002e-10,
+      "logical_error_target": 1e-09,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 10000,
+      "physical_error_rate": 1e-05,
+      "physical_qubits_for_one_rotated_patch": 49
+    },
+    {
+      "code_distance": 7,
+      "cycle_time_ns": 1000,
+      "logical_error_per_step": 1.0000000000000003e-13,
+      "logical_error_target": 1e-12,
+      "logical_steps": 2,
+      "lower_bound_runtime_ns": 14000,
+      "physical_error_rate": 1e-05,
+      "physical_qubits_for_one_rotated_patch": 97
+    }
+  ],
+  "source": {
+    "path": "examples/03-logical-x.ket",
+    "sha256": "7fef62cfeed26a88f1d963a6dd406a9146fd847ebec297e17ca6a08cded30fa9"
+  },
+  "status": "passed"
+}

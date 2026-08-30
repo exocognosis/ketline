@@ -1,0 +1,121 @@
+{
+  "reports": [
+    {
+      "path": "reports/1.1.0/bell-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.1.0/bell-evidence.json",
+          "sha256": "863ff004c2866bef49a12bda22a878a0ff1207350e659ac97e358e3c4b129922"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/1.1.0/logical-x-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.1.0/logical-x-evidence.json",
+          "sha256": "77026339c7db09665e5b5c1dceb17862be782a9fac6aff6b68bbf0249b2fd4f8"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/1.1.0/phase-estimation-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.1.0/phase-estimation-evidence.json",
+          "sha256": "8103ad6736aa1984985450db33522ea40226a53bb4c037fb32af0f1b7750660d"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/1.1.0/grover-two-qubit-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.1.0/grover-two-qubit-evidence.json",
+          "sha256": "e4943ed1bbae03b873573e1a359392d7c9751842567a7602ac448caa14264f4d"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    },
+    {
+      "path": "reports/1.1.0/repetition-code-correction-evidence.json",
+      "verification": {
+        "checks": [
+          "schema_and_status",
+          "source",
+          "kir",
+          "outputs",
+          "backend_profile",
+          "model",
+          "estimator",
+          "resource_policy",
+          "runtime_result",
+          "passes_and_decisions"
+        ],
+        "evidence": {
+          "path": "reports/1.1.0/repetition-code-correction-evidence.json",
+          "sha256": "8064ea6a547dba595092730b8450130e624cc2f615640c4e86f49b9ca4c65b97"
+        },
+        "schema": "ketline.evidence-verification.v1",
+        "status": "passed"
+      }
+    }
+  ],
+  "schema": "ketline.evidence-verification-suite.v1",
+  "status": "passed"
+}

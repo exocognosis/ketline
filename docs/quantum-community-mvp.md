@@ -1,6 +1,6 @@
 # Ketline quantum-community MVP
 
-Status: proposed version 1.1 milestone
+Status: implemented candidate; independent reproduction and exact-commit hosted gate pending
 
 Date: 2026-08-29
 
@@ -100,9 +100,8 @@ Provide:
 - `CODE_OF_CONDUCT.md`.
 - Issue and language-change proposal templates.
 
-Select an open-source license before community publication. Apache License 2.0
-is the recommended option because it includes explicit patent terms. The
-repository owner must approve this license change.
+The repository uses Apache License 2.0. The license includes explicit patent
+terms.
 
 ### 6. Independent reproduction
 
@@ -158,3 +157,18 @@ The MVP does not require:
 - Unrestricted recursion or dynamic allocation.
 - Formal proof of full compiler correctness.
 - Production hardware certification.
+
+## Candidate implementation record
+
+The version 1.1 candidate adds all three demonstrations and their minimum
+language forms. It adds direct Qiskit, Q#, Guppy, OpenQASM 3, QIR Runner, and
+Qiskit Aer comparison runs. It adds a QDK estimate comparison with a published
+surface-code analytic baseline and a sensitivity matrix.
+
+The repository also includes Apache-2.0 licensing, contribution and security
+files, issue templates, a container build, binary release jobs, a five-minute
+guide, an external reproduction procedure, and a candidate paper.
+
+The implementer cannot approve the independent reproduction gate. The
+publication status remains candidate until an independent quantum developer
+completes the procedure and the exact commit passes the hosted gate.

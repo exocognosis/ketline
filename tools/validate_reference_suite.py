@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the frozen Ketline 1.0 reference-program manifest."""
+"""Validate the Ketline 1.1 reference-program manifest."""
 
 from __future__ import annotations
 
@@ -25,11 +25,11 @@ def resources(source: Path) -> dict[str, object]:
 
 def validate() -> dict[str, object]:
     manifest = json.loads(MANIFEST.read_text())
-    if manifest.get("schema") != "ketline.conformance-manifest.v1" or manifest.get("version") != "1.0.0":
+    if manifest.get("schema") != "ketline.conformance-manifest.v1" or manifest.get("version") != "1.1.0":
         raise AssertionError("unsupported conformance manifest")
     programs = manifest.get("programs")
-    if not isinstance(programs, list) or len(programs) != 25:
-        raise AssertionError("the frozen manifest must contain 25 programs")
+    if not isinstance(programs, list) or len(programs) != 28:
+        raise AssertionError("the version 1.1 manifest must contain 28 programs")
     actual_sources = sorted(path.name for path in (ROOT / "examples").glob("*.ket"))
     manifest_sources = sorted(program["source"] for program in programs)
     if actual_sources != manifest_sources:

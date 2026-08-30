@@ -4,11 +4,18 @@
     "adaptive_control": true,
     "gates": [
       "cx",
+      "cy",
       "cz",
       "h",
+      "rx",
+      "ry",
+      "rz",
       "s",
+      "sdg",
       "t",
+      "tdg",
       "x",
+      "y",
       "z"
     ],
     "logical_qubits": "unsupported",
@@ -24,14 +31,13 @@
     "reset": true,
     "unsupported_features": [
       "dynamic_qubit_management",
-      "hardware_execution",
-      "parameterized_rotations"
+      "hardware_execution"
     ]
   },
   "id": "qir-runner-adaptive",
   "kir": {
     "major": 1,
-    "max_minor": 0
+    "max_minor": 1
   },
   "output": {
     "format": "qir",
@@ -42,5 +48,5 @@
     "version": "0.9.6"
   },
   "schema": "ketline.backend-profile.v1",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

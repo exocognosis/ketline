@@ -33,8 +33,8 @@ fn test_profile(
     let contents = json!({
         "schema": "ketline.backend-profile.v1",
         "id": "test-profile",
-        "version": "1.0.0",
-        "kir": {"major": 1, "max_minor": 0},
+        "version": "1.1.0",
+        "kir": {"major": 1, "max_minor": 1},
         "runtime": {"name": "test", "version": "1.0.0"},
         "output": {"format": format, "profile": "test"},
         "capabilities": {

@@ -8,7 +8,7 @@ use crate::evidence::{self, ExternalEvidence};
 use crate::profile::LoadedProfile;
 use crate::resource_policy::LoadedResourcePolicy;
 
-const EVIDENCE_SCHEMA: &str = "ketline.evidence-report.v7";
+const EVIDENCE_SCHEMA: &str = "ketline.evidence-report.v8";
 
 pub fn verify(
     evidence_path: &str,
@@ -409,19 +409,19 @@ fn rebuild_report(
             "kir_lowering",
             "typed_ast",
             &analysis_hash,
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
         ),
         pass(
             "backend_capability_validation",
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
             "capability_decisions",
             &capability_hash,
         ),
         pass(
             "qir_emission",
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
             "qir-1.0",
             &qir_hash,
@@ -432,7 +432,7 @@ fn rebuild_report(
             passes.len() - 1,
             pass(
                 "openqasm3_emission",
-                "ketline-kir-1.0",
+                "ketline-kir-1.1",
                 &kir_hash,
                 "openqasm3",
                 hash,
@@ -474,7 +474,7 @@ fn rebuild_report(
     };
 
     Ok(json!({
-        "schema": "ketline.evidence-report.v7",
+        "schema": "ketline.evidence-report.v8",
         "status": "passed",
         "compiler": {"name": "ketline", "version": env!("CARGO_PKG_VERSION")},
         "source": {"path": source_path, "sha256": source_hash},
@@ -509,7 +509,7 @@ fn rebuild_report(
             "gate_counts": analysis.resources.gate_counts
         },
         "artifacts": {
-            "kir": {"format": "ketline-kir-1.0", "sha256": kir_hash},
+            "kir": {"format": "ketline-kir-1.1", "sha256": kir_hash},
             "openqasm3": openqasm3_hash.map(|hash| json!({
                 "format": "OpenQASM 3.0", "sha256": hash
             })),

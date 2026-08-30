@@ -1,0 +1,15 @@
+entry operation phase_estimation
+effects(unitary, measure, classical)
+requires(qubits <= 2, depth <= 4, gates <= 4, measurements <= 2)
+{
+    let control = allocate();
+    let target = allocate();
+    ry(3.141592653589793, target);
+    h(control);
+    controlled z(control, target);
+    adjoint h(control);
+    let phase = measure(control);
+    let eigenstate = measure(target);
+    output(phase);
+    output(eigenstate);
+}

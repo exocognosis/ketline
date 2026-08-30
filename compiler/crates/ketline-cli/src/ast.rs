@@ -155,6 +155,7 @@ pub enum StatementKind {
     },
     Gate {
         gate: String,
+        parameters: Vec<String>,
         qubits: Vec<String>,
     },
     Measure {
@@ -172,6 +173,7 @@ pub enum StatementKind {
     },
     If {
         condition: String,
+        expected: bool,
         then_branch: Vec<Statement>,
         else_branch: Vec<Statement>,
     },

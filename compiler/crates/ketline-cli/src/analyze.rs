@@ -302,8 +302,12 @@ impl Analyzer {
                 Some(_) => self.type_error(value, expected.as_str(), statement),
                 None => self.unknown(value, statement),
             },
-            StatementKind::Gate { gate, qubits } => {
-                let expected = if matches!(gate.as_str(), "cx" | "cz") {
+            StatementKind::Gate {
+                gate,
+                parameters,
+                qubits,
+            } => {
+                let expected = if matches!(gate.as_str(), "cx" | "cy" | "cz") {
                     2
                 } else {
                     1
@@ -312,6 +316,22 @@ impl Analyzer {
                     self.diagnostics.push(Diagnostic::new(
                         "T003",
                         format!("gate `{gate}` requires {expected} qubit argument(s)"),
+                        statement.line,
+                        statement.column,
+                    ));
+                    return;
+                }
+                let expected_parameters = if matches!(gate.as_str(), "rx" | "ry" | "rz") {
+                    1
+                } else {
+                    0
+                };
+                if parameters.len() != expected_parameters {
+                    self.diagnostics.push(Diagnostic::new(
+                        "T003",
+                        format!(
+                            "gate `{gate}` requires {expected_parameters} numeric parameter(s)"
+                        ),
                         statement.line,
                         statement.column,
                     ));
@@ -482,6 +502,7 @@ impl Analyzer {
             }
             StatementKind::If {
                 condition,
+                expected: _,
                 then_branch,
                 else_branch,
             } => {

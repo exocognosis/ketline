@@ -2,6 +2,23 @@
 
 Status date: 2026-08-29
 
+## Version 1.1 candidate
+
+The compiler implements rotations, controlled and adjoint operations, and
+bounded Boolean measurement conditions. KIR 1.1 and evidence-report v8 record
+the new values. The valid suite has 28 programs. The negative suite remains 50
+frozen programs, with additional Rust tests for the new parser diagnostics.
+
+Phase estimation, Grover search, and repetition-code correction have Ketline,
+Qiskit, Q#, Guppy, OpenQASM 3, and QIR comparison fixtures. The repository also
+has a published surface-code estimate baseline, a sensitivity matrix,
+Apache-2.0 licensing, community files, a container build, binary release jobs,
+and a candidate paper.
+
+Two gates remain outside implementer self-certification: independent external
+reproduction and exact-commit hosted validation. Do not describe version 1.1 as
+ready for community publication until both gates pass.
+
 ## Done
 
 - Selected the working name Ketline.
@@ -14,7 +31,7 @@ Status date: 2026-08-29
 - Implemented the Rust parser, static analyzer, and command-line interface.
 - Implemented qubit ownership, effect, and resource-contract checks.
 - Implemented the Ketline intermediate representation and OpenQASM 3 output.
-- Added twenty-five valid examples and fifty negative conformance programs.
+- Added 28 valid examples and 50 negative conformance programs.
 - Added deterministic QIR 1.0 adaptive-profile output.
 - Executed twelve physical QIR examples with QIR Runner 0.9.6.
 - Defined cross-backend semantic conformance tests for twelve physical examples.
@@ -73,30 +90,30 @@ Status date: 2026-08-29
   profiles, and acceptance criteria.
 - Added a full 50-program comparison with the direct Qiskit workflow.
 - Added an Ed25519-signed release evidence index and fail-closed verifier.
-- Selected an all-rights-reserved evaluation license for source and artifacts.
+- Replaced the evaluation license with Apache License 2.0 for version 1.1.
 - Defined Ketline as an assurance-oriented quantum programming language that
   complements existing quantum tools.
-- Defined the proposed version 1.1 quantum-community MVP and publication gate.
+- Implemented the version 1.1 quantum-community MVP candidate and publication gate.
 
 ## Current state
 
-- Planning: complete through version 1.0; version 1.1 community MVP proposed
+- Planning: version 1.1 candidate implementation complete
 - Prior-art validation: conditional pass
 - Language specification: executable draft
-- Compiler: version 1.0 release candidate implemented
+- Compiler: version 1.1 candidate implemented
 - Runtime integration: Qiskit Aer and QIR Runner conformance passed
 - Resource estimation: QDK integration passed with pinned model inputs
 - Backend capability validation: Qiskit Aer and QIR Runner profiles passed
-- Audit evidence: v7 report verification, signed release index, and tamper checks passed
+- Audit evidence: v8 report verification and tamper checks implemented
 - Estimated-resource enforcement: three limits pass with fail-closed behavior
 - Clean proof campaign: all 18 local gates passed
 - Hardware validation: not started and not required for version 1.0
 
 ## Next action
 
-Run the complete gate in hosted continuous integration. Create tag `v1.0.0`
-only if the exact release commit passes. Then start the approved version 1.1
-quantum-community MVP scope in `docs/quantum-community-mvp.md`.
+Run the complete version 1.1 local gate. Push the exact candidate commit. Then
+obtain one independent quantum-developer reproduction and run the hosted gate.
+Do not publish a version 1.1 tag until both gates pass.
 
 ## Proof state
 

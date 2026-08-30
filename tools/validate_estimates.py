@@ -126,7 +126,7 @@ def validate(source: Path, repetitions: int) -> dict[str, object]:
         "schema": "ketline.estimate-validation.v1",
         "status": "passed",
         "source": {"path": display_path(source), "sha256": common_source_hash},
-        "kir": {"format": "ketline-kir-1.0", "sha256": common_kir_hash},
+        "kir": {"format": "ketline-kir-1.1", "sha256": common_kir_hash},
         "qir": {
             "format": "QIR 1.0 adaptive_profile textual LLVM IR",
             "sha256": common_qir_hash,

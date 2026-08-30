@@ -1,0 +1,367 @@
+{
+  "artifacts": [
+    {
+      "path": "reports/1.1.0/bell-evidence.json",
+      "schema": "ketline.evidence-report.v8",
+      "sha256": "863ff004c2866bef49a12bda22a878a0ff1207350e659ac97e358e3c4b129922"
+    },
+    {
+      "path": "reports/1.1.0/check-comparison-report.json",
+      "schema": "ketline.check-comparison.v1",
+      "sha256": "04b7a1541d44f6cd194d7ab87551eba75aab239be6c40fed5dd29f367ec7c3b0"
+    },
+    {
+      "path": "reports/1.1.0/community-comparison-report.json",
+      "schema": "ketline.community-comparison.v1",
+      "sha256": "d707e43135d7e9d860046c3d6d357027723508ed2899910f4cf8e4f62ed0734c"
+    },
+    {
+      "path": "reports/1.1.0/cross-backend-report.json",
+      "schema": "ketline.cross-backend-conformance.v2",
+      "sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886"
+    },
+    {
+      "path": "reports/1.1.0/diagnostic-validation-report.json",
+      "schema": "ketline.diagnostic-validation.v1",
+      "sha256": "a6bafc81f3888acb22c0a668006e414bf762b8f56ee0d00525ff900808ed18c6"
+    },
+    {
+      "path": "reports/1.1.0/environment-validation-report.json",
+      "schema": "ketline.environment-validation.v1",
+      "sha256": "816e6d435b89fcbbbec677cf34e50802ecf433af6ad8d3ef283cce890f002af1"
+    },
+    {
+      "path": "reports/1.1.0/estimate-baseline-validation-report.json",
+      "schema": "ketline.estimate-baseline-validation.v1",
+      "sha256": "5e4fb7e98c8825e1515498d525c63c7d7607020af2c138a7b89e14a9dbda3d6e"
+    },
+    {
+      "path": "reports/1.1.0/estimate-validation-report.json",
+      "schema": "ketline.estimate-validation.v1",
+      "sha256": "fada1ff2eeff42844dd2fc986432403d3f3fece50dbd7859f205dc0b68f3f524"
+    },
+    {
+      "path": "reports/1.1.0/evidence-determinism-report.json",
+      "schema": "ketline.evidence-determinism.v1",
+      "sha256": "cbe624039fd7968e1b1a4a444d3e4e0d189771ab920a2370413477e063ea711f"
+    },
+    {
+      "path": "reports/1.1.0/evidence-tamper-validation-report.json",
+      "schema": "ketline.evidence-tamper-validation.v1",
+      "sha256": "c7b17c3dd9416069d0df303c677ca620324eabff4858741f2aa9c82caff3b669"
+    },
+    {
+      "path": "reports/1.1.0/evidence-verification-report.json",
+      "schema": "ketline.evidence-verification-suite.v1",
+      "sha256": "e44017ebadd512f114a8052ab461323efc5fdf8d12bbbd024ccde5a0522166cd"
+    },
+    {
+      "path": "reports/1.1.0/grover-two-qubit-evidence.json",
+      "schema": "ketline.evidence-report.v8",
+      "sha256": "e4943ed1bbae03b873573e1a359392d7c9751842567a7602ac448caa14264f4d"
+    },
+    {
+      "path": "reports/1.1.0/kir-validation-report.json",
+      "schema": "ketline.kir-validation.v1",
+      "sha256": "d057ca1f144793f48226b50dcbd320b4b85a22d42b757fe3e666135d57e022d7"
+    },
+    {
+      "path": "reports/1.1.0/logical-x-evidence.json",
+      "schema": "ketline.evidence-report.v8",
+      "sha256": "77026339c7db09665e5b5c1dceb17862be782a9fac6aff6b68bbf0249b2fd4f8"
+    },
+    {
+      "path": "reports/1.1.0/phase-estimation-evidence.json",
+      "schema": "ketline.evidence-report.v8",
+      "sha256": "8103ad6736aa1984985450db33522ea40226a53bb4c037fb32af0f1b7750660d"
+    },
+    {
+      "path": "reports/1.1.0/reference-suite-validation-report.json",
+      "schema": "ketline.reference-suite-validation.v1",
+      "sha256": "39ced265d16822d3be875ef0456ac67a97a4134056db3f2e6b4e248ee33b6dcb"
+    },
+    {
+      "path": "reports/1.1.0/repetition-code-correction-evidence.json",
+      "schema": "ketline.evidence-report.v8",
+      "sha256": "8064ea6a547dba595092730b8450130e624cc2f615640c4e86f49b9ca4c65b97"
+    },
+    {
+      "path": "reports/1.1.0/reproduction-report.json",
+      "schema": "ketline.release-reproduction.v1",
+      "sha256": "0baf88f304d8089c9104adf26f8d003db3375c085b1d1d0114d2a3cc92918baf"
+    },
+    {
+      "path": "reports/1.1.0/scale-validation-report.json",
+      "schema": "ketline.scale-validation.v1",
+      "sha256": "fac26092f25d520f80e71aeef02ec66a29ac15a7547d2a1e53e9da1f2c6a26cb"
+    },
+    {
+      "path": "reports/1.1.0/semantic-model-validation-report.json",
+      "schema": "ketline.semantic-model-validation.v1",
+      "sha256": "99b9cadfd6539c702be65ccea372d81205dd0b2f01102802fa782fdae86b51bd"
+    },
+    {
+      "path": "reports/1.1.0/structural-contract-validation-report.json",
+      "schema": "ketline.structural-contract-validation.v1",
+      "sha256": "5a75cc8983953938e2a815573a4342bac6ce641671fcb5297d8e69c9e7ec8430"
+    }
+  ],
+  "claim_boundary": "The index binds tested candidate artifacts. It does not certify independent reproduction, hardware fault tolerance, formal soundness, quantum advantage, or unrestricted portability.",
+  "claims": [
+    {
+      "claim": "Ketline rejects the tested negative suite before output generation with stable diagnostics.",
+      "id": "P1",
+      "reports": [
+        "check-comparison-report.json",
+        "diagnostic-validation-report.json"
+      ]
+    },
+    {
+      "claim": "Pinned QDK models produce reproducible estimates and policy decisions.",
+      "id": "P2",
+      "reports": [
+        "estimate-validation-report.json",
+        "environment-validation-report.json"
+      ]
+    },
+    {
+      "claim": "Structural and estimated resource limits pass their defined boundary checks.",
+      "id": "P3",
+      "reports": [
+        "structural-contract-validation-report.json",
+        "estimate-validation-report.json"
+      ]
+    },
+    {
+      "claim": "The 27 physical reference programs preserve their tested semantics across two runtime paths.",
+      "id": "P4",
+      "reports": [
+        "cross-backend-report.json",
+        "reference-suite-validation-report.json"
+      ]
+    },
+    {
+      "claim": "Evidence-report v8 reconstructs valid reports and rejects changed artifact classes.",
+      "id": "P5",
+      "reports": [
+        "evidence-verification-report.json",
+        "evidence-tamper-validation-report.json",
+        "evidence-determinism-report.json"
+      ]
+    },
+    {
+      "claim": "The executable KIR model covers the tested ownership, lifecycle, effect, and branch states.",
+      "id": "P6",
+      "reports": [
+        "kir-validation-report.json",
+        "semantic-model-validation-report.json"
+      ]
+    },
+    {
+      "claim": "Three version 1.1 demonstrations agree in Ketline, Qiskit, Q#, Guppy, OpenQASM 3, and QIR workflows for the tested outputs.",
+      "id": "P7",
+      "reports": [
+        "community-comparison-report.json",
+        "phase-estimation-evidence.json",
+        "grover-two-qubit-evidence.json",
+        "repetition-code-correction-evidence.json"
+      ]
+    },
+    {
+      "claim": "The QDK estimate is compared with a published analytic surface-code lower bound and a sensitivity matrix.",
+      "id": "P8",
+      "reports": [
+        "estimate-baseline-validation-report.json",
+        "logical-x-evidence.json"
+      ]
+    }
+  ],
+  "normative_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "abc3c3dec53a620056c7df46d9173a14600894ce610ece335e8d79102dff7e82"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "527dfd7cb7861f428b8c98adf463aee31c338d6c503253187c02eeeec22fb455"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha256": "4b490828628748ac7933eea8a382a97f8d013518c5e38a0220d5572c79ede5d5"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha256": "ae61a7068d0c4386885806af874fcd292984a6767d2f2fd72fe8c1d63026989b"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "f483dbd020958ceb89d000997096c353edc6ba2fd03367c66759ad5afe2f0180"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "7ac6415e225a278aec59f0c5821ec1c0b895dd5e0094e491e483c4b47ff0ebec"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "765a6eeeb1c6240c3bc1d34019158ea25bf93bcf6523bd5beb4073306ea48f09"
+    },
+    {
+      "path": "NOTICE",
+      "sha256": "df1c6ad319d3b7675428de36ebd9fc2097270d1ebca0636972a8d8de38698b1d"
+    },
+    {
+      "path": "REPRODUCING.md",
+      "sha256": "256fed766e5e1f1d67b79fafac745f11d778f10b532e29a8c6e52d81dc21e981"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "f7699e8bd26b83a63d466b25c67f100ae2fbf811da8c7cb7f02fe1e9de33d383"
+    },
+    {
+      "path": "SOT.md",
+      "sha256": "3f8052800a3295a1ae0fd4f1fb2307e1d59d4cc9224317df07bb71a42c77bdce"
+    },
+    {
+      "path": "comparisons/guppy_programs.py",
+      "sha256": "1607413803edbd961b55f1ddbbfbc7d3d4e2892fd2ef2f613a55374674c9aca4"
+    },
+    {
+      "path": "comparisons/guppy_use_after_measure.py",
+      "sha256": "aea4b446ffdc5ea10264632acf34dedba989bd90e1b11b568114ea0700949bc4"
+    },
+    {
+      "path": "comparisons/qsharp-programs.qs",
+      "sha256": "61450a2abad7c160472b1ecab3e3cbcd64eac157f13654b47fd54348518f9a10"
+    },
+    {
+      "path": "compiler/Cargo.lock",
+      "sha256": "26c0cb83afa1979a490f1912009684eef6a8fc7ba3905c0876546209ce43716e"
+    },
+    {
+      "path": "docs/external-reproduction-template.md",
+      "sha256": "98fc0573ce012d75377cd4277862e7f393ecca734c2123d0d067ba67478d3cc4"
+    },
+    {
+      "path": "docs/external-reproduction.md",
+      "sha256": "bb87996a068838d0f1a689900a7ba3f6e2d653ccaae79cd234f12a2afdb3e93b"
+    },
+    {
+      "path": "docs/quickstart-5-minutes.md",
+      "sha256": "023ec9413ce550a84ea97be12ce660a78aa5d3b888fb29b69649a182c84d4f27"
+    },
+    {
+      "path": "examples/26-phase-estimation.ket",
+      "sha256": "e825093fefa240345ee4cb08214552bae06cbbc0f78a599fa0264f2fe57335a6"
+    },
+    {
+      "path": "examples/27-grover-two-qubit.ket",
+      "sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e"
+    },
+    {
+      "path": "examples/28-repetition-code-correction.ket",
+      "sha256": "f241ed68bf6fd01f1ce43a6953904510d4218f071dfd087f7726dbc4a1ffd6fc"
+    },
+    {
+      "path": "models/qdk-gate-based-conservative-v1.json",
+      "sha256": "e8b006d13121f4b86da5fbb6a0eb5803335d15799d47e5ce21690e50ab165b7f"
+    },
+    {
+      "path": "models/qdk-gate-based-v1.json",
+      "sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34"
+    },
+    {
+      "path": "paper/ketline-1.1-community-mvp.md",
+      "sha256": "b2a624b1888ec7e78a7281d7cb5f765b0bdb36340fbe6d6825abe376570410e3"
+    },
+    {
+      "path": "policies/qdk-grover-two-qubit-v1.json",
+      "sha256": "bde28bb55eb88818d983baa6d2943690cfea58ccc08d3d0ac7d2039972073ccf"
+    },
+    {
+      "path": "policies/qdk-phase-estimation-v1.json",
+      "sha256": "86e668254b7f88eeaca9ba0d9776c569aaeeb405b9acecec0efd255ab63d724c"
+    },
+    {
+      "path": "profiles/qdk-qre-qir-v1.json",
+      "sha256": "ec4172d5b47d73e58b1cfce65da7d875452aad875d28db12db6d24111e160fcd"
+    },
+    {
+      "path": "profiles/qir-runner-adaptive-v1.json",
+      "sha256": "3876ce46657a4011ba095d5b74c28aa4c2ad22e5f4e5ada059025ed73aa972f0"
+    },
+    {
+      "path": "profiles/qiskit-aer-openqasm3-v1.json",
+      "sha256": "dee0ce5fa669146a4619f9da8491825581dc25bad5e19892927a15057df57c49"
+    },
+    {
+      "path": "requirements-validation.lock",
+      "sha256": "4985b2818cbdcb8ea8497383d750ce645ac3287d0873a7406bd059b6d033b4bf"
+    },
+    {
+      "path": "spec/backend-profile-v1.md",
+      "sha256": "e6345f92ae5207bb298b751ac14e910e8c42c520af43ee837c63af03cbcd06ac"
+    },
+    {
+      "path": "spec/estimated-resource-policy-v1.md",
+      "sha256": "fa1bb896f745d07bb7e3f2b81592e9318699fcb6ad00b96842d31744ac10e153"
+    },
+    {
+      "path": "spec/evidence-report-v8.md",
+      "sha256": "e31b4cf9f6e917b6a53988fb62d644596fd44d45e30af0366adbfd9a0cd6bc6e"
+    },
+    {
+      "path": "spec/ketline-1.1.md",
+      "sha256": "6a2563c7af0e2138734b579ac7c1e7c8d6c2c7a7725761ce58d5e535fcd63345"
+    },
+    {
+      "path": "spec/kir-1.1.md",
+      "sha256": "b0dd7639886705a8d42baa1aa8861d830468790ee05dca2529d073bfb3fdfd8d"
+    },
+    {
+      "path": "spec/release-evidence-index-v1.md",
+      "sha256": "265d8a638737f62e34e96128d22b97900c47e4e745914a43b0ba720d7776adeb"
+    },
+    {
+      "path": "tests/conformance-manifest-v1.json",
+      "sha256": "a8b38a282adbafd6fc096b3a5ef2f6635928ab970a7c3acba376faf67b44043a"
+    },
+    {
+      "path": "tools/reproduce_release_1_1.py",
+      "sha256": "7e06422d96b5f9fab0fa01796e50c06aa6184f05e04a721f4280f7a3392cd061"
+    },
+    {
+      "path": "tools/run_community_mvp.py",
+      "sha256": "c2bfdbeaf6b4dddfc3247158fe298093492255e72013d2ff6bdf96960817fd2a"
+    },
+    {
+      "path": "tools/validate_community_comparison.py",
+      "sha256": "4aa30823cde99da2e34dd93499647213396e5902dbd2e9f2b4a9e7db8c7f8ce3"
+    },
+    {
+      "path": "tools/validate_estimate_baseline.py",
+      "sha256": "03bad8c7b422614c17298ae1bc5b744c18d4f4311b957fe97fac804bc3f9f14e"
+    }
+  ],
+  "publication_state": {
+    "candidate_artifacts": "passed",
+    "exact_commit_hosted_gate": "pending",
+    "independent_reproduction": "pending"
+  },
+  "release": {
+    "compiler": {
+      "evidence_schema": "ketline.evidence-report.v8",
+      "kir": {
+        "major": 1,
+        "minor": 1
+      },
+      "name": "ketline",
+      "schema": "ketline.version.v1",
+      "version": "1.1.0"
+    },
+    "date": "2026-08-29",
+    "id": "ketline-1.1.0-candidate",
+    "version": "1.1.0"
+  },
+  "schema": "ketline.release-evidence-index.v1",
+  "status": "passed"
+}

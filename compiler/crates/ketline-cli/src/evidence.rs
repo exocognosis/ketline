@@ -167,19 +167,19 @@ pub fn generate(
             "kir_lowering",
             "typed_ast",
             &analysis_hash,
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
         ),
         pass(
             "backend_capability_validation",
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
             "capability_decisions",
             &capability_hash,
         ),
         pass(
             "qir_emission",
-            "ketline-kir-1.0",
+            "ketline-kir-1.1",
             &kir_hash,
             "qir-1.0",
             &qir_hash,
@@ -190,7 +190,7 @@ pub fn generate(
             passes.len() - 1,
             pass(
                 "openqasm3_emission",
-                "ketline-kir-1.0",
+                "ketline-kir-1.1",
                 &kir_hash,
                 "openqasm3",
                 hash,
@@ -237,7 +237,7 @@ pub fn generate(
     };
 
     let evidence = json!({
-        "schema": "ketline.evidence-report.v7",
+        "schema": "ketline.evidence-report.v8",
         "status": "passed",
         "compiler": {
             "name": "ketline",
@@ -279,7 +279,7 @@ pub fn generate(
         },
         "artifacts": {
             "kir": {
-                "format": "ketline-kir-1.0",
+                "format": "ketline-kir-1.1",
                 "sha256": kir_hash
             },
             "openqasm3": openqasm3_hash.map(|hash| json!({

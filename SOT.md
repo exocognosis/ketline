@@ -548,6 +548,32 @@ research demonstration.
 Ketline 1.0 is a release candidate. Create the final `v1.0.0` tag only after the
 exact candidate commit passes the complete hosted continuous-integration gate.
 
+## Version 1.1 quantum-community MVP
+
+Version 1.1 extends the frozen 1.0 subset with only the forms required by three
+community demonstrations:
+
+- Numeric `rx`, `ry`, and `rz` rotations.
+- Controlled Pauli operations.
+- Adjoint gates and rotations.
+- `not` and Boolean equality for bounded measurement conditions.
+- KIR 1.1 gate parameters and explicit Boolean branch values.
+- Evidence-report v8.
+
+The required demonstrations are one-bit phase estimation, two-qubit Grover
+search, and three-qubit repetition-code correction. Each must pass OpenQASM 3
+on Qiskit Aer and QIR on QIR Runner. Each must produce verifiable evidence.
+
+The community artifact must also include a direct Qiskit, Q#, Guppy, and
+OpenQASM 3 comparison; a published estimate baseline; a sensitivity matrix;
+Apache-2.0 licensing; binary and container build paths; a five-minute guide;
+community files; and a technical paper.
+
+Version 1.1 is a candidate, not a community-publication release, until one
+independent quantum developer completes the external reproduction procedure and
+the exact commit passes the hosted release gate. An implementer cannot
+self-certify the independent gate.
+
 ## Ordered roadmap
 
 1. Version 0.3: backend capability profiles and fail-closed validation. Complete.
@@ -563,6 +589,10 @@ exact candidate commit passes the complete hosted continuous-integration gate.
 7. Version 1.0: frozen specification, full proof campaign, release evidence
    index, and hosted continuous integration. Local gate complete. Hosted gate
    pending.
+8. Version 1.1: community demonstrations, minimum language additions, direct
+   workflow comparison, estimate baseline, community distribution, and paper.
+   Candidate implementation complete. Independent reproduction and exact-commit
+   hosted validation pending.
 
 Complete each gate before the next milestone adds syntax or tooling.
 

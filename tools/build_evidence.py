@@ -29,12 +29,41 @@ def main() -> None:
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--runtime-result", type=Path)
+    parser.add_argument(
+        "--no-estimate",
+        action="store_true",
+        help="build runtime evidence without QDK estimate or estimate policy",
+    )
     args = parser.parse_args()
     source = args.source.resolve()
     model = args.model.resolve()
     profile = args.profile.resolve()
     policy = args.policy.resolve()
     output = args.output.resolve()
+
+    if args.no_estimate:
+        command = [
+            "cargo",
+            "run",
+            "-q",
+            "--manifest-path",
+            str(MANIFEST),
+            "-p",
+            "ketline-cli",
+            "--",
+            "evidence",
+            str(source),
+            "--profile",
+            str(profile),
+            "--output",
+            str(output),
+        ]
+        if args.runtime_result:
+            command.extend(["--runtime-result", str(args.runtime_result.resolve())])
+        output.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(command, check=True)
+        print(output)
+        return
 
     estimate = run_estimate(source, model)
     with tempfile.TemporaryDirectory(prefix="ketline-evidence-") as directory:

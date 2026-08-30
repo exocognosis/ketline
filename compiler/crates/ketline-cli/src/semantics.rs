@@ -23,7 +23,7 @@ struct Machine {
     bits: BTreeSet<usize>,
 }
 
-/// Execute the KIR 1.0 ownership and effect transition model.
+/// Execute the KIR 1.1 ownership and effect transition model.
 ///
 /// This model does not simulate quantum amplitudes. It defines the state changes
 /// that the compiler uses for ownership, measurement, reset, release, output,
@@ -126,6 +126,7 @@ impl Machine {
                     then_branch,
                     else_branch,
                     source,
+                    ..
                 } => {
                     if !self.bits.contains(condition) {
                         return Err(error(

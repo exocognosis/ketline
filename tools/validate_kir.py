@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate KIR 1.0 serialization, compatibility, and semantic checks."""
+"""Validate KIR 1.1 serialization, compatibility, and semantic checks."""
 
 from __future__ import annotations
 
@@ -56,7 +56,7 @@ def validate() -> dict[str, object]:
             value = json.loads(output.read_text())
             if value["schema"] != "ketline.kir.v1" or value["version"] != {
                 "major": 1,
-                "minor": 0,
+                "minor": 1,
             }:
                 raise AssertionError(f"{source.name} has an invalid KIR header")
             ketline("validate-kir", str(output))
@@ -103,10 +103,16 @@ def validate() -> dict[str, object]:
         expect_code(unknown_major_path, "K001")
 
         compatible_minor = json.loads(json.dumps(baseline))
-        compatible_minor["version"]["minor"] = 1
+        compatible_minor["version"]["minor"] = 0
         compatible_minor_path = temporary / "compatible-minor.kir.json"
         write_json(compatible_minor_path, compatible_minor)
         ketline("validate-kir", str(compatible_minor_path))
+
+        unknown_minor = json.loads(json.dumps(baseline))
+        unknown_minor["version"]["minor"] = 2
+        unknown_minor_path = temporary / "unknown-minor.kir.json"
+        write_json(unknown_minor_path, unknown_minor)
+        expect_code(unknown_minor_path, "K001")
 
         invalid_reference = json.loads(json.dumps(baseline))
         invalid_reference["operations"].append(
@@ -135,12 +141,13 @@ def validate() -> dict[str, object]:
         "schema": "ketline.kir-validation.v1",
         "status": "passed",
         "compiler_version": ketline("--version").stdout.strip(),
-        "kir_version": "1.0",
+        "kir_version": "1.1",
         "programs": programs,
         "determinism": {"programs": deterministic_programs, "status": "passed"},
         "compatibility": {
             "unknown_major": {"expected_code": "K001", "status": "passed"},
-            "compatible_minor": {"version": "1.1", "status": "passed"},
+            "compatible_minor": {"version": "1.0", "status": "passed"},
+            "unknown_minor": {"version": "1.2", "expected_code": "K001", "status": "passed"},
             "invalid_reference": {"expected_code": "K003", "status": "passed"},
             "unsafe_release": {"expected_code": "S002", "status": "passed"},
         },

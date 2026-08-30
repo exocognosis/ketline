@@ -1,0 +1,28 @@
+name: Language-change proposal
+description: Propose a source, KIR, profile, or evidence change.
+title: "[language] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Accepted and rejected examples
+    validations:
+      required: true
+  - type: textarea
+    id: semantics
+    attributes:
+      label: Semantics and compatibility
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: Required tests and proof effects
+    validations:
+      required: true

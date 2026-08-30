@@ -15,7 +15,7 @@ Ketline complements Qiskit, Q#, Cirq, CUDA-Q, OpenQASM, quantum simulators,
 runtimes, and hardware services. It does not replace them. Existing tools can
 consume the standards-based output that Ketline generates.
 
-Ketline 1.0 is an executable research demonstration of this product thesis:
+Ketline 1.1 is a quantum-community MVP candidate for this product thesis:
 
 1. Find defined quantum-program errors before output generation.
 2. Make fault-tolerant resource estimates reproducible.
@@ -23,21 +23,27 @@ Ketline 1.0 is an executable research demonstration of this product thesis:
 4. Preserve tested program meaning across declared backend paths.
 5. Make compilation decisions auditable through verifiable evidence.
 
-Version 1.0 implements a Rust compiler, linear qubit checks, declared effects,
+Version 1.1 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
 OpenQASM 3 output, QIR output, evidence reports, and Microsoft QDK resource
-estimation. KIR 1.0 has deterministic JSON, compatibility rules, source spans,
+estimation. KIR 1.1 has deterministic JSON, compatibility rules, source spans,
 and an executable ownership and effect model. Typed operations, non-recursive
 calls, fixed collections, and bounded loops expand before analysis. Versioned
 backend profiles reject unsupported KIR requirements before output generation.
 Versioned resource policies reject estimates above approved physical-qubit,
 runtime, and error limits before execution.
-Evidence-report v7 records runtime results and supports deterministic
+Evidence-report v8 records runtime results and supports deterministic
 verification against local artifacts.
-Version 1.0 freezes 25 valid programs, 50 negative programs, 16 structural
+Version 1.1 freezes 28 valid programs, 50 negative programs, 16 structural
 resource contracts, two backend profiles, two estimator models, the language
 specification, and the report schemas. A signed release index links claims P1
-through P6 to their checked evidence.
+through P8 to their checked evidence.
+
+Version 1.1 adds numeric rotations, controlled Pauli operations, adjoint gates,
+and bounded Boolean measurement conditions. Phase estimation, two-qubit Grover
+search, and repetition-code correction run through OpenQASM 3 on Qiskit Aer and
+QIR on QIR Runner. Direct comparison fixtures cover Qiskit, Q#, Guppy, and
+OpenQASM 3.
 
 ## Proposed language properties
 
@@ -74,11 +80,14 @@ them.
 - [Version 0.7 specification](spec/ketline-0.7.md): evidence verification and runtime results
 - [Version 0.8 specification](spec/ketline-0.8.md): scale, diagnostics, and reproduction
 - [Version 1.0 specification](spec/ketline-1.0.md): frozen language and compiler subset
+- [Version 1.1 specification](spec/ketline-1.1.md): rotations, modifiers, and Boolean conditions
 - [Reproduction command](REPRODUCING.md): pinned local proof procedure
 - [Evidence report v7](spec/evidence-report-v7.md): frozen report schema, hashing, and diagnostics
+- [Evidence report v8](spec/evidence-report-v8.md): KIR 1.1 evidence and verifier rules
 - [Release evidence index v1](spec/release-evidence-index-v1.md): claim links and Ed25519 signature
 - [Estimated resource policy v1](spec/estimated-resource-policy-v1.md): policy schema and diagnostics
 - [KIR 1.0 specification](spec/kir-1.0.md): schema, compatibility, and semantics
+- [KIR 1.1 specification](spec/kir-1.1.md): gate parameters and Boolean branch values
 - [Backend profile v1](spec/backend-profile-v1.md): capability schema and diagnostics
 - [Benchmark report](docs/benchmark-report.md): Qiskit comparison and simulation
 - [Known limitations](docs/known-limitations.md): unsupported features and proof boundaries
@@ -94,6 +103,12 @@ them.
 - [Version 1.0 release-index verification](reports/1.0.0/release-index-verification-report.json): signature and linked hashes
 - [Version 1.0 release-index tamper validation](reports/1.0.0/release-index-tamper-validation-report.json): changed index, signature, and artifact checks
 - [Version 1.0 release verification](release/README.md): signed index verification
+- [Version 1.1 candidate reproduction](reports/1.1.0/reproduction-report.json): 23 local proof gates
+- [Version 1.1 community comparison](reports/1.1.0/community-comparison-report.json): five workflow paths
+- [Version 1.1 estimate baseline](reports/1.1.0/estimate-baseline-validation-report.json): QDK and published analytic lower bound
+- [Version 1.1 candidate index](release/ketline-1.1.0-candidate-evidence-index.json): signed claims P1 through P8
+- [Five-minute quick start](docs/quickstart-5-minutes.md): installation and demonstration command
+- [Candidate paper](paper/ketline-1.1-community-mvp.md): contribution, comparison, estimates, and limits
 
 ## Quick start
 
@@ -124,7 +139,7 @@ Generate OpenQASM 3:
   --profile profiles/qiskit-aer-openqasm3-v1.json
 ```
 
-Generate QIR 1.0:
+Generate QIR:
 
 ```sh
 ./compiler/target/release/ketline build examples/01-bell-pair.ket \
@@ -132,7 +147,7 @@ Generate QIR 1.0:
   --output build/bell.ll
 ```
 
-Generate and validate KIR 1.0:
+Generate and validate KIR 1.1:
 
 ```sh
 ./compiler/target/release/ketline build examples/01-bell-pair.ket \
@@ -207,10 +222,10 @@ Verify the report:
 ./compiler/target/release/ketline verify-evidence build/bell-evidence.json
 ```
 
-Run all version 1.0 proof gates with one command:
+Run all version 1.1 candidate proof gates with one command:
 
 ```sh
-.venv/bin/python tools/reproduce_release.py --output-dir build/reproduction
+.venv/bin/python tools/reproduce_release_1_1.py --output-dir build/reproduction
 ```
 
 ## Initial success condition
@@ -251,5 +266,5 @@ The project does not claim formal soundness, research novelty, or
 fault-tolerant hardware execution. QDK results are estimates under the recorded
 model parameters. The Phase 0 study found that several proposed
 features already exist in Guppy, Silq, Q#, CUDA-Q, OpenQASM 3, and QIR. Ketline
-tests their integration with source resource contracts. The repository uses an
-all-rights-reserved evaluation license. See [LICENSE.md](LICENSE.md).
+tests their integration with source resource contracts. The repository uses
+the Apache License, Version 2.0. See [LICENSE.md](LICENSE.md).

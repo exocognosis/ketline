@@ -1,0 +1,469 @@
+{
+  "cases": [
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 3,
+        "gate_count": 2,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "01-bell-pair.ket",
+      "source_sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 2,
+        "depth_upper_bound": 5,
+        "gate_count": 7,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 3,
+        "measurements": 3,
+        "physical_allocations": 3,
+        "resets": 0
+      },
+      "source": "02-teleportation.ket",
+      "source_sha256": "380986b76c8838a06eedaaa5ae7fbc2703bcedcced58c0b4a3bc45d5f5ae62c2",
+      "status": "passed"
+    },
+    {
+      "profile_set": "logical_estimator",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 1,
+        "max_concurrent_qubits": 1,
+        "measurements": 1,
+        "physical_allocations": 0,
+        "resets": 0
+      },
+      "source": "03-logical-x.ket",
+      "source_sha256": "7fef62cfeed26a88f1d963a6dd406a9146fd847ebec297e17ca6a08cded30fa9",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "04-reset-release.ket",
+      "source_sha256": "c2537885c6633fa37aff55153065f8b66f6ee0827ce974b00d9aab52eeca34ff",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 1,
+        "gate_count": 0,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 1,
+        "physical_allocations": 1,
+        "resets": 0
+      },
+      "source": "05-single-measure.ket",
+      "source_sha256": "b23d1a38664309210567e021f5ccf9e098a347df9f7d5f94341b36f0ade13763",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 1,
+        "depth_upper_bound": 2,
+        "gate_count": 2,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "06-conditional-x.ket",
+      "source_sha256": "e45c9799d2f51c146c88c06a8dcad8ebf4db33f79186f1849df02d5e9801eeb9",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 0,
+        "gate_count": 0,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 0
+      },
+      "source": "07-zero-release.ket",
+      "source_sha256": "e6c5c075c6ccef9de6b7da72609ac5a30a90736060dab3fce04be7c4f4ecfb4c",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 2,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "08-independent-qubits.ket",
+      "source_sha256": "964a6874c03e356d1ca9c4fb083cf03505f6ba4fb0deb6769b7cdd781391597e",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 5,
+        "gate_count": 4,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 1,
+        "physical_allocations": 1,
+        "resets": 0
+      },
+      "source": "09-phase-chain.ket",
+      "source_sha256": "8c2e4e70b56e27b974cdbd2a2bc9c226f00c8d90c2503e0dc7b1708ac0f0a742",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 1,
+        "depth_upper_bound": 3,
+        "gate_count": 4,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "10-conditional-else.ket",
+      "source_sha256": "d280f2180aeb9df5d19c698884771ee343b65659fc5986c38f6b640d59ff2a2b",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 1,
+        "physical_allocations": 1,
+        "resets": 0
+      },
+      "source": "11-operation-calls.ket",
+      "source_sha256": "4310ad57073f3d1e6702a0a0bcddb6b831ebfa7d039ad9620965dd82de26a1d8",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "12-qubit-return.ket",
+      "source_sha256": "70ac16aff472fa5c9cdb660ae00bf4cc5ebe8ef730cc33c95218e531cedf735f",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 4,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 4,
+        "measurements": 4,
+        "physical_allocations": 4,
+        "resets": 0
+      },
+      "source": "13-array-loop.ket",
+      "source_sha256": "0b9a77cfc96b0fcc1bbcda1af5132427c307483bed70ce712978a30328e0c048",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "14-x-reset.ket",
+      "source_sha256": "3377a6c5a3bea18ec7251d64c7c834a2369a51c32101027b3eef3be7a9d6f03f",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "15-h-reset.ket",
+      "source_sha256": "c23b872b6672b938927500ed9dd7c78f6d4b69e5e761c1c3a43a130321a60a2f",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "16-z-reset.ket",
+      "source_sha256": "e19c66838198edc935be2f7ab052edebfe02ee1875ec425791b37011dc94078a",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "17-s-reset.ket",
+      "source_sha256": "7fa7bd22a05d2fc1d8ee6c3accef40e496453cd203309d6fe3454e29039ac69f",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "18-t-reset.ket",
+      "source_sha256": "4d798c4bcb0949eb72ea87a6f9ca39633a59e9ea2b56f88c75447aed93cc2df6",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 0,
+        "physical_allocations": 2,
+        "resets": 2
+      },
+      "source": "19-cx-reset.ket",
+      "source_sha256": "a47d113a1e53e8a699946bb0cb40ba8c052b8e6475c5702d814a89d495f88d1e",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 0,
+        "physical_allocations": 2,
+        "resets": 2
+      },
+      "source": "20-cz-reset.ket",
+      "source_sha256": "0d085acb81cc899db27f9380c57129c9ff85ac3f5e991215918e551c06475604",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 1,
+        "physical_allocations": 1,
+        "resets": 0
+      },
+      "source": "21-single-one.ket",
+      "source_sha256": "b6f5aad5c8be9e7e8bf084e48139d4047d40670b0bd447c76c12a06f8ef15ee8",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 1,
+        "gate_count": 0,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "22-two-zeroes.ket",
+      "source_sha256": "35fae8e8bc5ab97581cfaee72ce4c49a6b54a42dc064cdbb3c13563437f946ab",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "23-helper-h.ket",
+      "source_sha256": "12eb40e0007ab85682952bddd55c4ba73cc1b3b2348051d887688eb562a5037b",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 1,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 1,
+        "measurements": 0,
+        "physical_allocations": 1,
+        "resets": 1
+      },
+      "source": "24-nested-helper.ket",
+      "source_sha256": "2e9c9072b95c88737a6acef457b8e898fc1d4242f81a656479b5af07794c7478",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 2,
+        "gate_count": 2,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 0,
+        "physical_allocations": 2,
+        "resets": 2
+      },
+      "source": "25-pair-loop.ket",
+      "source_sha256": "019d9ca964e683473d0aac42d3f1a17c2e6c4fe0ace840e7590ac67e55a63f2c",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 4,
+        "gate_count": 4,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "26-phase-estimation.ket",
+      "source_sha256": "e825093fefa240345ee4cb08214552bae06cbbc0f78a599fa0264f2fe57335a6",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 0,
+        "depth_upper_bound": 8,
+        "gate_count": 12,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 2,
+        "measurements": 2,
+        "physical_allocations": 2,
+        "resets": 0
+      },
+      "source": "27-grover-two-qubit.ket",
+      "source_sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e",
+      "status": "passed"
+    },
+    {
+      "profile_set": "physical_dual_runtime",
+      "resources": {
+        "branches": 3,
+        "depth_upper_bound": 9,
+        "gate_count": 11,
+        "logical_allocations": 0,
+        "max_concurrent_qubits": 5,
+        "measurements": 5,
+        "physical_allocations": 5,
+        "resets": 0
+      },
+      "source": "28-repetition-code-correction.ket",
+      "source_sha256": "f241ed68bf6fd01f1ce43a6953904510d4218f071dfd087f7726dbc4a1ffd6fc",
+      "status": "passed"
+    }
+  ],
+  "manifest": "tests/conformance-manifest-v1.json",
+  "manifest_sha256": "a8b38a282adbafd6fc096b3a5ef2f6635928ab970a7c3acba376faf67b44043a",
+  "program_count": 28,
+  "required_tags": [
+    "adaptive_control",
+    "bell",
+    "borrow",
+    "bounded_loop",
+    "estimator",
+    "logical",
+    "move",
+    "phase",
+    "reset",
+    "teleportation"
+  ],
+  "schema": "ketline.reference-suite-validation.v1",
+  "status": "passed"
+}

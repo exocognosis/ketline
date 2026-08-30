@@ -242,7 +242,7 @@ fn evidence_records_policy_hash_and_all_decisions() {
     )
     .expect("generate evidence");
     let value: Value = serde_json::from_str(&report).expect("parse evidence");
-    assert_eq!(value["schema"], "ketline.evidence-report.v7");
+    assert_eq!(value["schema"], "ketline.evidence-report.v8");
     assert_eq!(value["passes"].as_array().unwrap().len(), 9);
     assert_eq!(
         value["estimated_resource_policy"]["policy"]["sha256"]

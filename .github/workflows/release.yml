@@ -1,0 +1,31 @@
+name: Release binaries
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  binaries:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: linux-x86_64
+          - os: macos-15
+            artifact: macos-arm64
+          - os: macos-15-intel
+            artifact: macos-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test compiler
+        run: cargo test --manifest-path compiler/Cargo.toml --workspace --locked
+      - name: Build archive
+        run: packaging/build-release.sh "${{ matrix.artifact }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ketline-1.1.0-${{ matrix.artifact }}
+          path: build/ketline-1.1.0-${{ matrix.artifact }}.tar.gz

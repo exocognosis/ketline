@@ -1,0 +1,9 @@
+{
+  "algorithm": "Ed25519",
+  "public_key": "release/ketline-release-v2-public.pem",
+  "public_key_sha256": "56e04c3fa868a3f32821bbfb1fc5ea0defa7762bddea7b856dc1868c2cc0a5a7",
+  "schema": "ketline.release-signature.v1",
+  "signature_base64": "4ixcXkwzWi6AqqDnN5BEPgPgfQdPCeyS2udRbBnTBoE0P7U8fZ989RwR4C0DnSI115o20HUuB8eKMsTn282PDA==",
+  "signed_file": "release/ketline-1.1.0-candidate-evidence-index.json",
+  "signed_sha256": "83715714516b8bb1485eb3fb0b64160a51f67d073461414325bfad40b3723c0b"
+}

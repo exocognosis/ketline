@@ -173,7 +173,7 @@ def run_estimate(source: Path, model_path: Path) -> dict[str, object]:
             "sha256": sha256(qir_bytes),
         },
         "kir": {
-            "format": "ketline-kir-1.0",
+            "format": "ketline-kir-1.1",
             "sha256": sha256(kir_bytes),
         },
         "backend_profile": {

@@ -171,7 +171,7 @@ fn verifier_rejects_each_tampered_artifact_class() {
 fn verifier_rejects_unknown_schema_failed_status_and_missing_data() {
     let original: Value = serde_json::from_str(&evidence_report()).expect("parse evidence");
     for (expected, change) in [
-        ("V010", ("schema", "ketline.evidence-report.v8")),
+        ("V010", ("schema", "ketline.evidence-report.v9")),
         ("V010", ("status", "failed")),
     ] {
         let mut changed = original.clone();

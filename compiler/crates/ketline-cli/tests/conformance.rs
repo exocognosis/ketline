@@ -13,7 +13,11 @@ fn repository_root() -> PathBuf {
 fn all_examples_pass_static_checks() {
     let examples = repository_root().join("examples");
     let mut paths = files_with_extension(&examples, "ket");
-    assert_eq!(paths.len(), 25, "version 1.0 requires twenty-five examples");
+    assert_eq!(
+        paths.len(),
+        28,
+        "version 1.1 requires twenty-eight examples"
+    );
     paths.sort();
     for path in paths {
         let source = fs::read_to_string(&path).expect("read example");
@@ -208,7 +212,8 @@ fn version_and_conformance_commands_are_machine_readable() {
     let value: serde_json::Value =
         serde_json::from_slice(&version.stdout).expect("parse version JSON");
     assert_eq!(value["schema"], "ketline.version.v1");
-    assert_eq!(value["version"], "1.0.0");
+    assert_eq!(value["version"], "1.1.0");
+    assert_eq!(value["kir"], serde_json::json!({"major": 1, "minor": 1}));
 
     for suite in ["examples", "tests/reject"] {
         let output = Command::new(env!("CARGO_BIN_EXE_ketline"))
@@ -248,6 +253,126 @@ fn version_0_5_expansion_is_deterministic() {
             );
         }
     }
+}
+
+#[test]
+fn version_1_1_gates_and_modifiers_lower_deterministically() {
+    let source = r#"entry operation gates effects(unitary, measure, classical) {
+    let a = allocate();
+    let b = allocate();
+    rx(0.125, a);
+    ry(1.5707963267948966, a);
+    rz(0.5, a);
+    controlled x(a, b);
+    controlled y(a, b);
+    controlled z(a, b);
+    adjoint s(b);
+    adjoint t(b);
+    adjoint h(b);
+    adjoint rx(0.75, b);
+    adjoint rz(0.25, b);
+    let ma = measure(a);
+    let mb = measure(b);
+    output(ma);
+    output(mb);
+}
+"#;
+    let kir = ketline::build_kir(source).expect("build KIR");
+    let qasm = ketline::build_openqasm3(source).expect("build OpenQASM");
+    let qir = ketline::build_qir(source).expect("build QIR");
+    assert!(kir.contains("\"minor\": 1"));
+    assert!(kir.contains("\"gate\": \"cz\""));
+    assert!(kir.contains("\"gate\": \"cx\""));
+    assert!(kir.contains("\"gate\": \"cy\""));
+    assert!(kir.contains("\"gate\": \"sdg\""));
+    assert!(kir.contains("\"gate\": \"tdg\""));
+    let kir_value: serde_json::Value = serde_json::from_str(&kir).expect("parse KIR");
+    assert!(kir_value["operations"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .any(|operation| {
+            operation["gate"] == "rz" && operation["parameters"] == serde_json::json!(["-0.25"])
+        }));
+    assert!(qasm.contains("ry(1.5707963267948966) q[0];"));
+    assert!(qasm.contains("rx(0.125) q[0];"));
+    assert!(qasm.contains("rz(0.5) q[0];"));
+    assert!(qasm.contains("cx q[0], q[1];"));
+    assert!(qasm.contains("cy q[0], q[1];"));
+    assert!(qasm.contains("cz q[0], q[1];"));
+    assert!(qasm.contains("sdg q[1];"));
+    assert!(qasm.contains("tdg q[1];"));
+    assert!(qasm.contains("rx(-0.75) q[1];"));
+    assert!(qasm.contains("rz(-0.25) q[1];"));
+    assert!(qir.contains("@__quantum__qis__ry__body(double 1.5707963267948966"));
+    assert!(qir.contains("@__quantum__qis__cy__body"));
+    assert!(qir.contains("@__quantum__qis__s__adj"));
+    assert!(qir.contains("@__quantum__qis__t__adj"));
+    assert!(qir.contains("@__quantum__qis__rz__body(double -0.25"));
+    assert_eq!(kir, ketline::build_kir(source).expect("repeat KIR"));
+}
+
+#[test]
+fn version_1_1_boolean_conditions_lower_to_expected_values() {
+    let source = r#"entry operation boolean_conditions effects(unitary, measure, classical, reset) {
+    let q0 = allocate();
+    let q1 = allocate();
+    let b0 = measure(q0);
+    let b1 = measure(q1);
+    if not b0 {
+        output(b0);
+    }
+    if b1 == false {
+        output(b1);
+    }
+}
+"#;
+    let kir = ketline::build_kir(source).expect("build KIR");
+    assert_eq!(kir.matches("\"expected\": false").count(), 2);
+}
+
+#[test]
+fn version_1_1_rejects_unsupported_modifiers_and_boolean_expressions() {
+    let unsupported = r#"entry operation unsupported effects(unitary, reset) {
+    let q = allocate();
+    controlled h(q);
+    reset(q);
+    release(q);
+}
+"#;
+    let diagnostics = ketline::check_source(unsupported).expect_err("modifier must fail");
+    assert!(diagnostics.iter().any(|item| item.code == "P011"));
+
+    let unsupported_adjoint = r#"entry operation unsupported_adjoint effects(unitary, reset) {
+    let q = allocate();
+    adjoint reset(q);
+    reset(q);
+    release(q);
+}
+"#;
+    let diagnostics = ketline::check_source(unsupported_adjoint).expect_err("adjoint must fail");
+    assert!(diagnostics.iter().any(|item| item.code == "P011"));
+
+    let invalid_rotation = r#"entry operation invalid_rotation effects(unitary, reset) {
+    let q = allocate();
+    rx(angle, q);
+    reset(q);
+    release(q);
+}
+"#;
+    let diagnostics = ketline::check_source(invalid_rotation).expect_err("rotation must fail");
+    assert!(diagnostics.iter().any(|item| item.code == "P002"));
+
+    let invalid_boolean = r#"entry operation invalid_boolean effects(measure, classical) {
+    let q = allocate();
+    let b = measure(q);
+    if b == 1 {
+        output(b);
+    }
+}
+"#;
+    let diagnostics = ketline::check_source(invalid_boolean).expect_err("condition must fail");
+    assert!(diagnostics.iter().any(|item| item.code == "P012"));
 }
 
 #[test]
@@ -377,7 +502,7 @@ fn evidence_records_hashes_passes_and_contract_decisions() {
         );
     }
     assert_eq!(value["passes"].as_array().unwrap().len(), 8);
-    assert_eq!(value["schema"], "ketline.evidence-report.v7");
+    assert_eq!(value["schema"], "ketline.evidence-report.v8");
     assert!(value["passes"].as_array().unwrap().iter().all(|pass| {
         pass["input"]["sha256"]
             .as_str()

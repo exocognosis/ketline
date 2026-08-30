@@ -24,8 +24,8 @@ fn run() -> Result<(), String> {
                     "schema": "ketline.version.v1",
                     "name": "ketline",
                     "version": env!("CARGO_PKG_VERSION"),
-                    "kir": {"major": 1, "minor": 0},
-                    "evidence_schema": "ketline.evidence-report.v7"
+                    "kir": {"major": 1, "minor": 1},
+                    "evidence_schema": "ketline.evidence-report.v8"
                 })
             );
         } else {

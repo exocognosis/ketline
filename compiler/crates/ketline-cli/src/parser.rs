@@ -54,6 +54,7 @@ enum RawStatementKind {
     Core(StatementKind),
     If {
         condition: String,
+        expected: bool,
         then_branch: Vec<RawStatement>,
         else_branch: Vec<RawStatement>,
     },
@@ -75,6 +76,13 @@ struct Parser {
     expanded_loop_iterations: u64,
     fixed_collection_count: usize,
     parameter_names: BTreeSet<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum GateModifier {
+    None,
+    Controlled,
+    Adjoint,
 }
 
 impl Parser {
@@ -357,14 +365,10 @@ impl Parser {
                 };
                 Ok(vec![self.core(kind, &token)])
             }
-            "h" | "x" | "z" | "s" | "t" | "cx" | "cz" => {
-                self.bump();
-                let qubits = self.arguments()?;
-                self.expect(TokenKind::Semicolon, "`;`")?;
-                Ok(vec![
-                    self.core(StatementKind::Gate { gate: head, qubits }, &token)
-                ])
-            }
+            "controlled" => self.modified_gate_statement(token, GateModifier::Controlled),
+            "adjoint" => self.modified_gate_statement(token, GateModifier::Adjoint),
+            "h" | "x" | "y" | "z" | "s" | "sdg" | "t" | "tdg" | "cx" | "cy" | "cz" | "rx"
+            | "ry" | "rz" => self.gate_statement(token, head, GateModifier::None),
             _ => {
                 self.bump();
                 let arguments = self.arguments()?;
@@ -380,6 +384,100 @@ impl Parser {
                 }])
             }
         }
+    }
+
+    fn modified_gate_statement(
+        &mut self,
+        token: Token,
+        modifier: GateModifier,
+    ) -> Result<Vec<RawStatement>, Diagnostic> {
+        self.bump();
+        let gate = self.ident()?;
+        self.finish_gate_statement(token, gate, modifier)
+    }
+
+    fn gate_statement(
+        &mut self,
+        token: Token,
+        gate: String,
+        modifier: GateModifier,
+    ) -> Result<Vec<RawStatement>, Diagnostic> {
+        self.bump();
+        self.finish_gate_statement(token, gate, modifier)
+    }
+
+    fn finish_gate_statement(
+        &mut self,
+        token: Token,
+        gate: String,
+        modifier: GateModifier,
+    ) -> Result<Vec<RawStatement>, Diagnostic> {
+        let rotation = matches!(gate.as_str(), "rx" | "ry" | "rz");
+        let (mut parameters, qubits) = if rotation {
+            self.expect(TokenKind::LParen, "`(`")?;
+            let angle_token = self.current().clone();
+            let angle = self.number()?;
+            if !angle.is_finite() {
+                return Err(Diagnostic::new(
+                    "P007",
+                    "a rotation angle must be finite",
+                    angle_token.line,
+                    angle_token.column,
+                ));
+            }
+            self.expect(TokenKind::Comma, "`,`")?;
+            let qubit = self.value_ref()?;
+            self.expect(TokenKind::RParen, "`)`")?;
+            (vec![canonical_number(angle)], vec![qubit])
+        } else {
+            (Vec::new(), self.arguments()?)
+        };
+
+        let gate = match modifier {
+            GateModifier::None => gate,
+            GateModifier::Controlled => match gate.as_str() {
+                "x" => "cx".to_string(),
+                "y" => "cy".to_string(),
+                "z" => "cz".to_string(),
+                _ => {
+                    return Err(Diagnostic::new(
+                        "P011",
+                        format!("gate `{gate}` does not support the controlled modifier"),
+                        token.line,
+                        token.column,
+                    ))
+                }
+            },
+            GateModifier::Adjoint => match gate.as_str() {
+                "s" => "sdg".to_string(),
+                "sdg" => "s".to_string(),
+                "t" => "tdg".to_string(),
+                "tdg" => "t".to_string(),
+                "rx" | "ry" | "rz" => {
+                    let angle = parameters[0].parse::<f64>().expect("validated angle");
+                    parameters[0] = canonical_number(-angle);
+                    gate
+                }
+                "h" | "x" | "y" | "z" | "cx" | "cy" | "cz" => gate,
+                _ => {
+                    return Err(Diagnostic::new(
+                        "P011",
+                        format!("gate `{gate}` does not support the adjoint modifier"),
+                        token.line,
+                        token.column,
+                    ))
+                }
+            },
+        };
+        self.expect(TokenKind::Semicolon, "`;`")?;
+        Ok(vec![self.core(
+            StatementKind::Gate {
+                gate,
+                parameters,
+                qubits,
+            },
+            &token,
+        )])
     }
 
     fn let_statement(&mut self, token: Token) -> Result<Vec<RawStatement>, Diagnostic> {
@@ -505,7 +603,51 @@ impl Parser {
 
     fn if_statement(&mut self, token: Token) -> Result<Vec<RawStatement>, Diagnostic> {
         self.bump();
+        let negated = self.peek_ident().as_deref() == Some("not");
+        if negated {
+            self.bump();
+        }
         let condition = self.value_ref()?;
+        let mut expected = !negated;
+        if self.consume(TokenKind::Equal) {
+            self.expect(TokenKind::Equal, "`==`")?;
+            let value_token = self.current().clone();
+            let value = match &value_token.kind {
+                TokenKind::Ident(value) => {
+                    let value = value.clone();
+                    self.bump();
+                    value
+                }
+                _ => {
+                    return Err(Diagnostic::new(
+                        "P012",
+                        "a Boolean comparison requires `true` or `false`",
+                        value_token.line,
+                        value_token.column,
+                    ))
+                }
+            };
+            expected = match value.as_str() {
+                "true" => true,
+                "false" => false,
+                _ => {
+                    return Err(Diagnostic::new(
+                        "P012",
+                        "a Boolean comparison requires `true` or `false`",
+                        value_token.line,
+                        value_token.column,
+                    ))
+                }
+            };
+            if negated {
+                return Err(Diagnostic::new(
+                    "P012",
+                    "use either `not` or `==`, not both",
+                    token.line,
+                    token.column,
+                ));
+            }
+        }
         let then_branch = self.block()?;
         let else_branch = if self.peek_ident().as_deref() == Some("else") {
             self.bump();
@@ -516,6 +658,7 @@ impl Parser {
         Ok(vec![RawStatement {
             kind: RawStatementKind::If {
                 condition,
+                expected,
                 then_branch,
                 else_branch,
             },
@@ -1180,6 +1323,7 @@ impl<'a> Expander<'a> {
                 }
                 RawStatementKind::If {
                     condition,
+                    expected,
                     then_branch,
                     else_branch,
                 } => {
@@ -1210,6 +1354,7 @@ impl<'a> Expander<'a> {
                     output.push(Statement {
                         kind: StatementKind::If {
                             condition,
+                            expected: *expected,
                             then_branch: then_output,
                             else_branch: else_output,
                         },
@@ -1291,8 +1436,13 @@ impl<'a> Expander<'a> {
                 value: resolve(names, value),
                 expected: *expected,
             },
-            StatementKind::Gate { gate, qubits } => StatementKind::Gate {
+            StatementKind::Gate {
+                gate,
+                parameters,
+                qubits,
+            } => StatementKind::Gate {
                 gate: gate.clone(),
+                parameters: parameters.clone(),
                 qubits: qubits.iter().map(|value| resolve(names, value)).collect(),
             },
             StatementKind::Measure { result, qubit } => StatementKind::Measure {
@@ -1321,6 +1471,14 @@ fn declare(names: &mut BTreeMap<String, String>, name: &str, prefix: &str) -> St
     };
     names.insert(name.to_string(), value.clone());
     value
+}
+
+fn canonical_number(value: f64) -> String {
+    if value == 0.0 {
+        "0".to_string()
+    } else {
+        value.to_string()
+    }
 }
 
 fn resolve(names: &BTreeMap<String, String>, name: &str) -> String {

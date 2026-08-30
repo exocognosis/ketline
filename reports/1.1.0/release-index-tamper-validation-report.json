@@ -1,0 +1,18 @@
+{
+  "cases": [
+    {
+      "changed": "index",
+      "status": "passed"
+    },
+    {
+      "changed": "signature",
+      "status": "passed"
+    },
+    {
+      "changed": "artifact",
+      "status": "passed"
+    }
+  ],
+  "schema": "ketline.release-index-tamper-validation.v1",
+  "status": "passed"
+}

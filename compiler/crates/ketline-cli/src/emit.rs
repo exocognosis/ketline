@@ -37,13 +37,23 @@ fn statements(operations: &[KirOperation], indent: usize, output: &mut String) {
             KirOperation::Allocate { .. }
             | KirOperation::Release { .. }
             | KirOperation::Output { .. } => {}
-            KirOperation::Gate { gate, qubits, .. } => {
+            KirOperation::Gate {
+                gate,
+                parameters,
+                qubits,
+                ..
+            } => {
                 let args = qubits
                     .iter()
                     .map(|qubit| format!("q[{qubit}]"))
                     .collect::<Vec<_>>()
                     .join(", ");
-                output.push_str(&format!("{prefix}{gate} {args};\n"));
+                let parameters = if parameters.is_empty() {
+                    String::new()
+                } else {
+                    format!("({})", parameters.join(", "))
+                };
+                output.push_str(&format!("{prefix}{gate}{parameters} {args};\n"));
             }
             KirOperation::Measure { qubit, bit, .. } => {
                 output.push_str(&format!("{prefix}c[{bit}] = measure q[{qubit}];\n"));
@@ -53,11 +63,12 @@ fn statements(operations: &[KirOperation], indent: usize, output: &mut String) {
             }
             KirOperation::If {
                 condition,
+                expected,
                 then_branch,
                 else_branch,
                 ..
             } => {
-                output.push_str(&format!("{prefix}if (c[{condition}] == true) {{\n"));
+                output.push_str(&format!("{prefix}if (c[{condition}] == {expected}) {{\n"));
                 statements(then_branch, indent + 1, output);
                 output.push_str(&format!("{prefix}}}"));
                 if else_branch.is_empty() {

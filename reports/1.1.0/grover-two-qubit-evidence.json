@@ -1,0 +1,1077 @@
+{
+  "analysis": {
+    "branches": 0,
+    "classification": "exact_except_depth_upper_bound",
+    "depth_upper_bound": 8,
+    "effects": [
+      "unitary",
+      "measure",
+      "classical"
+    ],
+    "gate_count": 12,
+    "gate_counts": {
+      "cz": 2,
+      "h": 6,
+      "x": 4
+    },
+    "logical_allocations": 0,
+    "logical_gate_count": 0,
+    "max_concurrent_qubits": 2,
+    "measurements": 2,
+    "physical_allocations": 2,
+    "resets": 0
+  },
+  "artifacts": {
+    "kir": {
+      "format": "ketline-kir-1.1",
+      "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+    },
+    "openqasm3": {
+      "format": "OpenQASM 3.0",
+      "sha256": "6314a3b8452516d3ae0204d752e432d3214088c798e2f9c4c494b4db412704c0"
+    },
+    "qir": {
+      "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+      "sha256": "62109e7f710e5ae835360913058dd2df9c12198caf2313eaa96664508737b84a"
+    }
+  },
+  "backend_profile": {
+    "definition": {
+      "capabilities": {
+        "adaptive_control": true,
+        "decomposable_gates": [],
+        "gates": [
+          "cx",
+          "cy",
+          "cz",
+          "h",
+          "rx",
+          "ry",
+          "rz",
+          "s",
+          "sdg",
+          "t",
+          "tdg",
+          "x",
+          "y",
+          "z"
+        ],
+        "limits": {
+          "depth": 1000000,
+          "operations": 1000000,
+          "qubits": 1024,
+          "shots": 4096
+        },
+        "logical_qubits": "unsupported",
+        "max_result_bits": 1024,
+        "measurement": true,
+        "qubit_management": "static",
+        "reset": true,
+        "unsupported_features": [
+          "dynamic_qubit_management",
+          "hardware_execution"
+        ]
+      },
+      "id": "qir-runner-adaptive",
+      "kir": {
+        "major": 1,
+        "max_minor": 1
+      },
+      "output": {
+        "format": "qir",
+        "profile": "1.0-adaptive"
+      },
+      "runtime": {
+        "name": "qirrunner",
+        "version": "0.9.6"
+      },
+      "schema": "ketline.backend-profile.v1",
+      "version": "1.1.0"
+    },
+    "path": "profiles/qir-runner-adaptive-v1.json",
+    "sha256": "3876ce46657a4011ba095d5b74c28aa4c2ad22e5f4e5ada059025ed73aa972f0"
+  },
+  "capability_decisions": [
+    {
+      "capability": "kir_version",
+      "profile_value": "major=1,max_minor=1",
+      "requirement": "1.1",
+      "status": "passed"
+    },
+    {
+      "capability": "output_format",
+      "profile_value": "qir",
+      "requirement": "qir",
+      "status": "passed"
+    },
+    {
+      "capability": "qubit_management",
+      "profile_value": "static",
+      "requirement": "static",
+      "status": "passed"
+    },
+    {
+      "capability": "qubits",
+      "profile_value": "1024",
+      "requirement": "2",
+      "status": "passed"
+    },
+    {
+      "capability": "operations",
+      "profile_value": "1000000",
+      "requirement": "18",
+      "status": "passed"
+    },
+    {
+      "capability": "depth_upper_bound",
+      "profile_value": "1000000",
+      "requirement": "14",
+      "status": "passed"
+    },
+    {
+      "capability": "result_bits",
+      "profile_value": "1024",
+      "requirement": "2",
+      "status": "passed"
+    },
+    {
+      "capability": "gate:cz",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "gate:h",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "gate:x",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "measurement",
+      "profile_value": "supported",
+      "requirement": "required",
+      "status": "passed"
+    },
+    {
+      "capability": "reset",
+      "profile_value": "supported",
+      "requirement": "not_required",
+      "status": "not_required"
+    },
+    {
+      "capability": "adaptive_control",
+      "profile_value": "supported",
+      "requirement": "not_required",
+      "status": "not_required"
+    },
+    {
+      "capability": "logical_qubits",
+      "profile_value": "unsupported",
+      "requirement": "not_required",
+      "status": "not_required"
+    }
+  ],
+  "compiler": {
+    "name": "ketline",
+    "version": "1.1.0"
+  },
+  "estimated_resource_policy": {
+    "decisions": [
+      {
+        "actual": 153,
+        "classification": "estimated",
+        "limit": 200,
+        "operator": "<=",
+        "resource": "physical_qubits",
+        "status": "passed"
+      },
+      {
+        "actual": 6000,
+        "classification": "estimated",
+        "limit": 10000,
+        "operator": "<=",
+        "resource": "runtime_ns",
+        "status": "passed"
+      },
+      {
+        "actual": 0.000054,
+        "classification": "estimated",
+        "limit": 0.001,
+        "operator": "<=",
+        "resource": "error",
+        "status": "passed"
+      }
+    ],
+    "estimator_report": {
+      "path": "qdk-estimate.json",
+      "sha256": "d9c606ecfeb31816b77ef947ad99afdc37a698589fc1adeccfdde1e3037446b1"
+    },
+    "policy": {
+      "definition": {
+        "estimator": {
+          "interface": "qdk.qre",
+          "model_sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34",
+          "package": "qdk"
+        },
+        "id": "qdk-grover-two-qubit-budget",
+        "limits": {
+          "error": 0.001,
+          "physical_qubits": 200,
+          "runtime_ns": 10000
+        },
+        "schema": "ketline.estimated-resource-policy.v1",
+        "selection": "first",
+        "unknown_value": "reject",
+        "version": "1.0.0"
+      },
+      "path": "policies/qdk-grover-two-qubit-v1.json",
+      "sha256": "bde28bb55eb88818d983baa6d2943690cfea58ccc08d3d0ac7d2039972073ccf"
+    },
+    "schema": "ketline.estimated-resource-policy-report.v1",
+    "selected_estimate": {
+      "classification": "estimated",
+      "error": 0.000054,
+      "index": 0,
+      "physical_qubits": 153,
+      "runtime_ns": 6000,
+      "selection": "first"
+    },
+    "status": "passed"
+  },
+  "estimator": {
+    "path": "qdk-estimate.json",
+    "report": {
+      "backend_profile": {
+        "path": "profiles/qdk-qre-qir-v1.json",
+        "sha256": "ec4172d5b47d73e58b1cfce65da7d875452aad875d28db12db6d24111e160fcd"
+      },
+      "estimates": [
+        {
+          "error": 0.000054,
+          "physical_qubits": 153,
+          "runtime_ns": 6000
+        }
+      ],
+      "estimator": {
+        "adapter": "tools/estimate_qdk.py",
+        "adapter_version": "1.0.0",
+        "configured_max_error": 0.01,
+        "effective_max_error": 0.01,
+        "interface": "qdk.qre",
+        "package": "qdk",
+        "source_logical_error_target": null,
+        "version": "1.31.0"
+      },
+      "kir": {
+        "format": "ketline-kir-1.1",
+        "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+      },
+      "model": {
+        "parameters": {
+          "architecture": {
+            "error_rate": 0.0001,
+            "gate_time_ns": 100,
+            "kind": "GateBased",
+            "measurement_time_ns": 500
+          },
+          "error_correction": {
+            "kind": "SurfaceCode"
+          },
+          "factory": {
+            "kind": "RoundBasedFactory"
+          },
+          "id": "qdk-gate-based-reference",
+          "max_error": 0.01,
+          "provider": "Microsoft QDK qdk.qre",
+          "qdk_version": "1.31.0",
+          "schema": "ketline.qdk-resource-model.v1",
+          "version": "1.0.0"
+        },
+        "path": "models/qdk-gate-based-v1.json",
+        "sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34"
+      },
+      "qir": {
+        "format": "QIR 1.0 adaptive_profile textual LLVM IR",
+        "sha256": "62109e7f710e5ae835360913058dd2df9c12198caf2313eaa96664508737b84a"
+      },
+      "schema": "ketline.qdk-estimate.v1",
+      "source": {
+        "path": "examples/27-grover-two-qubit.ket",
+        "sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e"
+      },
+      "status": "passed",
+      "unknown_values": [],
+      "warnings": []
+    },
+    "sha256": "d9c606ecfeb31816b77ef947ad99afdc37a698589fc1adeccfdde1e3037446b1"
+  },
+  "execution": {
+    "backends": {
+      "qirrunner": {
+        "approved_limits": {
+          "depth": 1000000,
+          "operations": 1000000,
+          "qubits": 1024,
+          "shots": 4096
+        },
+        "profile": "profiles/qir-runner-adaptive-v1.json",
+        "profile_sha256": "3876ce46657a4011ba095d5b74c28aa4c2ad22e5f4e5ada059025ed73aa972f0",
+        "shot_decision": {
+          "limit": 4096,
+          "required": 4096,
+          "status": "passed"
+        },
+        "version": "0.9.6"
+      },
+      "qiskit": {
+        "approved_limits": {
+          "depth": 1000000,
+          "operations": 1000000,
+          "qubits": 1024,
+          "shots": 4096
+        },
+        "profile": "profiles/qiskit-aer-openqasm3-v1.json",
+        "profile_sha256": "dee0ce5fa669146a4619f9da8491825581dc25bad5e19892927a15057df57c49",
+        "shot_decision": {
+          "limit": 4096,
+          "required": 4096,
+          "status": "passed"
+        },
+        "version": "2.5.2"
+      },
+      "qiskit-aer": {
+        "version": "0.17.2"
+      }
+    },
+    "report_sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886",
+    "seed": 4271,
+    "shots": 4096,
+    "source": "27-grover-two-qubit.ket",
+    "status": "passed"
+  },
+  "model": {
+    "path": "models/qdk-gate-based-v1.json",
+    "report": {
+      "architecture": {
+        "error_rate": 0.0001,
+        "gate_time_ns": 100,
+        "kind": "GateBased",
+        "measurement_time_ns": 500
+      },
+      "error_correction": {
+        "kind": "SurfaceCode"
+      },
+      "factory": {
+        "kind": "RoundBasedFactory"
+      },
+      "id": "qdk-gate-based-reference",
+      "max_error": 0.01,
+      "provider": "Microsoft QDK qdk.qre",
+      "qdk_version": "1.31.0",
+      "schema": "ketline.qdk-resource-model.v1",
+      "version": "1.0.0"
+    },
+    "sha256": "5d6667f9e5d59081878fe4f403f311a7e546161706401fdd3a5fa11e241ffb34"
+  },
+  "operation": "grover_two_qubit",
+  "passes": [
+    {
+      "input": {
+        "artifact": "source",
+        "sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e"
+      },
+      "name": "parse",
+      "output": {
+        "artifact": "module_ast",
+        "sha256": "ab876cb8adc1c363c4cf59a1f17401348fc49d3745178449ddc5bad2d2a34cc0"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "module_ast",
+        "sha256": "ab876cb8adc1c363c4cf59a1f17401348fc49d3745178449ddc5bad2d2a34cc0"
+      },
+      "name": "source_expansion",
+      "output": {
+        "artifact": "expanded_ast",
+        "sha256": "2e99676166f26c9094179d916580e885125b138fbb44b650953e35bb1706925f"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "expanded_ast",
+        "sha256": "2e99676166f26c9094179d916580e885125b138fbb44b650953e35bb1706925f"
+      },
+      "name": "static_analysis",
+      "output": {
+        "artifact": "typed_ast",
+        "sha256": "059476bddf09badbacdf046666f7d384eeaf2faaae6d2d987e2b175ba962d4a3"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "typed_ast",
+        "sha256": "059476bddf09badbacdf046666f7d384eeaf2faaae6d2d987e2b175ba962d4a3"
+      },
+      "name": "resource_contracts",
+      "output": {
+        "artifact": "contract_decisions",
+        "sha256": "b40f57633a414186cb259354698c6aece0295cc61c6bbf56f01e6b76914b0d6c"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "typed_ast",
+        "sha256": "059476bddf09badbacdf046666f7d384eeaf2faaae6d2d987e2b175ba962d4a3"
+      },
+      "name": "kir_lowering",
+      "output": {
+        "artifact": "ketline-kir-1.1",
+        "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "ketline-kir-1.1",
+        "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+      },
+      "name": "backend_capability_validation",
+      "output": {
+        "artifact": "capability_decisions",
+        "sha256": "67a5fda07e1c14e9d711d2ae4260c261a4bf9084d6f4935542b97bf20b48c7a0"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "ketline-kir-1.1",
+        "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+      },
+      "name": "openqasm3_emission",
+      "output": {
+        "artifact": "openqasm3",
+        "sha256": "6314a3b8452516d3ae0204d752e432d3214088c798e2f9c4c494b4db412704c0"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "ketline-kir-1.1",
+        "sha256": "88d806022b8bb9c06b879e919f20b30b534065364efc71dae53fc8b5f5f75425"
+      },
+      "name": "qir_emission",
+      "output": {
+        "artifact": "qir-1.0",
+        "sha256": "62109e7f710e5ae835360913058dd2df9c12198caf2313eaa96664508737b84a"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "estimator_report",
+        "sha256": "d9c606ecfeb31816b77ef947ad99afdc37a698589fc1adeccfdde1e3037446b1"
+      },
+      "name": "estimated_resource_policy",
+      "output": {
+        "artifact": "estimated_resource_decisions",
+        "sha256": "2250dc9f22f492793b021e587345406d2876b65f433c2dc332fe0500336fba48"
+      },
+      "status": "passed",
+      "version": "1"
+    },
+    {
+      "input": {
+        "artifact": "emitted_outputs",
+        "sha256": "7c013efb8d8256684aee1a16be79fce9416a8c65c129355a4a255fb4dfb166a8"
+      },
+      "name": "runtime_execution",
+      "output": {
+        "artifact": "runtime_result",
+        "sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886"
+      },
+      "status": "passed",
+      "version": "1"
+    }
+  ],
+  "resource_contracts": [
+    {
+      "actual": 2,
+      "limit": 2,
+      "resource": "qubits",
+      "source": {
+        "column": 10,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 8,
+      "limit": 8,
+      "resource": "depth",
+      "source": {
+        "column": 23,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 12,
+      "limit": 12,
+      "resource": "gates",
+      "source": {
+        "column": 35,
+        "line": 3
+      },
+      "status": "passed"
+    },
+    {
+      "actual": 2,
+      "limit": 2,
+      "resource": "measurements",
+      "source": {
+        "column": 48,
+        "line": 3
+      },
+      "status": "passed"
+    }
+  ],
+  "runtime_result": {
+    "path": "reports/1.1.0/cross-backend-report.json",
+    "report": {
+      "backends": {
+        "qirrunner": {
+          "approved_limits": {
+            "depth": 1000000,
+            "operations": 1000000,
+            "qubits": 1024,
+            "shots": 4096
+          },
+          "profile": "profiles/qir-runner-adaptive-v1.json",
+          "profile_sha256": "3876ce46657a4011ba095d5b74c28aa4c2ad22e5f4e5ada059025ed73aa972f0",
+          "shot_decision": {
+            "limit": 4096,
+            "required": 4096,
+            "status": "passed"
+          },
+          "version": "0.9.6"
+        },
+        "qiskit": {
+          "approved_limits": {
+            "depth": 1000000,
+            "operations": 1000000,
+            "qubits": 1024,
+            "shots": 4096
+          },
+          "profile": "profiles/qiskit-aer-openqasm3-v1.json",
+          "profile_sha256": "dee0ce5fa669146a4619f9da8491825581dc25bad5e19892927a15057df57c49",
+          "shot_decision": {
+            "limit": 4096,
+            "required": 4096,
+            "status": "passed"
+          },
+          "version": "2.5.2"
+        },
+        "qiskit-aer": {
+          "version": "0.17.2"
+        }
+      },
+      "programs": [
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "d9ed9b8d4bd6cb74c3785f405d8d366b64b902df3b7dff5cf28097f01fc9d7e7",
+          "qir_runner_counts": {
+            "00": 2046,
+            "11": 2050
+          },
+          "qir_sha256": "56f14d5085b249d0a8e0c95ec9b30220d56c7975d3de6fc7d66ff072a7cd253b",
+          "qiskit_aer_counts": {
+            "00": 2011,
+            "11": 2085
+          },
+          "shots": 4096,
+          "source": "01-bell-pair.ket",
+          "source_sha256": "04842efb1bec5dc1e27fba4b506a93484439c7b2f545c97b5143f938199d401f",
+          "status": "passed",
+          "total_variation_distance": 0.008544921875
+        },
+        {
+          "classical_bits": 3,
+          "openqasm3_sha256": "3f3f222d4eefbf9cda585816623b6b7c21d644cac318752c005473567ea62d26",
+          "qir_runner_counts": {
+            "001": 1033,
+            "011": 1045,
+            "101": 993,
+            "111": 1025
+          },
+          "qir_sha256": "f776307251789a03e2b0adbe299068ab07401308b2f0d233811e59dd056d0605",
+          "qiskit_aer_counts": {
+            "001": 1075,
+            "011": 979,
+            "101": 1065,
+            "111": 977
+          },
+          "shots": 4096,
+          "source": "02-teleportation.ket",
+          "source_sha256": "380986b76c8838a06eedaaa5ae7fbc2703bcedcced58c0b4a3bc45d5f5ae62c2",
+          "status": "passed",
+          "total_variation_distance": 0.02783203125
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "126095b3c9be2659c7f30e80bf522ca6b253658ba288b34710c1466b3a6772d3",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "95c5c8e7a562bad28bb238494abc50168c3c3ccfa8f5084ed4f28555d9028eae",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "04-reset-release.ket",
+          "source_sha256": "c2537885c6633fa37aff55153065f8b66f6ee0827ce974b00d9aab52eeca34ff",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 1,
+          "openqasm3_sha256": "da001f3450675d620596d57b58e965257e1426f703e8e1d36065e4ae95fe3845",
+          "qir_runner_counts": {
+            "0": 4096
+          },
+          "qir_sha256": "218290821042a39318c015408f1222d20893e73896ff9b207a90010408f76587",
+          "qiskit_aer_counts": {
+            "0": 4096
+          },
+          "shots": 4096,
+          "source": "05-single-measure.ket",
+          "source_sha256": "b23d1a38664309210567e021f5ccf9e098a347df9f7d5f94341b36f0ade13763",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "c60cc35f87ed2a21a6145a9df5cca9dc08acdb0ae152eafe6da43e0b3f712337",
+          "qir_runner_counts": {
+            "00": 2046,
+            "11": 2050
+          },
+          "qir_sha256": "cf364b049b218d6447fc925c1c8b2caf55aef7467deee996ea5ff31e043e458a",
+          "qiskit_aer_counts": {
+            "00": 2054,
+            "11": 2042
+          },
+          "shots": 4096,
+          "source": "06-conditional-x.ket",
+          "source_sha256": "e45c9799d2f51c146c88c06a8dcad8ebf4db33f79186f1849df02d5e9801eeb9",
+          "status": "passed",
+          "total_variation_distance": 0.001953125
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "78ad830c6a53f4666898bd00b494d1a50e7d317b3f960055b32fb4f179c35979",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "376cb5219d576d9fbd76ba7d4db6bd27a36682256b39b319dfe7697ba8b7da53",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "07-zero-release.ket",
+          "source_sha256": "e6c5c075c6ccef9de6b7da72609ac5a30a90736060dab3fce04be7c4f4ecfb4c",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "71335e05ba309d2be365b67ca2ed1e7b455fd6b4e3c248c575fbdebae3294137",
+          "qir_runner_counts": {
+            "01": 2046,
+            "11": 2050
+          },
+          "qir_sha256": "d754d1b7c894806f38ef7306ec6723d05a251ebd31432328b23ef6bdc1dff167",
+          "qiskit_aer_counts": {
+            "01": 2011,
+            "11": 2085
+          },
+          "shots": 4096,
+          "source": "08-independent-qubits.ket",
+          "source_sha256": "964a6874c03e356d1ca9c4fb083cf03505f6ba4fb0deb6769b7cdd781391597e",
+          "status": "passed",
+          "total_variation_distance": 0.008544921875
+        },
+        {
+          "classical_bits": 1,
+          "openqasm3_sha256": "357ea64ef6faf7d99ff141470a68ed1d2b6ffa609590b142666a28538ae5b1ea",
+          "qir_runner_counts": {
+            "0": 2039,
+            "1": 2057
+          },
+          "qir_sha256": "f1474d77c84a8f616487d9bbf7200c2501ba361492dca999bc435e76a3716463",
+          "qiskit_aer_counts": {
+            "0": 2062,
+            "1": 2034
+          },
+          "shots": 4096,
+          "source": "09-phase-chain.ket",
+          "source_sha256": "8c2e4e70b56e27b974cdbd2a2bc9c226f00c8d90c2503e0dc7b1708ac0f0a742",
+          "status": "passed",
+          "total_variation_distance": 0.005615234375
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "166ff67897fd9b999f6f8241662471406e0ae9e1882cd86935fbc8d15b90617a",
+          "qir_runner_counts": {
+            "00": 1014,
+            "01": 1032,
+            "10": 1040,
+            "11": 1010
+          },
+          "qir_sha256": "b8d0db31f6ce777d87c2bee16bcd77655e5a8de52795a263f4eef231a53384e5",
+          "qiskit_aer_counts": {
+            "00": 1075,
+            "01": 979,
+            "10": 1065,
+            "11": 977
+          },
+          "shots": 4096,
+          "source": "10-conditional-else.ket",
+          "source_sha256": "d280f2180aeb9df5d19c698884771ee343b65659fc5986c38f6b640d59ff2a2b",
+          "status": "passed",
+          "total_variation_distance": 0.02099609375
+        },
+        {
+          "classical_bits": 1,
+          "openqasm3_sha256": "c542bc6dce7f2614e5cbff61fa67e7a1020e2db259b1c32b7b10e34e6173fd2f",
+          "qir_runner_counts": {
+            "1": 4096
+          },
+          "qir_sha256": "f953da3cf068f014b4e74cbc1a8cdf645d149ac44596da7115956506922dab52",
+          "qiskit_aer_counts": {
+            "1": 4096
+          },
+          "shots": 4096,
+          "source": "11-operation-calls.ket",
+          "source_sha256": "4310ad57073f3d1e6702a0a0bcddb6b831ebfa7d039ad9620965dd82de26a1d8",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "79059a161f4f676f005fd643ff970e7da89376e776861860bc7b811a4a852a93",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "2281b1d4edd7d35f236efc4af20a40d986613426c9955a4e956e49c0582ac6a6",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "12-qubit-return.ket",
+          "source_sha256": "70ac16aff472fa5c9cdb660ae00bf4cc5ebe8ef730cc33c95218e531cedf735f",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 4,
+          "openqasm3_sha256": "7e03a91357181afcf7bb80d40ba3fc1d7442e74f83f9fcb37ccada851833d2ba",
+          "qir_runner_counts": {
+            "0000": 230,
+            "0001": 261,
+            "0010": 273,
+            "0011": 287,
+            "0100": 258,
+            "0101": 251,
+            "0110": 246,
+            "0111": 302,
+            "1000": 250,
+            "1001": 265,
+            "1010": 251,
+            "1011": 248,
+            "1100": 254,
+            "1101": 257,
+            "1110": 230,
+            "1111": 233
+          },
+          "qir_sha256": "a9ae259341941837f9c447db8c7b4611b6d9371868097641f6a98ccea9399ea3",
+          "qiskit_aer_counts": {
+            "0000": 255,
+            "0001": 251,
+            "0010": 246,
+            "0011": 239,
+            "0100": 276,
+            "0101": 248,
+            "0110": 235,
+            "0111": 257,
+            "1000": 278,
+            "1001": 244,
+            "1010": 261,
+            "1011": 334,
+            "1100": 241,
+            "1101": 222,
+            "1110": 258,
+            "1111": 251
+          },
+          "shots": 4096,
+          "source": "13-array-loop.ket",
+          "source_sha256": "0b9a77cfc96b0fcc1bbcda1af5132427c307483bed70ce712978a30328e0c048",
+          "status": "passed",
+          "total_variation_distance": 0.052001953125
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "79059a161f4f676f005fd643ff970e7da89376e776861860bc7b811a4a852a93",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "bdea2a9a80c864d61c3f34a58e2bdb54f35b7aa763a1a1189e00c96b5f372d7f",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "14-x-reset.ket",
+          "source_sha256": "3377a6c5a3bea18ec7251d64c7c834a2369a51c32101027b3eef3be7a9d6f03f",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "126095b3c9be2659c7f30e80bf522ca6b253658ba288b34710c1466b3a6772d3",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "b2770ff7abf2f9038054a87039902d4d853bb2d54c8f9db1d8d5849a319f9919",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "15-h-reset.ket",
+          "source_sha256": "c23b872b6672b938927500ed9dd7c78f6d4b69e5e761c1c3a43a130321a60a2f",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "c8055a22ea4e4dae9a1ef2c91c1c0e1b18b54ce5392c65717be2bdb6a14cb5e8",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "77d68151240be1c92c2ae223bf4854bd083b9ff361a389f81e139fd76f580471",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "16-z-reset.ket",
+          "source_sha256": "e19c66838198edc935be2f7ab052edebfe02ee1875ec425791b37011dc94078a",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "adb35ed7ec3f9f7ceae6577d66d2d98bda52dd2944a3ea388f6c40a3273cd336",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "43170a1b864325caf92afd0853c34c49fbef0110457704a32b7015ddede4c9f1",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "17-s-reset.ket",
+          "source_sha256": "7fa7bd22a05d2fc1d8ee6c3accef40e496453cd203309d6fe3454e29039ac69f",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "117e2da75a8cb45ed4ba700b919e48130878ede95f9203535d9161ffbc7c4a5d",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "a54a4a747fe59d612814e75e8b64ddb8a7cd89d9f5b995913b0420ccce8579ec",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "18-t-reset.ket",
+          "source_sha256": "4d798c4bcb0949eb72ea87a6f9ca39633a59e9ea2b56f88c75447aed93cc2df6",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "6f422ce0ccb7eb6df8fd20c5d2acafd5d198a19b2418113c47bbe7b71e2c5fac",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "40a0cf6f045bb4085d9c52331178b41d6ed756aae8a62311f153770be1369cca",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "19-cx-reset.ket",
+          "source_sha256": "a47d113a1e53e8a699946bb0cb40ba8c052b8e6475c5702d814a89d495f88d1e",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "48c7aafaf8c1f274e0eeb6d29abedcd5179ba4503c54aea358e841a752d95a7b",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "1e42180ff57fbb4d23137bac737454938919cd3295622968c4505fc1dd2d6fde",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "20-cz-reset.ket",
+          "source_sha256": "0d085acb81cc899db27f9380c57129c9ff85ac3f5e991215918e551c06475604",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 1,
+          "openqasm3_sha256": "c542bc6dce7f2614e5cbff61fa67e7a1020e2db259b1c32b7b10e34e6173fd2f",
+          "qir_runner_counts": {
+            "1": 4096
+          },
+          "qir_sha256": "41294126ef4796d3f295171c15e3e81a360deb0c20d229f778d18de99353e05c",
+          "qiskit_aer_counts": {
+            "1": 4096
+          },
+          "shots": 4096,
+          "source": "21-single-one.ket",
+          "source_sha256": "b6f5aad5c8be9e7e8bf084e48139d4047d40670b0bd447c76c12a06f8ef15ee8",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "957213f1685f5ff2ba7b1b4272c422348f18abc9d88ea9e16b044b81b69f0020",
+          "qir_runner_counts": {
+            "00": 4096
+          },
+          "qir_sha256": "e3a1fbe68b413506e3ea37f6c5ac5c35c209248165b1f247422e84eec48b436a",
+          "qiskit_aer_counts": {
+            "00": 4096
+          },
+          "shots": 4096,
+          "source": "22-two-zeroes.ket",
+          "source_sha256": "35fae8e8bc5ab97581cfaee72ce4c49a6b54a42dc064cdbb3c13563437f946ab",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "126095b3c9be2659c7f30e80bf522ca6b253658ba288b34710c1466b3a6772d3",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "3daed4b522d0ceec596d47f0c79b09a857da758195d9bacf32fdd1e52853176c",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "23-helper-h.ket",
+          "source_sha256": "12eb40e0007ab85682952bddd55c4ba73cc1b3b2348051d887688eb562a5037b",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "79059a161f4f676f005fd643ff970e7da89376e776861860bc7b811a4a852a93",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "a41f4174983078cac760bd361a61ee2cc0686fb9b8eba4cfd402cfcbef01a6a1",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "24-nested-helper.ket",
+          "source_sha256": "2e9c9072b95c88737a6acef457b8e898fc1d4242f81a656479b5af07794c7478",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 0,
+          "openqasm3_sha256": "77ebd769003b454bd9cb8dd8de63e6d3bb2cb4c80e8624d72136e080f643a994",
+          "qir_runner_counts": {
+            "": 1
+          },
+          "qir_sha256": "a8646bda09eef83d60307a855c914a4a00c8cdd34efc94c634ca930496386611",
+          "qiskit_aer_counts": {},
+          "shots": 1,
+          "source": "25-pair-loop.ket",
+          "source_sha256": "019d9ca964e683473d0aac42d3f1a17c2e6c4fe0ace840e7590ac67e55a63f2c",
+          "status": "passed",
+          "total_variation_distance": null
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "3c20d699f63fea618ed7d51104775577205d1e3858b5bb83dc3ba998a214c2dc",
+          "qir_runner_counts": {
+            "11": 4096
+          },
+          "qir_sha256": "a53fc1c9e38b9d4031aa21fe7b144298087355bbd83f25778d57567a23421d46",
+          "qiskit_aer_counts": {
+            "11": 4096
+          },
+          "shots": 4096,
+          "source": "26-phase-estimation.ket",
+          "source_sha256": "e825093fefa240345ee4cb08214552bae06cbbc0f78a599fa0264f2fe57335a6",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 2,
+          "openqasm3_sha256": "6314a3b8452516d3ae0204d752e432d3214088c798e2f9c4c494b4db412704c0",
+          "qir_runner_counts": {
+            "11": 4096
+          },
+          "qir_sha256": "62109e7f710e5ae835360913058dd2df9c12198caf2313eaa96664508737b84a",
+          "qiskit_aer_counts": {
+            "11": 4096
+          },
+          "shots": 4096,
+          "source": "27-grover-two-qubit.ket",
+          "source_sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        },
+        {
+          "classical_bits": 5,
+          "openqasm3_sha256": "ecc50cc6f336dc751be97182465da40a1ad8933a9b39878f3e9fd2c8210846fd",
+          "qir_runner_counts": {
+            "11111": 4096
+          },
+          "qir_sha256": "a709f25b06fa465943114fb23970a14d5c36431824e6d1c72f6b4c0d30343afe",
+          "qiskit_aer_counts": {
+            "11111": 4096
+          },
+          "shots": 4096,
+          "source": "28-repetition-code-correction.ket",
+          "source_sha256": "f241ed68bf6fd01f1ce43a6953904510d4218f071dfd087f7726dbc4a1ffd6fc",
+          "status": "passed",
+          "total_variation_distance": 0.0
+        }
+      ],
+      "schema": "ketline.cross-backend-conformance.v2",
+      "seed": 4271,
+      "shots": 4096,
+      "status": "passed",
+      "total_variation_limit": 0.08
+    },
+    "sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886"
+  },
+  "schema": "ketline.evidence-report.v8",
+  "source": {
+    "path": "examples/27-grover-two-qubit.ket",
+    "sha256": "967dbd4f2067a53a1226a678c3dc4abb36b2e82bbe308917c8ca85b7d367ba4e"
+  },
+  "source_expansion": {
+    "expanded_call_count": 0,
+    "expanded_loop_iterations": 0,
+    "fixed_collection_count": 0,
+    "operation_count": 1,
+    "strategy": "static_inline_and_unroll"
+  },
+  "status": "passed",
+  "warnings": []
+}

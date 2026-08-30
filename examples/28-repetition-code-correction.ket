@@ -1,0 +1,45 @@
+entry operation repetition_code_correction
+effects(unitary, measure, classical)
+requires(qubits <= 5, depth <= 9, gates <= 11, measurements <= 5, branches <= 3)
+{
+    let q0 = allocate();
+    let q1 = allocate();
+    let q2 = allocate();
+    let syndrome0 = allocate();
+    let syndrome1 = allocate();
+
+    x(q0);
+    cx(q0, q1);
+    cx(q0, q2);
+
+    // Seed one bit-flip error.
+    x(q1);
+
+    cx(q0, syndrome0);
+    cx(q1, syndrome0);
+    cx(q1, syndrome1);
+    cx(q2, syndrome1);
+    let s0 = measure(syndrome0);
+    let s1 = measure(syndrome1);
+
+    if s0 == true {
+        if s1 == true {
+            x(q1);
+        } else {
+            x(q0);
+        }
+    } else {
+        if not s1 {
+            // No correction is required.
+        } else {
+            x(q2);
+        }
+    }
+
+    let r0 = measure(q0);
+    let r1 = measure(q1);
+    let r2 = measure(q2);
+    output(r0);
+    output(r1);
+    output(r2);
+}

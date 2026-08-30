@@ -1,0 +1,145 @@
+{
+  "command_count": 23,
+  "commands": [
+    {
+      "name": "format",
+      "status": "passed"
+    },
+    {
+      "name": "clippy",
+      "status": "passed"
+    },
+    {
+      "name": "tests",
+      "status": "passed"
+    },
+    {
+      "name": "environment",
+      "report": "reports/1.1.0/environment-validation-report.json",
+      "report_sha256": "816e6d435b89fcbbbec677cf34e50802ecf433af6ad8d3ef283cce890f002af1",
+      "status": "passed"
+    },
+    {
+      "name": "scale",
+      "report": "reports/1.1.0/scale-validation-report.json",
+      "report_sha256": "fac26092f25d520f80e71aeef02ec66a29ac15a7547d2a1e53e9da1f2c6a26cb",
+      "status": "passed"
+    },
+    {
+      "name": "diagnostics",
+      "report": "reports/1.1.0/diagnostic-validation-report.json",
+      "report_sha256": "a6bafc81f3888acb22c0a668006e414bf762b8f56ee0d00525ff900808ed18c6",
+      "status": "passed"
+    },
+    {
+      "name": "semantic-model",
+      "report": "reports/1.1.0/semantic-model-validation-report.json",
+      "report_sha256": "99b9cadfd6539c702be65ccea372d81205dd0b2f01102802fa782fdae86b51bd",
+      "status": "passed"
+    },
+    {
+      "name": "structural-contracts",
+      "report": "reports/1.1.0/structural-contract-validation-report.json",
+      "report_sha256": "5a75cc8983953938e2a815573a4342bac6ce641671fcb5297d8e69c9e7ec8430",
+      "status": "passed"
+    },
+    {
+      "name": "reference-suite",
+      "report": "reports/1.1.0/reference-suite-validation-report.json",
+      "report_sha256": "39ced265d16822d3be875ef0456ac67a97a4134056db3f2e6b4e248ee33b6dcb",
+      "status": "passed"
+    },
+    {
+      "name": "check-comparison",
+      "report": "reports/1.1.0/check-comparison-report.json",
+      "report_sha256": "04b7a1541d44f6cd194d7ab87551eba75aab239be6c40fed5dd29f367ec7c3b0",
+      "status": "passed"
+    },
+    {
+      "name": "kir",
+      "report": "reports/1.1.0/kir-validation-report.json",
+      "report_sha256": "d057ca1f144793f48226b50dcbd320b4b85a22d42b757fe3e666135d57e022d7",
+      "status": "passed"
+    },
+    {
+      "name": "cross-backend",
+      "report": "reports/1.1.0/cross-backend-report.json",
+      "report_sha256": "6c3faf20d8d0fcb3bf390f4434b01ee1cae771365b385f3917700fa228a62886",
+      "status": "passed"
+    },
+    {
+      "name": "estimates",
+      "report": "reports/1.1.0/estimate-validation-report.json",
+      "report_sha256": "fada1ff2eeff42844dd2fc986432403d3f3fece50dbd7859f205dc0b68f3f524",
+      "status": "passed"
+    },
+    {
+      "name": "community-comparison",
+      "report": "reports/1.1.0/community-comparison-report.json",
+      "report_sha256": "d707e43135d7e9d860046c3d6d357027723508ed2899910f4cf8e4f62ed0734c",
+      "status": "passed"
+    },
+    {
+      "name": "estimate-baseline",
+      "report": "reports/1.1.0/estimate-baseline-validation-report.json",
+      "report_sha256": "5e4fb7e98c8825e1515498d525c63c7d7607020af2c138a7b89e14a9dbda3d6e",
+      "status": "passed"
+    },
+    {
+      "name": "bell-evidence",
+      "report": "reports/1.1.0/bell-evidence.json",
+      "report_sha256": "863ff004c2866bef49a12bda22a878a0ff1207350e659ac97e358e3c4b129922",
+      "status": "passed"
+    },
+    {
+      "name": "logical-x-evidence",
+      "report": "reports/1.1.0/logical-x-evidence.json",
+      "report_sha256": "77026339c7db09665e5b5c1dceb17862be782a9fac6aff6b68bbf0249b2fd4f8",
+      "status": "passed"
+    },
+    {
+      "name": "phase-estimation-evidence",
+      "report": "reports/1.1.0/phase-estimation-evidence.json",
+      "report_sha256": "8103ad6736aa1984985450db33522ea40226a53bb4c037fb32af0f1b7750660d",
+      "status": "passed"
+    },
+    {
+      "name": "grover-two-qubit-evidence",
+      "report": "reports/1.1.0/grover-two-qubit-evidence.json",
+      "report_sha256": "e4943ed1bbae03b873573e1a359392d7c9751842567a7602ac448caa14264f4d",
+      "status": "passed"
+    },
+    {
+      "name": "repetition-code-correction-evidence",
+      "report": "reports/1.1.0/repetition-code-correction-evidence.json",
+      "report_sha256": "8064ea6a547dba595092730b8450130e624cc2f615640c4e86f49b9ca4c65b97",
+      "status": "passed"
+    },
+    {
+      "name": "evidence-verification",
+      "report": "reports/1.1.0/evidence-verification-report.json",
+      "report_sha256": "e44017ebadd512f114a8052ab461323efc5fdf8d12bbbd024ccde5a0522166cd",
+      "status": "passed"
+    },
+    {
+      "name": "evidence-determinism",
+      "report": "reports/1.1.0/evidence-determinism-report.json",
+      "report_sha256": "cbe624039fd7968e1b1a4a444d3e4e0d189771ab920a2370413477e063ea711f",
+      "status": "passed"
+    },
+    {
+      "name": "evidence-tamper",
+      "report": "reports/1.1.0/evidence-tamper-validation-report.json",
+      "report_sha256": "c7b17c3dd9416069d0df303c677ca620324eabff4858741f2aa9c82caff3b669",
+      "status": "passed"
+    }
+  ],
+  "milestone": "1.1.0",
+  "publication_gate": {
+    "exact_commit_hosted_gate": "pending",
+    "independent_reproduction": "pending",
+    "local_candidate_proof": "passed"
+  },
+  "schema": "ketline.release-reproduction.v1",
+  "status": "passed"
+}

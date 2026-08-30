@@ -33,7 +33,10 @@
     {"source":"22-two-zeroes.ket","inputs":"none","expected_semantics":"Two new qubits measure as 00.","resources":[2,0,2,0,2,0,1,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return 00.","tags":["deterministic"]},
     {"source":"23-helper-h.ket","inputs":"none","expected_semantics":"A typed helper borrows a qubit for H and returns ownership to the caller.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["calls","borrow"]},
     {"source":"24-nested-helper.ket","inputs":"none","expected_semantics":"Two non-recursive call levels inline deterministically.","resources":[1,0,1,1,0,1,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete and repeated KIR hashes match.","tags":["calls","nested_calls"]},
-    {"source":"25-pair-loop.ket","inputs":"none","expected_semantics":"A two-element collection is processed by a bounded loop and released.","resources":[2,0,2,2,0,2,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["fixed_collection","bounded_loop"]}
+    {"source":"25-pair-loop.ket","inputs":"none","expected_semantics":"A two-element collection is processed by a bounded loop and released.","resources":[2,0,2,2,0,2,2,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths complete without ownership failure.","tags":["fixed_collection","bounded_loop"]},
+    {"source":"26-phase-estimation.ket","inputs":"one eigenstate with a pi phase","expected_semantics":"One-bit phase estimation returns phase bit one and preserves the eigenstate output as one.","resources":[2,0,2,4,2,0,4,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return 11 in every seeded shot.","tags":["phase_estimation","rotation","controlled","adjoint","deterministic"]},
+    {"source":"27-grover-two-qubit.ket","inputs":"oracle marks state 11","expected_semantics":"A two-qubit Grover iteration returns the marked state 11.","resources":[2,0,2,12,2,0,8,0],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return 11 in every seeded shot.","tags":["grover","controlled","adjoint","deterministic"]},
+    {"source":"28-repetition-code-correction.ket","inputs":"logical one with one seeded bit flip","expected_semantics":"Two syndrome measurements select a bounded correction and restore data bits 111.","resources":[5,0,5,11,5,0,9,3],"profile_set":"physical_dual_runtime","acceptance":"Both runtime paths return restored data bits 111 in every seeded shot.","tags":["error_correction","adaptive_control","boolean_expression","deterministic"]}
   ],
   "resource_fields": [
     "physical_allocations",
@@ -46,5 +49,5 @@
     "branches"
   ],
   "schema": "ketline.conformance-manifest.v1",
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

@@ -394,6 +394,23 @@ Status: local gate complete on 2026-08-29. Hosted gate pending.
 1. Keep the signed release index current after normative documentation changes.
 2. Require the hosted continuous-integration gate to pass.
 3. Create and push tag `v1.0.0` for that exact commit.
+
+## Phase 15: Quantum-community MVP 1.1
+
+1. Add numeric rotations, controlled Pauli operations, adjoint operations, and
+   bounded Boolean measurement conditions. Complete.
+2. Add phase-estimation, Grover, and repetition-code demonstrations. Complete.
+3. Run the demonstrations through Qiskit Aer and QIR Runner. Complete locally.
+4. Compare equivalent programs in Qiskit, Q#, Guppy, and OpenQASM 3. Complete
+   locally.
+5. Compare QDK output with a published surface-code analytic baseline. Complete
+   locally with explicit lower-bound limits.
+6. Add Apache-2.0 licensing, community files, binary jobs, a container build,
+   a quick start, and a paper. Complete.
+7. Obtain one independent quantum-developer reproduction. Pending external
+   reviewer.
+8. Pass the exact candidate commit in hosted validation and bind the signed
+   version 1.1 evidence index. Pending publication commit.
 4. Start Phase 15 only after its scope and license decision are approved.
 
 ## Phase 15: Version 1.1 quantum-community MVP

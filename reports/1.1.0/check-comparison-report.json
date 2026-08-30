@@ -1,0 +1,550 @@
+{
+  "ketline_rejections": 5,
+  "negative_programs": 50,
+  "negative_suite": [
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/01-copy-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/02-copy-logical-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "same_seeded_violation_representable",
+      "ketline_code": "Q003",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": "CircuitError",
+      "qiskit_rejected": true,
+      "qiskit_stage": "circuit_construction",
+      "source": "tests/reject/03-duplicate-gate-argument.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "same_seeded_violation_representable",
+      "ketline_code": "Q002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": false,
+      "qiskit_stage": "not_rejected",
+      "source": "tests/reject/04-use-after-measure.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/05-use-after-release.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "same_seeded_violation_representable",
+      "ketline_code": "Q004",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": false,
+      "qiskit_stage": "not_rejected",
+      "source": "tests/reject/06-leaked-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q004",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/07-leaked-logical-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q005",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/08-unsafe-release.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q006",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/09-branch-consume-mismatch.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q006",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/10-branch-declaration-mismatch.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "same_seeded_violation_representable",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": false,
+      "qiskit_stage": "not_rejected",
+      "source": "tests/reject/11-missing-unitary-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/12-missing-measure-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/13-missing-classical-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/14-missing-reset-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "same_seeded_violation_representable",
+      "ketline_code": "R001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": false,
+      "qiskit_stage": "not_rejected",
+      "source": "tests/reject/15-qubit-contract.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "R001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/16-depth-contract.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "R001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/17-gate-contract.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "R001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/18-measurement-contract.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "R002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/19-logical-target-missing.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/20-duplicate-declaration.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/21-output-qubit.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/22-unknown-value.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T003",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/23-wrong-gate-arity.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P004",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/24-unknown-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P005",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/25-unknown-resource.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "B017",
+      "ketline_stage": "profile_validation",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/26-logical-openqasm.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/27-recursive-call.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/28-unknown-call.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C003",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/29-call-arity.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C004",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/30-missing-return.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C005",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/31-entry-parameter.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C006",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/32-helper-contract.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/33-call-type.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P008",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/34-collection-bound.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P009",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/35-loop-bound.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P010",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/36-unknown-type.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/37-helper-effect.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C007",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/38-duplicate-parameter.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C008",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/39-unreachable-operation.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C007",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/40-parameter-shadow.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/41-indirect-recursion.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/42-copy-qubit-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/43-use-after-measure-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "Q005",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/44-unsafe-release-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "E001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/45-missing-unitary-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/46-output-qubit-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T002",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/47-unknown-value-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "T003",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/48-wrong-gate-arity-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "C001",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/49-unknown-call-again.ket",
+      "status": "passed"
+    },
+    {
+      "direct_backend_applicability": "not_representable_without_changing_the_program_model",
+      "ketline_code": "P008",
+      "ketline_stage": "static_analysis",
+      "qiskit_error": null,
+      "qiskit_rejected": null,
+      "qiskit_stage": "not_applicable",
+      "source": "tests/reject/50-collection-bound-again.ket",
+      "status": "passed"
+    }
+  ],
+  "policy": "Ketline 1.0 ownership, effect, contract, type, call, and profile rules",
+  "qiskit_rejections_for_representable_cases": 1,
+  "representable_cases": [
+    {
+      "case": "duplicate gate operand",
+      "ketline_code": "Q003",
+      "ketline_rejected": true,
+      "qiskit_error": "CircuitError",
+      "qiskit_rejected": true
+    },
+    {
+      "case": "use after destructive measurement",
+      "ketline_code": "Q002",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "unconsumed qubit",
+      "ketline_code": "Q004",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "undeclared unitary effect",
+      "ketline_code": "E001",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    },
+    {
+      "case": "source qubit contract",
+      "ketline_code": "R001",
+      "ketline_rejected": true,
+      "qiskit_error": null,
+      "qiskit_rejected": false
+    }
+  ],
+  "same_violation_not_representable": 45,
+  "same_violation_representable": 5,
+  "schema": "ketline.check-comparison.v1",
+  "status": "passed",
+  "warning": "These are Ketline policy violations. Qiskit acceptance does not mean that Qiskit is incorrect. Its circuit model has different semantics."
+}

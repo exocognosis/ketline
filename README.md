@@ -1,10 +1,27 @@
 # Ketline
 
-Ketline 1.0 is an executable quantum-language research demonstration. It tests a
-specific design thesis:
+Ketline is an assurance-oriented quantum programming language for
+resource-constrained, backend-profiled, and auditable quantum programs.
 
-> A quantum language can detect invalid qubit use and expose fault-tolerant
-> resource costs before it sends a program to a quantum backend.
+> Quantum programs with enforceable contracts and verifiable compilation
+> evidence.
+
+Ketline checks qubit use, resource limits, operation effects, and backend
+requirements before output generation. It emits OpenQASM 3 or Quantum
+Intermediate Representation (QIR). It records verifiable evidence for each
+material compilation decision.
+
+Ketline complements Qiskit, Q#, Cirq, CUDA-Q, OpenQASM, quantum simulators,
+runtimes, and hardware services. It does not replace them. Existing tools can
+consume the standards-based output that Ketline generates.
+
+Ketline 1.0 is an executable research demonstration of this product thesis:
+
+1. Find defined quantum-program errors before output generation.
+2. Make fault-tolerant resource estimates reproducible.
+3. Stop programs that exceed an approved resource budget.
+4. Preserve tested program meaning across declared backend paths.
+5. Make compilation decisions auditable through verifiable evidence.
 
 Version 1.0 implements a Rust compiler, linear qubit checks, declared effects,
 source resource contracts, the Ketline intermediate representation (KIR),
@@ -41,6 +58,8 @@ them.
 - [Source of truth](SOT.md): final capabilities, proof obligations, and 1.0 gate
 - [PLAN.md](PLAN.md): ordered execution plan and release gates
 - [Project charter](docs/project-charter.md): purpose, scope, and non-goals
+- [Quantum-community MVP](docs/quantum-community-mvp.md): version 1.1
+  publication strategy and acceptance gate
 - [Prior-art study](docs/prior-art-study.md): comparison method and open questions
 - [Language design](docs/language-design.md): proposed semantics and example syntax
 - [Compiler architecture](docs/compiler-architecture.md): components and data flow

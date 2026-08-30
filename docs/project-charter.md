@@ -1,98 +1,122 @@
 # Project charter
 
+## Product definition
+
+Ketline is an assurance-oriented quantum programming language for
+resource-constrained, backend-profiled, and auditable quantum programs.
+
+It checks qubit ownership, lifecycle, effects, resource limits, and backend
+requirements before output generation. It emits OpenQASM 3 or Quantum
+Intermediate Representation (QIR). It records hash-linked evidence for compiler
+passes, decisions, models, and outputs.
+
 ## Problem
 
-Current quantum programming systems expose circuits, gates, or host-language
-objects. Some systems enforce quantum ownership. Some systems support automatic
-cleanup or resource estimation. Ketline will test whether one small semantic
-core can connect these concerns and make invalid programs fail before execution.
+Quantum developers often express a program in one tool, discover lifecycle or
+backend problems later in the workflow, estimate fault-tolerant resources in a
+separate process, and record compilation decisions with separate procedures.
+
+Ketline tests whether one small language pipeline can connect these controls
+without replacing existing execution tools.
 
 ## Product thesis
 
-Ketline source code should describe logical intent and required constraints.
-The compiler should manage lower-level circuit details when it can do so without
-changing program meaning.
+Ketline must demonstrate five results:
 
-The thesis has four parts:
+1. Find defined quantum-program errors before output generation.
+2. Make fault-tolerant resource estimates reproducible.
+3. Prevent a program from exceeding an approved resource budget.
+4. Preserve tested program meaning across supported backend paths.
+5. Produce evidence that an independent reviewer can audit.
 
-1. The type system can track qubit ownership and lifetime.
-2. The effect system can track unitary, measurement, reset, and classical work.
-3. Resource contracts can expose costs and reject impossible requests.
-4. A portable intermediate form can keep the source independent from one
-   vendor.
+## How Ketline works
 
-Phase 0 must test whether this combination provides a distinct contribution.
+The compiler performs this sequence:
 
-## Target users
+1. Parse Ketline source and declared contracts.
+2. Check types, qubit ownership, lifecycle, effects, and branch joins.
+3. Calculate structural resources and enforce source budgets.
+4. Lower the program to Ketline Intermediate Representation (KIR).
+5. Compare KIR requirements with a selected backend profile.
+6. Emit OpenQASM 3 or QIR for an existing runtime or tool.
+7. Run a model-labeled resource estimator when requested.
+8. Enforce estimated-resource policies before execution.
+9. Record and verify hashes, passes, decisions, models, outputs, and results.
 
-Version 0.1 targets:
+## Audience
 
-- Quantum algorithm researchers who need explicit resource information
-- Compiler researchers who need testable quantum semantics
-- Software engineers who need compile-time diagnostics for qubit misuse
+The primary users are:
 
-Version 0.1 does not target first-time programming instruction or production
-hardware operations.
+- Quantum compiler engineers.
+- Fault-tolerant algorithm researchers.
+- Quantum programming-language researchers.
+- Backend integration engineers.
+- Research teams with approved resource limits.
+- Independent reviewers who reproduce or audit quantum results.
 
-## Version 0.1 use cases
+Ketline does not initially target first-time programming instruction or general
+production hardware operation.
 
-### Bell pair
+## Audience value
 
-Test allocation, unitary effects, ownership transfer, measurement, and basic
-resource counts.
+- Algorithm developers get earlier lifecycle and effect diagnostics.
+- Fault-tolerance researchers get model-labeled, reproducible estimates.
+- Backend engineers get explicit capability requirements.
+- Research leads get enforceable resource budgets.
+- Reviewers get hash-linked compilation evidence.
+- Tool developers get deterministic KIR, OpenQASM 3, QIR, and evidence
+  interfaces.
 
-### Quantum teleportation
+## Relationship to existing tools
 
-Test entanglement, measurement, classical feedback, branch behavior, and qubit
-state transitions.
-
-### Logical operation
-
-Test logical-qubit declarations, an error model, an error target, and resource
-estimation assumptions.
+Ketline does not replace Qiskit, Q#, Cirq, CUDA-Q, OpenQASM, a simulator, a
+runtime, or a hardware service. Ketline creates a checked contract boundary
+before execution and an evidence boundary after compilation. Existing tools
+consume its standards-based output.
 
 ## Scope
 
-Version 0.1 includes:
+The current implemented scope includes:
 
-- A standalone source format
-- Static types
-- Linear qubit ownership
-- A small effect system
-- Bounded control flow
-- OpenQASM 3 output
-- Simulator execution through an existing tool
-- Reproducible resource reports
+- A standalone quantum source format.
+- Static types and linear qubit ownership.
+- Declared operation effects.
+- Bounded calls, collections, loops, and adaptive branches.
+- Structural and estimated resource contracts.
+- Versioned backend capability profiles.
+- Deterministic KIR 1.0.
+- OpenQASM 3 and QIR output.
+- Qiskit Aer and QIR Runner validation paths.
+- Microsoft QDK resource-estimator integration.
+- Hash-linked evidence and signed release indexes.
 
 ## Non-goals
 
-Version 0.1 does not include:
+Ketline does not aim to provide:
 
-- A new quantum simulator
-- A new quantum hardware service
-- A general-purpose classical language
-- Automatic proof of algorithm correctness
-- Automatic discovery of quantum algorithms
-- Complete physical noise simulation
-- Unrestricted recursion or dynamic allocation
-- Pulse programming
-- A package registry
-- A graphical development environment
+- A replacement for another quantum language or software development kit.
+- A new quantum simulator or hardware service.
+- A general-purpose classical language.
+- Post-quantum cryptography implementation.
+- Automatic proof of algorithm correctness.
+- Automatic discovery of quantum algorithms.
+- Complete physical noise simulation.
+- Unrestricted recursion or dynamic allocation.
+- Pulse programming.
+- Unrestricted backend portability.
 
 ## Principles
 
 - Put semantic rules before syntax preferences.
 - Make resource assumptions visible.
-- Fail at compile time when a static check is possible.
-- Keep hardware-specific data outside the source program when possible.
+- Fail before emission when a static check is possible.
+- Keep backend-specific data outside source programs when possible.
 - Preserve an explicit path from source to generated instructions.
 - Distinguish exact results, estimates, assumptions, and unknown values.
 - Prefer a small complete core to a large partial language.
+- Preserve unfavorable comparison and validation results.
 
-## Governance for the discovery phase
+## Community publication target
 
-Use short architecture decision records for material choices. Each record must
-state the decision, evidence, alternatives, consequences, and review condition.
-
-Do not select a license, governance body, or compatibility promise until Gate 0
-passes.
+Version 1.1 is the proposed quantum-community MVP. Its bounded scope and
+acceptance gate are in `docs/quantum-community-mvp.md`.

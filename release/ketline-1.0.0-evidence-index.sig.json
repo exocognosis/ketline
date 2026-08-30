@@ -3,7 +3,7 @@
   "public_key": "release/ketline-release-v1-public.pem",
   "public_key_sha256": "aa2a711dffaddecaba55b7d9b5c30b3f3b317ffb42b4234741265dac3568fab6",
   "schema": "ketline.release-signature.v1",
-  "signature_base64": "b57k39d6n7vCC777CEJjm1c4osgU9EvvAf4pboBn/9lydYKfwv4WPTVzQ4hBOrEXNictO0vHT3vGX4ixWCC1Ag==",
+  "signature_base64": "noDQICnwWJJ8aKsmSr2yFtDcDDbOi7zUWaSnWDrBHzuUPHtf0j0wMkESXzMR6wt2aF9y5gU3q6KgQQYuTf+jCw==",
   "signed_file": "release/ketline-1.0.0-evidence-index.json",
-  "signed_sha256": "6440fd76e0588cd28f427b62f68cc5b4fffe2c16470e1bb8ece4fc0a8e812731"
+  "signed_sha256": "89a6aa9a3e55d7e9cba1b1c36c75b9bba17ed6919f438d59e5f6322fe5557d18"
 }

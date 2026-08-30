@@ -74,10 +74,13 @@ Status date: 2026-08-29
 - Added a full 50-program comparison with the direct Qiskit workflow.
 - Added an Ed25519-signed release evidence index and fail-closed verifier.
 - Selected an all-rights-reserved evaluation license for source and artifacts.
+- Defined Ketline as an assurance-oriented quantum programming language that
+  complements existing quantum tools.
+- Defined the proposed version 1.1 quantum-community MVP and publication gate.
 
 ## Current state
 
-- Planning: complete through version 1.0
+- Planning: complete through version 1.0; version 1.1 community MVP proposed
 - Prior-art validation: conditional pass
 - Language specification: executable draft
 - Compiler: version 1.0 release candidate implemented
@@ -92,7 +95,8 @@ Status date: 2026-08-29
 ## Next action
 
 Run the complete gate in hosted continuous integration. Create tag `v1.0.0`
-only if the exact release commit passes.
+only if the exact release commit passes. Then start the approved version 1.1
+quantum-community MVP scope in `docs/quantum-community-mvp.md`.
 
 ## Proof state
 

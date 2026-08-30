@@ -137,7 +137,7 @@
     },
     {
       "path": "SOT.md",
-      "sha256": "59a29425b70bde828c40ef898bef2b778189c20e4b9032a72648f13b182d0813"
+      "sha256": "73cb77ad3066163374d79d0e8e86203798930bb62d0f9d224e1e714775b5c389"
     },
     {
       "path": "compiler/Cargo.lock",

@@ -2,7 +2,7 @@
 
 Status: normative product and proof target
 
-Target: Ketline 1.0 research demonstration
+Target: Ketline 1.0 research demonstration and proposed 1.1 community MVP
 
 Last updated: 2026-08-29
 
@@ -24,9 +24,37 @@ only when its acceptance evidence passes.
 
 ## Purpose
 
-Ketline is a small quantum programming language and research compiler. It must
-make quantum-state ownership, operation effects, resource obligations, backend
-requirements, and compiler decisions explicit before execution.
+Ketline is an assurance-oriented quantum programming language for
+resource-constrained, backend-profiled, and auditable quantum programs.
+
+Ketline checks qubit use, resource limits, operation effects, and backend
+requirements before output generation. It emits standard OpenQASM 3 or Quantum
+Intermediate Representation (QIR). It records verifiable evidence for each
+material compilation decision.
+
+Ketline complements existing quantum software development kits, simulators,
+runtimes, and hardware services. It does not replace them. Existing tools
+consume the standards-based output that Ketline generates.
+
+The primary audience is:
+
+- Quantum compiler engineers.
+- Fault-tolerant algorithm researchers.
+- Quantum programming-language researchers.
+- Backend integration engineers.
+- Research teams that enforce approved resource limits.
+- Independent reviewers who reproduce or audit quantum results.
+
+Ketline provides these audience-specific values:
+
+- An algorithm developer gets earlier qubit-lifecycle and effect diagnostics.
+- A fault-tolerance researcher gets model-labeled, reproducible estimates.
+- A backend engineer gets explicit capability requirements and fail-closed
+  validation.
+- A research lead gets enforceable structural and estimated resource budgets.
+- A reviewer gets hash-linked compiler passes, decisions, models, and outputs.
+- A tool developer gets deterministic KIR, OpenQASM 3, QIR, and evidence
+  interfaces.
 
 Ketline must demonstrate five results:
 
@@ -38,6 +66,50 @@ Ketline must demonstrate five results:
 
 These results are the Ketline product thesis. Features that do not support one
 of these results are not part of the 1.0 release target.
+
+The concise product statement is:
+
+> Quantum programs with enforceable contracts and verifiable compilation
+> evidence.
+
+### Product boundary
+
+Ketline does not aim to:
+
+- Replace Qiskit, Q#, Cirq, CUDA-Q, OpenQASM, or another quantum language or
+  software development kit.
+- Provide a quantum simulator or quantum hardware service.
+- Provide a general-purpose classical language.
+- Implement post-quantum cryptography.
+- Support every quantum algorithm, gate, or backend.
+- Claim unrestricted portability or formal compiler correctness.
+
+## Quantum-community publication target
+
+Version 1.0 is the locally verified research foundation and release candidate.
+Version 1.1 is the proposed quantum-community MVP.
+
+Version 1.1 must add:
+
+- Three non-toy demonstrations: quantum Fourier transform or phase estimation,
+  Grover search, and a small error-correction or logical-qubit workflow.
+- Only the rotations, controlled modifiers, adjoint modifiers, and bounded
+  classical expressions required by those demonstrations.
+- A direct, source-preserving comparison with applicable Qiskit, Q#, Guppy, and
+  OpenQASM 3 workflows.
+- An independent comparison for at least one resource estimate.
+- macOS and Linux packages, a container path, and a five-minute quick start.
+- Community citation, contribution, security, conduct, issue, and language
+  proposal files.
+- A repository-owner-approved community-use license.
+- One external reproduction by a quantum developer who did not implement
+  Ketline.
+- A short technical paper that records prior art, results, limitations, and
+  artifact hashes.
+
+The detailed scope and acceptance gate are in
+`docs/quantum-community-mvp.md`. That document cannot expand the product claim
+or remove a proof boundary defined in this source of truth.
 
 ## Final claim
 

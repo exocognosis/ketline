@@ -391,6 +391,42 @@ Status: local gate complete on 2026-08-29. Hosted gate pending.
 
 ## Immediate backlog
 
-1. Push the exact release candidate commit.
+1. Keep the signed release index current after normative documentation changes.
 2. Require the hosted continuous-integration gate to pass.
 3. Create and push tag `v1.0.0` for that exact commit.
+4. Start Phase 15 only after its scope and license decision are approved.
+
+## Phase 15: Version 1.1 quantum-community MVP
+
+Status: proposed on 2026-08-29.
+
+### Tasks
+
+- Add quantum Fourier transform or phase-estimation, Grover-search, and small
+  error-correction or logical-qubit demonstrations.
+- Add only the rotations, controlled modifiers, adjoint modifiers, and bounded
+  classical expressions required by those demonstrations.
+- Run a direct comparison with applicable Qiskit, Q#, Guppy, and OpenQASM 3
+  workflows.
+- Compare at least one resource estimate with an independent published baseline
+  or second estimator.
+- Add macOS and Linux release packages, a container path, and a five-minute
+  quick start.
+- Add citation, contribution, security, conduct, issue, and language-change
+  files.
+- Select a community-use license with repository-owner approval.
+- Complete one independent reproduction by an external quantum developer.
+- Publish a short technical paper with the release evidence.
+
+### Gate 15
+
+- All three non-toy demonstrations pass their declared acceptance criteria.
+- Each language addition has parser-through-backend and evidence coverage.
+- The comparison study records favorable and unfavorable results.
+- At least one estimate has an independent comparison and sensitivity analysis.
+- A clean system and one external developer reproduce the publication artifact.
+- The approved license permits the intended community use.
+- Local and hosted checks pass on the exact version 1.1 release commit.
+- The paper and signed evidence index identify that exact commit.
+
+The detailed scope is in `docs/quantum-community-mvp.md`.
